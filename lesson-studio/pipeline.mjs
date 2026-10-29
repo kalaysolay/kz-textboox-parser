@@ -5,7 +5,7 @@ import {createHash,randomBytes} from 'node:crypto';
 import {validateLesson} from './core.mjs';
 import {hasOpenReviewIssues} from './review.mjs';
 import {textbookCatalog} from './book-catalog.mjs';
-import {generationSettings,settingsPrompt,lessonBudget} from './generation-settings.mjs';
+import {generationSettings,settingsPrompt,lessonBudget,EXTERNAL_SOURCE_POLICY} from './generation-settings.mjs';
 import {progressSnapshot} from './generation-progress.mjs';
 import {loadAIConfig,legacyAIConfig,publicAISelection,orderAIConfig,runtimeExecutable} from './ai-config.mjs';
 import {probeAI,runAIStage,stopAIProcess} from './ai-runtime.mjs';
@@ -67,7 +67,7 @@ export class LessonPipeline {
   brief.agentSettings=agentSettings;
   brief.ai=publicAISelection(aiConfig);
   brief.targetLength=`Ориентир ${agentSettings.targetWords}, максимум ${agentSettings.maxWords} слов на каждом языке`;
-  brief.enrichmentPolicy=`Учебник и максимум ${agentSettings.externalSources} дополнительный источник. Без воды и повторов.`;
+  brief.enrichmentPolicy=`Учебник и максимум ${agentSettings.externalSources} дополнительный источник — только казахстанский ресурс. Без воды и повторов.`;
   await fs.writeFile(path.join(dir,'00-Заказ.json'),JSON.stringify(brief,null,2));
   const job={id,lessonId,dir,title,createdAt,status:'queued',stage:0,completed:[],attempt:0,message:'Заказ создан',runtime:runtime.version,aiConfig,...(selectedTopic?{pipelineVersion:2,stagePlan:fastStagePlan(agentSettings.externalSources)}:{})};this.jobs.set(id,job);await this.persist(job);void this.run(job);return this.publicJob(job);
   }finally{this.starting=false;}
@@ -99,7 +99,7 @@ export class LessonPipeline {
   try{
    await this.persist(job);
    const brief=JSON.parse(await fs.readFile(path.join(job.dir,'00-Заказ.json'),'utf8'));
-   const policy=brief.agentSettings?settingsPrompt(brief.agentSettings):'';
+   const policy=brief.agentSettings?settingsPrompt(brief.agentSettings):EXTERNAL_SOURCE_POLICY;
    while(job.stage<stages.length&&!job.cancelled){
     const [key,role,artifact]=stages[job.stage],file=artifact??`${job.title}.lesson.json`;
     job.message=job.repairStage===key?`Исправление результата по технической проверке: ${role}`:`Выполняется: ${role}`;job.currentStage=key;job.stageStartedAt=new Date().toISOString();delete job.stageFinishedAt;delete job.finishedAt;job.lastActivityAt=job.stageStartedAt;job.currentAction='Запускает агента этапа';job.activityCount=0;

@@ -22,7 +22,7 @@ async function fixture(t,runtime,{failResearch=false,changeAfterSource=false}={}
   if(args[0]==='--version'){setImmediate(()=>{child.stdout.write('fixture-cli 1.0');finish(0);});return child;}
   let prompt='';child.stdin.on('data',chunk=>prompt+=chunk);
   child.stdin.on('finish',()=>{void(async()=>{
-   const role=prompt.match(/отдельная роль (\w+)/)?.[1];calls.push({executable,args,role,options});
+   assert.match(prompt,/Дополнительные внешние источники — только казахстанские ресурсы/);const role=prompt.match(/отдельная роль (\w+)/)?.[1];calls.push({executable,args,role,options});
    if(role==='researcher'&&failResearch&&!failed){failed=true;finish(0,{type:'error',error:{status:429,type:'provider.free-limit',message:'SECRET'}});return;}
    const order=JSON.parse(await fs.readFile(path.join(options.cwd,'00-Заказ.json'),'utf8'));let file,data;
    if(role==='parser'){file='01-Источник учебника.json';data={sourceStatus:'ready'};if(changeAfterSource)await fs.writeFile(configFile,JSON.stringify({runtime:runtime==='codex'?'opencode':'codex',model:runtime==='codex'?'opencode/other':'other'}));}
