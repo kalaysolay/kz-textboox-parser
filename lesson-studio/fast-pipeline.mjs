@@ -6,6 +6,7 @@ import {prepareParsedSource} from './parsed-source.mjs';
 import {validateLesson} from './core.mjs';
 import {lessonBudget} from './generation-settings.mjs';
 import {hasOpenReviewIssues} from './review.mjs';
+import {publicAISelection} from './ai-config.mjs';
 import {researchSources,canReuseResearch} from './research-artifact.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex');
@@ -57,7 +58,7 @@ export async function runFastPipeline(pipeline,job){
   while(job.stage<stages.length&&!job.cancelled){
    const {key,execution}=stages[job.stage],file=files[key]??job.title+'.lesson.json';
    job.currentStage=key;job.stageStartedAt=new Date().toISOString();delete job.stageFinishedAt;delete job.finishedAt;job.lastActivityAt=job.stageStartedAt;job.currentAction=execution==='local'?'Читает выбранный раздел JSON':'Запускает '+stages[job.stage].label;job.message=stages[job.stage].label;job.activityCount=0;
-   await pipeline.persist(job);await pipeline.event(job,{event:'stage_started',stage:key,execution});
+   await pipeline.persist(job);await pipeline.event(job,{event:'stage_started',stage:key,execution,...(execution==='ai'?{ai:publicAISelection(job.aiConfig)}:{})});
    const reviewInputSha=key==='review'?sha(await fs.readFile(path.join(job.dir,job.title+'.lesson.json'))):null;
    if(key==='source'){
     pack=await sourcePack(pipeline,job,brief);
@@ -87,7 +88,7 @@ export async function runFastPipeline(pipeline,job){
     }
    }
    job.stageFinishedAt=new Date().toISOString();const durationMs=Date.parse(job.stageFinishedAt)-Date.parse(job.stageStartedAt);
-   job.completed.push({stage:key,file,sha256:sha(bytes),completedAt:job.stageFinishedAt,durationMs,execution});job.stage++;if(job.repairStage===key)delete job.repairStage;
+   job.completed.push({stage:key,file,sha256:sha(bytes),completedAt:job.stageFinishedAt,durationMs,execution,...(execution==='ai'?{ai:publicAISelection(job.aiConfig)}:{})});job.stage++;if(job.repairStage===key)delete job.repairStage;
    await pipeline.event(job,{event:'stage_completed',stage:key,file,sha256:sha(bytes),durationMs,execution});await pipeline.persist(job);
   }
   if(!job.cancelled){job.status='completed';job.currentAction='Урок создан и проверен';job.message='Урок создан и принят независимым редактором.';job.finishedAt=new Date().toISOString();}

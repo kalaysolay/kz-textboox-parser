@@ -48,6 +48,13 @@ test('invalid AI config remains visible in the generation catalog with lessons a
  assert.equal(response.status,200);assert.equal(response.body.runtime.available,false);assert.equal(response.body.runtime.error.code,'ai_config_invalid');assert.equal(response.body.books.length,1);
 });
 
+test('resume API forwards the explicit AI selection to the existing job',async t=>{
+ const calls=[],id='a'.repeat(24),pipeline={initialize:async()=>{},close:async()=>{},resume:async(...args)=>{calls.push(args);return {id,status:'running'};}};
+ const f=await fixture(t,pipeline),input={aiOverride:{runtime:'opencode',model:'provider/backup#high'}};
+ const res=await fetch(f.base+`/api/generation/${id}/resume`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
+ assert.equal(res.status,200);assert.deepEqual(calls,[[id,input]]);
+});
+
 test('save increments revision, invalidates review, preserves refs and writes exact previous revision',async t=>{
   const f=await fixture(t),doc=lesson();doc.title.ru='Десятичные дроби: урок';
   const saved=await f.put(doc);assert.equal(saved.status,200);assert.equal(saved.body.doc.revision,2);assert.equal(saved.body.doc.status,'draft');assert.deepEqual(saved.body.doc.blocks[1].sourceRefs,['author']);assert.equal(saved.body.review.ready,false);assert.notEqual(saved.body.hash,sha(f.raw));

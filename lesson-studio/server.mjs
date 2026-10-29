@@ -139,7 +139,7 @@ export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:provided
       }
       if(req.method==='POST'&&url.pathname==='/api/generation')return send(res,202,await pipeline.start(await jsonBody(req)));
       const jobRoute=url.pathname.match(/^\/api\/generation\/([a-f0-9]{24})\/(resume|stop)$/);
-      if(req.method==='POST'&&jobRoute)return send(res,200,await pipeline[jobRoute[2]](jobRoute[1]));
+      if(req.method==='POST'&&jobRoute)return send(res,200,await pipeline[jobRoute[2]](jobRoute[1],jobRoute[2]==='resume'?await jsonBody(req):undefined));
       if(req.method==='POST'&&url.pathname==='/api/damulab/connect')return send(res,200,await damulab.connect(await jsonBody(req)));
       if(req.method==='POST'&&url.pathname==='/api/damulab/disconnect')return send(res,200,damulab.disconnect());
       if(req.method==='GET'&&url.pathname==='/api/damulab/catalog')return send(res,200,await damulab.catalog(Object.fromEntries(url.searchParams)));

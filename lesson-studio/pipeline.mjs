@@ -73,13 +73,37 @@ export class LessonPipeline {
   const job={id,lessonId,dir,title,createdAt,status:'queued',stage:0,completed:[],attempt:0,message:'Заказ создан',runtime:runtime.version,aiConfig,...(selectedTopic?{pipelineVersion:2,stagePlan:fastStagePlan(agentSettings.externalSources)}:{})};this.jobs.set(id,job);await this.persist(job);void this.run(job);return this.publicJob(job);
   }finally{this.starting=false;}
  }
- async resume(id){const job=this.jobs.get(id);if(!job)throw fail(404,'job_missing','Запуск не найден.');if(this.running||this.starting)throw fail(409,'pipeline_busy','Другой запуск ещё работает.');if(job.status==='completed')return this.publicJob(job);
+ async resume(id,input={}){const job=this.jobs.get(id);if(!job)throw fail(404,'job_missing','Запуск не найден.');
+  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>k!=='aiOverride'))throw fail(422,'ai_override_invalid','Для продолжения допустимо только поле aiOverride.');
+  const changing=Object.hasOwn(input,'aiOverride');
+  if(this.starting||(this.running&&(this.running.job!==job||!changing)))throw fail(409,'pipeline_busy','Другой запуск ещё работает.');
+  if(job.status==='completed'){if(changing)throw fail(409,'job_completed','Этот урок уже завершён. Настройки завершённого заказа не изменяются.');return this.publicJob(job);}
   this.starting=true;try{
+  const saved=job.aiConfig??{...legacyAIConfig(),configSource:'legacy'};
+  let config=changing?await orderAIConfig(saved,input.aiOverride):saved;
+  if(changing&&config.runtime!==saved.runtime){
+   // Prefer a configured installation for the chosen CLI. A broken global
+   // config must not prevent resuming from the saved settings/PATH.
+   const defaults=await this.config().catch(error=>{if(error.code==='ai_config_invalid')return null;throw error;});
+   if(defaults?.runtime===config.runtime)config={...config,executable:defaults.executable};
+  }
+  const runtime=await this.available(config);
+  if(!runtime.available)throw fail(503,'ai_missing',changing?'Выбранный CLI недоступен. Проверьте установку; настройки заказа не изменены.':'Сохранённый CLI недоступен. Восстановите программу по прежнему пути; выбор этого заказа не изменён.');
+  if(job.status==='completed')throw fail(409,'job_completed','Урок завершился, пока проверялись настройки. Изменения не применены.');
+  if(this.running?.job===job){
+   await this.stop(id);
+   const deadline=Date.now()+15000;
+   while(this.running?.job===job){if(Date.now()>deadline)throw fail(409,'ai_stop_pending','Процесс ещё останавливается. Дождитесь остановки и повторите продолжение.');await new Promise(resolve=>setTimeout(resolve,50));}
+  }
   // Подтверждённый этап используется повторно только при точном совпадении байтов.
   for(const done of job.completed){const data=await fs.readFile(path.join(job.dir,done.file)).catch(()=>null);if(!data||sha(data)!==done.sha256)throw fail(409,'stage_changed','Артефакт завершённого этапа изменён. Нужна новая проверка перед продолжением.');}
-  const config=job.aiConfig??{...legacyAIConfig(),configSource:'legacy'},runtime=await this.available(config);
-  if(!runtime.available)throw fail(503,'ai_missing','Сохранённый CLI недоступен. Восстановите программу по прежнему пути; выбор этого заказа не изменён.');
   job.aiConfig={...config,cliVersion:runtime.version};
+  job.runtime=runtime.version;
+  if(changing){
+   const change={changedAt:new Date().toISOString(),stage:job.currentStage??null,from:publicAISelection(saved),to:publicAISelection(job.aiConfig)};
+   job.aiHistory=[...(job.aiHistory??[]),change];
+   await this.persist(job);await this.event(job,{event:'ai_changed',...change});
+  }
   void this.run(job);return this.publicJob(job);
   }finally{this.starting=false;}
  }
@@ -104,7 +128,7 @@ export class LessonPipeline {
    while(job.stage<stages.length&&!job.cancelled){
     const [key,role,artifact]=stages[job.stage],file=artifact??`${job.title}.lesson.json`;
     job.message=job.repairStage===key?`Исправление результата по технической проверке: ${role}`:`Выполняется: ${role}`;job.currentStage=key;job.stageStartedAt=new Date().toISOString();delete job.stageFinishedAt;delete job.finishedAt;job.lastActivityAt=job.stageStartedAt;job.currentAction='Запускает агента этапа';job.activityCount=0;
-    await this.persist(job);await this.event(job,{event:'stage_started',role,stage:key});
+    await this.persist(job);await this.event(job,{event:'stage_started',role,stage:key,ai:publicAISelection(job.aiConfig)});
     let sourceInput=null;
     if(key==='source'){this.activity(job,'Подготавливает выбранные страницы учебника');sourceInput=await this.prepareSource({repo:this.repo,dir:job.dir,brief,onSpawn:child=>{this.running.child=child;},onActivity:action=>this.activity(job,action),isCancelled:()=>job.cancelled});}
     let reuseSource=false;
@@ -148,7 +172,7 @@ export class LessonPipeline {
       }
     }
     if(job.repairStage===key)delete job.repairStage;
-    job.completed.push({stage:key,file,sha256:sha(bytes),completedAt:new Date().toISOString()});job.stage++;await this.event(job,{event:'stage_completed',role,stage:key,file,sha256:sha(bytes)});await this.persist(job);
+    job.completed.push({stage:key,file,sha256:sha(bytes),completedAt:new Date().toISOString(),ai:publicAISelection(job.aiConfig)});job.stage++;await this.event(job,{event:'stage_completed',role,stage:key,file,sha256:sha(bytes)});await this.persist(job);
    }
    if(!job.cancelled){job.status='completed';job.currentAction='Все этапы завершены';job.finishedAt=new Date().toISOString();job.message='Урок создан и принят независимым редактором. Откройте предпросмотр.';}
   }catch(error){job.status=job.cancelled?'interrupted':'needs_attention';job.message=job.cancelled?'Остановлено пользователем. Готовые этапы сохранены.':error.status?error.message:'Этап не завершён. Проверьте его артефакты и состояние CLI; можно продолжить.';job.errorCode=error.code??'runtime_failed';await this.event(job,{event:'stage_failed',stage:stages[job.stage]?.[0],code:job.errorCode});}

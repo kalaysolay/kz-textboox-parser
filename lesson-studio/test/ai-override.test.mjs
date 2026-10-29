@@ -81,3 +81,45 @@ test('an existing lesson is rejected without replacing its files or creating a n
  await assert.rejects(f.pipeline.start(f.input),e=>e.status===409&&e.code==='lesson_exists');
  assert.deepEqual(await fs.readFile(file),before);assert.equal(f.calls.length,calls);assert.equal(f.pipeline.jobs.size,1);
 });
+
+test('resume switches CLI only for remaining stages, preserves artifacts and records safe history',async t=>{
+ const f=await fixture(t,{interruptReview:true}),before=await fs.readFile(f.configFile),started=await f.pipeline.start(f.input);await f.settled();
+ const state=f.pipeline.jobs.get(started.id),done=structuredClone(state.completed),order=await fs.readFile(path.join(state.dir,'00-Заказ.json'));
+ await f.pipeline.resume(started.id,{aiOverride:{runtime:'codex',model:'backup-model',reasoningEffort:'low'}});const result=await f.settled();
+ assert.equal(result.status,'completed');assert.deepEqual(f.calls.map(c=>c.key),['author','review','review']);
+ assert.equal(f.calls.at(-1).ai.executable,'custom-codex');assert.equal(f.calls.at(-1).ai.model,'backup-model');assert.equal(f.calls.at(-1).ai.reasoningEffort,'low');
+ assert.deepEqual(state.completed.slice(0,done.length),done);assert.equal(state.completed.at(-1).ai.runtime,'codex');assert.equal(state.completed.find(s=>s.stage==='author').ai.runtime,'opencode');
+ assert.deepEqual(await fs.readFile(f.configFile),before);assert.deepEqual(await fs.readFile(path.join(state.dir,'00-Заказ.json')),order);
+ assert.equal(result.aiHistory.length,1);assert.equal(result.aiHistory[0].from.model,f.input.aiOverride.model);assert.equal(result.aiHistory[0].to.model,'backup-model');assert.doesNotMatch(JSON.stringify(result.aiHistory),/executable|custom-codex/);
+ const journal=await fs.readFile(path.join(state.dir,'Журнал.jsonl'),'utf8');assert.match(journal,/ai_changed/);assert.match(journal,/backup-model/);
+ const restored=new LessonPipeline({repo:f.pipeline.repo,lessonsRoot:f.root,configFile:f.configFile});await restored.initialize();assert.equal(restored.jobs.get(started.id).aiConfig.model,'backup-model');assert.equal(restored.list()[0].aiHistory.length,1);
+});
+
+test('same-CLI replacement works with an invalid default config; bad settings and missing CLI leave the order intact',async t=>{
+ const f=await fixture(t,{interruptReview:true}),started=await f.pipeline.start(f.input);await f.settled();const state=f.pipeline.jobs.get(started.id),saved=structuredClone(state.aiConfig);
+ await fs.writeFile(f.configFile,'INVALID');
+ await assert.rejects(f.pipeline.resume(started.id,{aiOverride:{model:'bad model'}}),e=>e.code==='ai_override_invalid');assert.deepEqual(state.aiConfig,saved);
+ f.pipeline.available=async()=>({available:false});await assert.rejects(f.pipeline.resume(started.id,{aiOverride:{model:'provider/backup'}}),e=>e.code==='ai_missing');assert.deepEqual(state.aiConfig,saved);assert.equal(state.aiHistory,undefined);
+ f.pipeline.available=async()=>({available:true,version:'backup-cli'});await f.pipeline.resume(started.id,{aiOverride:{model:'provider/backup'}});const result=await f.settled();assert.equal(result.status,'completed');assert.equal(result.ai.model,'provider/backup');assert.equal(result.runtime,'backup-cli');
+});
+
+test('model replacement waits for its active stage to stop and never interrupts it for an unavailable CLI',async t=>{
+ const f=await fixture(t),execute=f.pipeline.execute;let active=false,oldEnded=false;
+ f.pipeline.execute=async args=>{
+  if(args.key==='review'&&args.job.aiConfig.runtime==='opencode'){
+   active=true;for(let i=0;!args.job.cancelled&&i<1000;i++)await new Promise(r=>setTimeout(r,5));
+   oldEnded=true;return;
+  }
+  if(args.key==='review')assert.equal(oldEnded,true);
+  return execute(args);
+ };
+ const started=await f.pipeline.start(f.input);for(let i=0;!active&&i<200;i++)await new Promise(r=>setTimeout(r,5));assert.equal(active,true);
+ f.pipeline.available=async()=>({available:false});await assert.rejects(f.pipeline.resume(started.id,{aiOverride:{runtime:'codex',model:'backup'}}),e=>e.code==='ai_missing');assert.equal(f.pipeline.running.job.cancelled,false);assert.equal(oldEnded,false);
+ f.pipeline.available=async()=>({available:true,version:'replacement'});await f.pipeline.resume(started.id,{aiOverride:{runtime:'codex',model:'backup'}});const result=await f.settled();assert.equal(result.status,'completed');assert.equal(result.ai.runtime,'codex');assert.equal(result.completed.filter(s=>s.stage==='review').length,1);assert.equal(oldEnded,true);
+});
+
+test('changed completed artifacts and completed orders reject a model replacement',async t=>{
+ const f=await fixture(t,{interruptReview:true}),started=await f.pipeline.start(f.input);await f.settled();const state=f.pipeline.jobs.get(started.id),saved=structuredClone(state.aiConfig),file=path.join(state.dir,state.completed[0].file),bytes=await fs.readFile(file);
+ await fs.appendFile(file,' ');await assert.rejects(f.pipeline.resume(started.id,{aiOverride:{model:'provider/backup'}}),e=>e.code==='stage_changed');assert.deepEqual(state.aiConfig,saved);
+ await fs.writeFile(file,bytes);await f.pipeline.resume(started.id);await f.settled();await assert.rejects(f.pipeline.resume(started.id,{aiOverride:{model:'provider/backup'}}),e=>e.code==='job_completed');assert.deepEqual(state.aiConfig,saved);
+});

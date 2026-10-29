@@ -60,6 +60,13 @@ for(const runtime of ['codex','opencode'])test(`${runtime}: resume uses the save
  assert.ok(f.calls.every(c=>c.executable===f.selection.executable));
 });
 
+for(const runtime of ['codex','opencode'])test(`${runtime}: an explicit resume selection changes only remaining legacy stages`,async t=>{
+ const f=await fixture(t,runtime,{failResearch:true}),started=await f.start();await f.settled();
+ const target=runtime==='codex'?'opencode':'codex',model=target==='codex'?'backup-model':'opencode/backup-model',state=f.pipeline.jobs.get(started.id),source=structuredClone(state.completed[0]),oldCalls=f.calls.length;
+ await f.pipeline.resume(started.id,{aiOverride:{runtime:target,model}});const done=await f.settled();assert.equal(done.status,'completed');assert.deepEqual(state.completed[0],source);assert.equal(f.calls.filter(c=>c.role==='parser').length,1);
+ assert.ok(f.calls.slice(oldCalls).every(c=>c.args[c.args.indexOf('--model')+1]===model));assert.equal(state.completed.at(-1).ai.runtime,target);assert.equal(done.aiHistory[0].from.runtime,runtime);assert.equal(done.aiHistory[0].to.runtime,target);
+});
+
 test('legacy interrupted jobs stay on inherited Codex instead of switching to the new OpenCode config',async t=>{
  const f=await fixture(t,'opencode',{failResearch:true}),started=await f.start();await f.settled();
  const job=f.pipeline.jobs.get(started.id);delete job.aiConfig;
