@@ -6,6 +6,7 @@ import {prepareParsedSource} from './parsed-source.mjs';
 import {validateLesson} from './core.mjs';
 import {lessonBudget} from './generation-settings.mjs';
 import {hasOpenReviewIssues} from './review.mjs';
+import {researchSources,canReuseResearch} from './research-artifact.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex');
 const fail=(code,message)=>Object.assign(new Error(message),{status:422,code});
@@ -47,7 +48,7 @@ async function validation(job,brief){
 
 export async function runFastPipeline(pipeline,job){
  if(pipeline.running)return;
- pipeline.running={job,child:null};job.cancelled=false;job.status='running';delete job.errorCode;job.activeDurationMs??=0;job.runStartedAt=new Date().toISOString();
+ const previousError=job.errorCode;pipeline.running={job,child:null};job.cancelled=false;job.status='running';delete job.errorCode;job.activeDurationMs??=0;job.runStartedAt=new Date().toISOString();
  const stages=job.stagePlan;let pack;
  try{
   await fs.mkdir(path.join(job.dir,'logs'),{recursive:true});await pipeline.persist(job);
@@ -62,11 +63,14 @@ export async function runFastPipeline(pipeline,job){
     pack=await sourcePack(pipeline,job,brief);
     if(!brief.agentSettings.externalSources)await fs.writeFile(path.join(job.dir,files.research),'[]');
     await pipeline.event(job,{event:'source_loaded',stage:key,mode:pack.inputMode,sourceSha256:pack.source.sha256,pages:pack.source.pages,textCharacters:pack.text.length,textbookTasks:pack.textbookTasks.length});
+   }else if(key==='research'&&await canReuseResearch(path.join(job.dir,file),brief.agentSettings.externalSources,previousError)){
+    pipeline.activity(job,'Использует сохранённые дополнительные источники');
+    await pipeline.event(job,{event:'research_reused',stage:key,reason:'format_rechecked'});
    }else await pipeline.execute({job,key,prompt:await prompt(job,key,brief,pack,reviewInputSha),dir:job.dir,externalSources:brief.agentSettings.externalSources});
    if(job.cancelled)break;
    let bytes,data;
    try{bytes=await fs.readFile(path.join(job.dir,file));data=JSON.parse(bytes);}catch(error){if(error.code!=='ENOENT'&&!(error instanceof SyntaxError))throw error;await pipeline.technicalRepair(job,key,[{code:'artifact_json',message:'Сохрани '+file+' как корректный JSON, проверь экранирование через JSON.parse.'}]);continue;}
-   if(key==='research'&&(!Array.isArray(data)||data.length>brief.agentSettings.externalSources))throw fail('research_budget','Дополнительные источники должны быть массивом в пределах заказа.');
+   if(key==='research')researchSources(data,brief.agentSettings.externalSources);
    if(key==='author'){
     const result=await validation(job,brief);
     if(!result.ok){await pipeline.technicalRepair(job,key,result.errors);continue;}

@@ -43,6 +43,16 @@ test('research is called only when an additional source is requested',async t=>{
  const f=await fixture(t,{externalSources:1});await f.start();assert.equal((await f.settled()).status,'completed');assert.deepEqual(f.calls,['research','author','review']);
 });
 
+test('resume accepts saved wrapped research without another search or loss of metadata',async t=>{
+ const f=await fixture(t,{externalSources:1}),execute=f.pipeline.execute;
+ f.pipeline.execute=async args=>{await execute(args);if(args.key==='research')await fs.writeFile(path.join(args.dir,'Дополнительные источники.json'),JSON.stringify({sources:[{id:'a'},{id:'b'}]}));};
+ await f.start();let j=await f.settled();assert.equal(j.errorCode,'research_budget');assert.deepEqual(f.calls,['research']);
+ const state=f.pipeline.jobs.get(j.id),file=path.join(state.dir,'Дополнительные источники.json'),bytes=JSON.stringify({schemaVersion:2,sources:[{id:'a'}],note:'Замечания исследователя'});await fs.writeFile(file,bytes);
+ await f.pipeline.resume(j.id);j=await f.settled();assert.equal(j.status,'completed');assert.deepEqual(f.calls,['research','author','review']);assert.equal(await fs.readFile(file,'utf8'),bytes);
+ assert.match(await fs.readFile(path.join(state.dir,'Журнал.jsonl'),'utf8'),/research_reused/);
+ assert.equal(j.completed.find(s=>s.stage==='research').sha256,sha(Buffer.from(bytes)));
+});
+
 test('typing an exact unique textbook title also selects the direct JSON path',async t=>{
  const f=await fixture(t);await f.pipeline.start({bookId:'book',topicRu:'Колесницы',externalSources:0});
  const job=await f.settled();assert.equal(job.pipelineVersion,2);assert.equal(job.status,'completed');assert.deepEqual(f.calls,['author','review']);

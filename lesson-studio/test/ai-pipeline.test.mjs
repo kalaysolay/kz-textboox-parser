@@ -26,7 +26,7 @@ async function fixture(t,runtime,{failResearch=false,changeAfterSource=false}={}
    if(role==='researcher'&&failResearch&&!failed){failed=true;finish(0,{type:'error',error:{status:429,type:'provider.free-limit',message:'SECRET'}});return;}
    const order=JSON.parse(await fs.readFile(path.join(options.cwd,'00-Заказ.json'),'utf8'));let file,data;
    if(role==='parser'){file='01-Источник учебника.json';data={sourceStatus:'ready'};if(changeAfterSource)await fs.writeFile(configFile,JSON.stringify({runtime:runtime==='codex'?'opencode':'codex',model:runtime==='codex'?'opencode/other':'other'}));}
-   if(role==='researcher'){file='Дополнительные источники.json';data=[];}
+   if(role==='researcher'){file='Дополнительные источники.json';data={schemaVersion:2,sources:[],note:'Сохранённые замечания исследователя'};}
    if(role==='planner'){file='02-План.json';data={schemaVersion:2};}
    if(role==='generator'){file=`${order.topicRu}.lesson.json`;data={schemaVersion:2,id:order.id,revision:1,status:'draft',grade:5,title:pair(order.topicRu),subject:pair('История'),summary:pair('Описание'),estimatedMinutes:5,objectives:pair(['Цель']),sources:[{id:'author',type:'authored',title:'Автор',usage:pair('Пример')}],assets:[],blocks:[{id:'intro',type:'paragraph',origin:'authored',sourceRefs:['author'],content:pair('Проверенный пример')} ]};}
    if(role==='reviewer'){file='04-Ревью.json';data={lessonSha256:digest(await fs.readFile(path.join(options.cwd,`${order.topicRu}.lesson.json`))),verdict:'ready_for_preview',issues:[]};}
