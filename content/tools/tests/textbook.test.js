@@ -13,6 +13,11 @@ test('watermark with arbitrary whitespace is not lesson text', () => {
   assert.equal(inspectText(text).candidateUsable, false);
   assert.ok(inspectText(text).flags.includes('watermark_only'));
   assert.equal(inspectText(`${text}\nКоординатный луч имеет начало и единичный отрезок. Каждой точке соответствует число.`).candidateUsable, true);
+  const spacedOverlay = 'Все   учебники   Казахстана   ищите   на   сайтах   OKULYK.COM   и   OKULYK.KZ\n* ' +
+    'Книга предоставлена исключительно в образовательных целях согласно Приказа Министра образования и науки Республики Казахстан от 17 мая 2019 года № 217'.split('').join(' ');
+  assert.equal(inspectText(spacedOverlay).candidateUsable, false);
+  assert.ok(inspectText(spacedOverlay).flags.includes('watermark_only'));
+  assert.equal(inspectText(`${spacedOverlay}\nМиллион — это тысяча тысяч. Число записывается единицей с шестью нулями.`).candidateUsable, true);
 });
 test('native short definitions are warnings, not corrupt content', () => {
   assert.deepEqual(pageNumbers('1-3,3,5', 5), [1, 2, 3, 5]);

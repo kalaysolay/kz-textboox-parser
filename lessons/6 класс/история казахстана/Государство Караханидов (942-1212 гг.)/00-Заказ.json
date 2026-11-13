@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-6-7431e1be48",
+  "topicRu": "Государство Караханидов (942-1212 гг.)",
+  "topicKk": "",
+  "gradeNo": 6,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\6 класс\\history_bakina_6grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\6 класс\\История Казахстана Бакина Н. учебник для 6 класса.pdf",
+  "textbookTopic": {
+    "id": "7f36e65ed958e35a9cb20c76",
+    "title": "Государство Караханидов (942-1212 гг.)",
+    "titleRu": "Государство Караханидов (942-1212 гг.)",
+    "titleKk": "",
+    "pageStart": 53,
+    "pageEnd": 56,
+    "pageEndEstimated": true,
+    "sourceId": "t_301",
+    "lessonNo": null,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 0 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-31T10:29:38.146Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 0,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

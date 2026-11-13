@@ -133,13 +133,24 @@ export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:provided
         return send(res,200,{lessons:await Promise.all(entries.map(async i=>({id:i.id,title:i.doc?.title??{ru:path.basename(i.file)},subject:i.doc?.subject??{},grade:i.doc?.grade,status:i.doc?.status??'invalid',revision:i.doc?.revision,estimatedMinutes:i.doc?.estimatedMinutes,summary:i.doc?.summary??{},path:i.relative,hash:i.hash,review:reviewState(await maybeJSON(root,path.join(path.dirname(i.file),'04-Ревью.json')),i.hash)})))});
       }
       if(req.method==='GET'&&url.pathname==='/api/damulab')return send(res,200,damulab.status());
-      if(req.method==='GET'&&url.pathname==='/api/generation')return send(res,200,{jobs:pipeline.list(),serverTime:new Date().toISOString()});
+      if(req.method==='GET'&&url.pathname==='/api/generation'){
+        const ids=(url.searchParams.get('ids')||'').split(',').filter(Boolean);
+        if(ids.length>20||ids.some(id=>!/^[a-f0-9]{24}$/.test(id)))throw new ApiError(422,'poll_ids','Опрос допускает не более 20 ID заказов.');
+        const jobs=pipeline.list({summary:true,active:true,ids}).map(({aiHistory,...job})=>job);
+        return send(res,200,{jobs,serverTime:new Date().toISOString()});
+      }
+      if(req.method==='GET'&&url.pathname==='/api/generation/history'){
+        const limit=Number(url.searchParams.get('limit')??20),before=url.searchParams.get('before')||undefined;
+        if(!Number.isInteger(limit)||limit<1||limit>50||before&&!/^[a-f0-9]{24}$/.test(before))throw new ApiError(422,'history_page','Некорректная страница истории.');
+        const page=pipeline.list({summary:true,limit:limit+1,before}),jobs=page.slice(0,limit);
+        return send(res,200,{jobs,nextCursor:page.length>limit?jobs.at(-1).id:null});
+      }
       if(req.method==='GET'&&url.pathname==='/api/generation/catalog'){
         const [runtime,books,aiOptions]=await Promise.all([pipeline.available().catch(error=>{if(error.code==='ai_config_invalid')return {available:false,error:{code:error.code,message:error.message}};throw error;}),pipeline.books(),pipeline.runtimeOptions?.().catch(()=>[])??[]]);return send(res,200,{runtime,books,aiOptions});
       }
       if(req.method==='POST'&&url.pathname==='/api/generation')return send(res,202,await pipeline.start(await jsonBody(req)));
-      const jobRoute=url.pathname.match(/^\/api\/generation\/([a-f0-9]{24})\/(resume|stop)$/);
-      if(req.method==='POST'&&jobRoute)return send(res,200,await pipeline[jobRoute[2]](jobRoute[1],jobRoute[2]==='resume'?await jsonBody(req):undefined));
+      const jobRoute=url.pathname.match(/^\/api\/generation\/([a-f0-9]{24})\/(resume|stop|discard)$/);
+      if(req.method==='POST'&&jobRoute)return send(res,200,await pipeline[jobRoute[2]](jobRoute[1],jobRoute[2]!=='stop'?await jsonBody(req):undefined));
       if(req.method==='POST'&&url.pathname==='/api/damulab/connect')return send(res,200,await damulab.connect(await jsonBody(req)));
       if(req.method==='POST'&&url.pathname==='/api/damulab/disconnect')return send(res,200,damulab.disconnect());
       if(req.method==='GET'&&url.pathname==='/api/damulab/catalog')return send(res,200,await damulab.catalog(Object.fromEntries(url.searchParams)));
@@ -214,7 +225,7 @@ export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:provided
         res.writeHead(200,{'Content-Type':MIME[path.extname(file)]??'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff',...(publicFont?{'Access-Control-Allow-Origin':'*'}:{})});return res.end(data);
       }
       throw new ApiError(404,'not_found','Адрес не найден.');
-    } catch(error) {if(res.headersSent){res.end();return;}send(res,error.status??500,{error:{code:error.code??'server_error',message:error.status?error.message:'Внутренняя ошибка сервера.',...(error.validation?{validation:error.validation}:{})}});}
+    } catch(error) {if(res.headersSent){res.end();return;}send(res,error.status??500,{error:{code:error.code??'server_error',message:error.status?error.message:'Внутренняя ошибка сервера.',...(error.validation?{validation:error.validation}:{}),...(error.details?{details:error.details}:{})}});}
   });
   server.once('close',()=>{preview.close();damulab.disconnect({force:true});void pipeline.close();});
   server.once('error',()=>preview.close());

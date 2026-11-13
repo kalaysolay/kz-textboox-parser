@@ -12,6 +12,7 @@ import {loadAIConfig,legacyAIConfig,publicAISelection,orderAIConfig,runtimeExecu
 import {probeAI,runAIStage,stopAIProcess} from './ai-runtime.mjs';
 import {prepareSourceInput,sourceArtifactErrors,sourceArtifactReview,sourceStageContract} from './source-input.mjs';
 import {fastStagePlan,runFastPipeline} from './fast-pipeline.mjs';
+import {replacementState,archiveGeneration} from './generation-archive.mjs';
 
 const sha=v=>createHash('sha256').update(v).digest('hex');
 const fail=(status,code,message)=>Object.assign(new Error(message),{status,code});
@@ -36,8 +37,16 @@ export class LessonPipeline {
   return textbookCatalog({repo:this.repo,lessonsRoot:this.root});
  }
  publicJob(j){const {aiConfig,...safe}=j;return{...safe,dir:undefined,ai:publicAISelection(aiConfig??{runtime:'codex',configSource:'legacy'}),...progressSnapshot(j,this.running?.job===j?this.running.child:null)};}
- list(){return[...this.jobs.values()].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(j=>this.publicJob(j));}
+ list({summary=false,active=false,ids=[],limit,before}={}){let selected=[...this.jobs.values()].filter(j=>!active||['running','queued'].includes(j.status)||ids.includes(j.id)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)||b.id.localeCompare(a.id));
+  if(before){const i=selected.findIndex(j=>j.id===before);if(i<0)throw fail(422,'history_cursor','История изменилась. Обновите список заказов.');selected=selected.slice(i+1);}
+  if(limit!==undefined)selected=selected.slice(0,limit);
+  return selected.map(j=>{
+  const job=this.publicJob(j);if(!summary)return job;
+  const fields=['id','createdAt','lessonId','title','status','stage','stagePlan','message','errorCode','ai','aiHistory','currentAction','lastActivityAt','totalDurationMs','stageDurationMs','idleMs','quiet','processAlive'];
+  return Object.fromEntries(fields.filter(key=>job[key]!==undefined).map(key=>[key,job[key]]));
+ });}
  async persist(job){
+  if(job.archived)return;
   const data=JSON.stringify(job,null,2),file=path.join(this.jobsDir,job.id+'.json');
   const write=(this.writes.get(job.id)??Promise.resolve()).catch(()=>{}).then(async()=>{await fs.writeFile(file+'.tmp',data);await fs.rename(file+'.tmp',file);});
   this.writes.set(job.id,write);try{await write;}finally{if(this.writes.get(job.id)===write)this.writes.delete(job.id);}
@@ -62,7 +71,12 @@ export class LessonPipeline {
   const config=await orderAIConfig(await this.config(),input.aiOverride),runtime=await this.available(config);if(!runtime.available)throw fail(503,'ai_missing',`${config.runtime==='opencode'?'OpenCode':'Codex'} CLI не найден. Проверьте executable в ai.config.json и PATH.`);
   const aiConfig={...config,cliVersion:runtime.version};
   const dir=path.join(this.root,`${book.grade} класс`,safeName(book.subjectRu),title);
-  try{await fs.mkdir(dir,{recursive:false});}catch(error){if(error.code==='ENOENT'){await fs.mkdir(path.dirname(dir),{recursive:true});await fs.mkdir(dir);}else if(error.code==='EEXIST')throw fail(409,'lesson_exists','Каталог этой темы уже существует. Откройте его или задайте другое название.');else throw error;}
+  let replacement;
+  try{await fs.mkdir(dir,{recursive:false});}catch(error){if(error.code==='ENOENT'){await fs.mkdir(path.dirname(dir),{recursive:true});await fs.mkdir(dir);}else if(error.code==='EEXIST'){
+   const state=await replacementState(this,dir);
+   if(input.replacementToken!==state.token){const conflict=fail(409,'lesson_exists','Урок или заказ с таким названием уже существует. Можно подтвердить генерацию заново; прежние файлы сохранятся в архиве.');conflict.details={replacementToken:state.token,title:state.title,hasLesson:state.hasLesson};throw conflict;}
+   replacement=await archiveGeneration(this,dir,input.replacementToken);await fs.mkdir(dir);
+  }else throw error;}
   const lessonId=`lesson-${book.grade}-${randomBytes(5).toString('hex')}`,id=randomBytes(12).toString('hex'),createdAt=new Date().toISOString();
   const brief={schemaVersion:2,id:lessonId,topicRu:title,topicKk:String(input.topicKk||selectedTopic?.titleKk||'').trim(),gradeNo:book.grade,subjectRu:book.subjectRu,subjectKk,parsedTextbookPath:book.parsedTextbookPath,pdfTextbookPath:book.pdfTextbookPath,...(selectedTopic?{textbookTopic:selectedTopic}:{}),languageMode:'BOTH',targetLength:'По широте темы, полноценное школьное объяснение',mediaPolicy:'no_generated_images',enrichmentPolicy:'Учебник — основа. Проверенные внешние материалы и авторские объяснения отмечаются отдельно.',createdAt};
   brief.agentSettings=agentSettings;
@@ -70,7 +84,7 @@ export class LessonPipeline {
   brief.targetLength=`Ориентир ${agentSettings.targetWords}, максимум ${agentSettings.maxWords} слов на каждом языке`;
   brief.enrichmentPolicy=`Учебник и максимум ${agentSettings.externalSources} дополнительный источник. Без воды и повторов.`;
   await fs.writeFile(path.join(dir,'00-Заказ.json'),JSON.stringify(brief,null,2));
-  const job={id,lessonId,dir,title,createdAt,status:'queued',stage:0,completed:[],attempt:0,message:'Заказ создан',runtime:runtime.version,aiConfig,...(selectedTopic?{pipelineVersion:2,stagePlan:fastStagePlan(agentSettings.externalSources)}:{})};this.jobs.set(id,job);await this.persist(job);void this.run(job);return this.publicJob(job);
+  const job={id,lessonId,dir,title,createdAt,status:'queued',stage:0,completed:[],attempt:0,message:'Заказ создан',runtime:runtime.version,aiConfig,...(replacement?{replaces:replacement}:{}),...(selectedTopic?{pipelineVersion:2,stagePlan:fastStagePlan(agentSettings.externalSources)}:{})};this.jobs.set(id,job);await this.persist(job);void this.run(job);return this.publicJob(job);
   }finally{this.starting=false;}
  }
  async resume(id,input={}){const job=this.jobs.get(id);if(!job)throw fail(404,'job_missing','Запуск не найден.');
@@ -111,6 +125,12 @@ export class LessonPipeline {
   if(this.running?.job===job&&this.running.child)stopAIProcess(this.running.child);
   job.status='interrupted';job.stageFinishedAt=new Date().toISOString();job.message='Остановлено пользователем. Готовые этапы сохранены.';await this.persist(job);return this.publicJob(job);
  }
+ async discard(id,input={}){
+  if(this.starting)throw fail(409,'pipeline_busy','Другой запуск ещё подготавливается.');
+  const job=this.jobs.get(id);if(!job)throw fail(404,'job_missing','Запуск не найден.');
+  if(input.confirmed!==true)throw fail(422,'confirmation_required','Подтвердите удаление старой записи. Файлы будут сохранены в архиве.');
+  this.starting=true;try{const state=await replacementState(this,job.dir);return await archiveGeneration(this,job.dir,state.token);}finally{this.starting=false;}
+ }
  async technicalRepair(job,key,errors){
   await fs.writeFile(path.join(job.dir,'Техническая проверка.json'),JSON.stringify({stage:key,errors},null,2));
   job.technicalRepairs??={};
@@ -120,7 +140,7 @@ export class LessonPipeline {
  }
  async run(job){
   if(job.pipelineVersion===2)return runFastPipeline(this,job);
-  if(this.running)return;const previousError=job.errorCode;this.running={job,child:null};job.cancelled=false;job.status='running';delete job.errorCode;
+  if(this.running)return;const previousError=job.errorCode;this.running={job,child:null};job.cancelled=false;job.status='running';delete job.errorCode;delete job.errorDetails;
   try{
    await this.persist(job);
    const brief=JSON.parse(await fs.readFile(path.join(job.dir,'00-Заказ.json'),'utf8'));
@@ -175,10 +195,10 @@ export class LessonPipeline {
     job.completed.push({stage:key,file,sha256:sha(bytes),completedAt:new Date().toISOString(),ai:publicAISelection(job.aiConfig)});job.stage++;await this.event(job,{event:'stage_completed',role,stage:key,file,sha256:sha(bytes)});await this.persist(job);
    }
    if(!job.cancelled){job.status='completed';job.currentAction='Все этапы завершены';job.finishedAt=new Date().toISOString();job.message='Урок создан и принят независимым редактором. Откройте предпросмотр.';}
-  }catch(error){job.status=job.cancelled?'interrupted':'needs_attention';job.message=job.cancelled?'Остановлено пользователем. Готовые этапы сохранены.':error.status?error.message:'Этап не завершён. Проверьте его артефакты и состояние CLI; можно продолжить.';job.errorCode=error.code??'runtime_failed';await this.event(job,{event:'stage_failed',stage:stages[job.stage]?.[0],code:job.errorCode});}
+  }catch(error){job.status=job.cancelled?'interrupted':'needs_attention';job.message=job.cancelled?'Остановлено пользователем. Готовые этапы сохранены.':error.status?error.message:'Этап не завершён. Проверьте его артефакты и состояние CLI; можно продолжить.';job.errorCode=error.code??'runtime_failed';if(error.runtimeDiagnostic)job.errorDetails=error.runtimeDiagnostic;job.currentAction=job.cancelled?'Генерация остановлена; готовые этапы сохранены':'Этап завершился с ошибкой; можно продолжить';await this.event(job,{event:'stage_failed',stage:stages[job.stage]?.[0],code:job.errorCode,...(job.errorDetails?{details:job.errorDetails}:{})});}
   finally{clearTimeout(this.progressTimer);this.progressTimer=null;job.stageFinishedAt??=new Date().toISOString();try{await this.persist(job);}finally{this.running=null;}}
  }
  async event(job,entry){const data=JSON.stringify({timestamp:new Date().toISOString(),actor:'lesson-studio-pipeline',...entry})+'\n';const queued=(this.events.get(job.id)??Promise.resolve()).catch(()=>{}).then(()=>fs.appendFile(path.join(job.dir,'Журнал.jsonl'),data));this.events.set(job.id,queued);try{await queued;}finally{if(this.events.get(job.id)===queued)this.events.delete(job.id);}}
  async close(){if(this.running)await this.stop(this.running.job.id);}
- runStage({job,key,prompt,dir,externalSources}){return runAIStage({config:job.aiConfig??legacyAIConfig(),repo:this.repo,key,prompt,dir,externalSources,spawnProcess:this.spawnRuntime,onSpawn:child=>{this.running.child=child;},onActivity:action=>this.activity(job,action)});}
+ runStage({job,key,prompt,dir,externalSources}){return runAIStage({config:job.aiConfig??legacyAIConfig(),repo:this.repo,key,prompt,dir,externalSources,preparedOnly:job.pipelineVersion===2&&['author','review'].includes(key),spawnProcess:this.spawnRuntime,onSpawn:child=>{this.running.child=child;},onActivity:action=>this.activity(job,action)});}
 }

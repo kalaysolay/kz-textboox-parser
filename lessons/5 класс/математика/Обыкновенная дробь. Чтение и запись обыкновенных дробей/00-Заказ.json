@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-60d2fa3e3d",
+  "topicRu": "Обыкновенная дробь. Чтение и запись обыкновенных дробей",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "математика",
+  "subjectKk": "Математика",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\математика\\5 класс\\math_aldamuratova_5grade_part1_parsed_v2.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\5 класс\\Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+  "textbookTopic": {
+    "id": "df297dbc0f2a698406bdcf53",
+    "title": "Обыкновенная дробь. Чтение и запись обыкновенных дробей",
+    "titleRu": "Обыкновенная дробь. Чтение и запись обыкновенных дробей",
+    "titleKk": "",
+    "pageStart": 122,
+    "pageEnd": 129,
+    "pageEndEstimated": true,
+    "sourceId": null,
+    "lessonNo": 23,
+    "parentTitle": null,
+    "confidence": null
+  },
+  "languageMode": "BOTH",
+  "targetLength": "По широте темы, полноценное школьное объяснение",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник — основа. Проверенные внешние материалы и авторские объяснения отмечаются отдельно.",
+  "createdAt": "2026-10-23T08:42:11.956Z"
+}

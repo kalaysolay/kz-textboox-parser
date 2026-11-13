@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-8ac8844e0b",
+  "topicRu": "Эпоха бронзы (2-1-е тысячелетия до н.э.)",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\5 класс\\history_kumekov_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Кумеков Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "a858f20364b0da0c3f79c198",
+    "title": "Эпоха бронзы (2-1-е тысячелетия до н.э.)",
+    "titleRu": "Эпоха бронзы (2-1-е тысячелетия до н.э.)",
+    "titleKk": "",
+    "pageStart": 42,
+    "pageEnd": 47,
+    "pageEndEstimated": true,
+    "sourceId": "t_11",
+    "lessonNo": 14,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 0 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-30T20:04:55.808Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 0,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

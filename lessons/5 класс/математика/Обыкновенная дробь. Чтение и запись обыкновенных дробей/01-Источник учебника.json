@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-60d2fa3e3d",
+  "revision": 1,
+  "status": "draft",
+  "artifactType": "textbook_source",
+  "role": "parser",
+  "createdAt": "2026-10-23T08:49:19.271Z",
+  "title": {
+    "ru": "Обыкновенная дробь. Чтение и запись обыкновенных дробей",
+    "kk": "Жай бөлшек. Жай бөлшектерді оқу және жазу"
+  },
+  "titleKkProvenance": "Перевод метаданных, не цитата из русскоязычного учебника.",
+  "grade": 5,
+  "subject": {
+    "ru": "математика",
+    "kk": "Математика"
+  },
+  "sourceStatus": "ready",
+  "sourceStatusNote": "Все извлечённые положения и примеры сверены с PNG; blocker/major нет. Перевод на казахский требуется на авторском этапе. Статус относится только к источнику.",
+  "textbookTopic": {
+    "requestedId": "df297dbc0f2a698406bdcf53",
+    "sourceTopicId": "3.1",
+    "sourceOriginalIndex": 30,
+    "title": "Обыкновенная дробь. Чтение и запись обыкновенных дробей",
+    "idVerified": true,
+    "idVerificationNote": "ID заказа отсутствует в parsed; раздел выбран по точному совпадению названия и диапазона. Код 3.1 подтверждён заголовком PDF с. 122 и parsed topics_with_pages[30].",
+    "pageStart": 122,
+    "pageEnd": 129,
+    "pageEndEstimated": false,
+    "boundaryVerification": {
+      "method": "visual_png",
+      "lastPage": 129,
+      "nextTopicStartBookPage": 130,
+      "contentRangeExpanded": false,
+      "boundaryManifest": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\boundary\\manifest.json",
+      "evidence": "С. 129: ключевые факты и ответы раздела 3.1. С. 130: заголовок 3.2 «Основное свойство дроби. Сокращение дробей». Нижняя подготовительная задача с. 129 ведёт к следующей теме и исключена."
+    }
+  },
+  "textbook": {
+    "sourceId": "textbook-aldamuratova-2017-part1",
+    "pdfPath": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\5 класс\\Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+    "sha256": "d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390",
+    "parsedPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\математика\\5 класс\\math_aldamuratova_5grade_part1_parsed_v2.json",
+    "parsedSha256": "e703b4eaaca3dc30a1e9e973524b08cce0ba4ac9f6a68d502c95d7fd0cbcb0cb",
+    "bibliography": {
+      "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы",
+      "subject": "Математика",
+      "grade": 5,
+      "part": 1,
+      "authors": [
+        "Алдамуратова Т. А.",
+        "Байшоланова К. С.",
+        "Байшоланов Е. С."
+      ],
+      "publisher": "Атамура",
+      "city": "Алматы",
+      "publication_year": 2017,
+      "page_count": 224,
+      "isbn": {
+        "part_1": "978-601-306-725-4",
+        "overall": "978-601-306-724-7"
+      },
+      "languages": [
+        "ru"
+      ],
+      "udc": "373.167.1",
+      "bbc": "22.1я72"
+    },
+    "bibliographyVerifiedPdfPage": 2,
+    "pageStart": 122,
+    "pageEnd": 129,
+    "pages": [
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129
+    ],
+    "manifestPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pages\\manifest.json",
+    "pdfPageMapping": {
+      "offset": 0,
+      "formula": "pdfPage = bookPage",
+      "verified": true,
+      "evidence": "Визуально совпадают печатные номера 3, 122–130 с физическими страницами PDF.",
+      "verifiedPdfPages": [
+        3,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "textbook-aldamuratova-2017-part1",
+      "type": "textbook",
+      "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы",
+      "path": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\5 класс\\Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+      "sha256": "d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390",
+      "pages": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "bibliography": {
+        "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы",
+        "subject": "Математика",
+        "grade": 5,
+        "part": 1,
+        "authors": [
+          "Алдамуратова Т. А.",
+          "Байшоланова К. С.",
+          "Байшоланов Е. С."
+        ],
+        "publisher": "Атамура",
+        "city": "Алматы",
+        "publication_year": 2017,
+        "page_count": 224,
+        "isbn": {
+          "part_1": "978-601-306-725-4",
+          "overall": "978-601-306-724-7"
+        },
+        "languages": [
+          "ru"
+        ],
+        "udc": "373.167.1",
+        "bbc": "22.1я72"
+      },
+      "usage": {
+        "ru": "Доля, дробь, числитель, знаменатель; чтение и запись дробей, связь с делением, разобранные примеры.",
+        "kk": "Үлес, жай бөлшек, алым, бөлім; бөлшектерді оқу және жазу, бөлумен байланысы, талданған мысалдар."
+      }
+    }
+  ],
+  "keyIdeas": [
+    {
+      "id": "idea-share",
+      "statement": "Доля – это каждая из равных частей единицы",
+      "language": "ru",
+      "isDirectQuote": true,
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        122
+      ],
+      "evidence": [
+        {
+          "bookPage": 122,
+          "pdfPage": 122,
+          "region": "Рамка справа от первого абзаца, над рис. 3.1",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_122.png",
+          "pngSha256": "278e5ef5d19f13288fa2aa6bff6fe315bb787eacbe76c66348bad48f8d05f65d",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-fraction",
+      "statement": "Обыкновенной дробью называется число, состоящее из нескольких равных частей единицы (в том числе и из одной части).",
+      "language": "ru",
+      "isDirectQuote": true,
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        129
+      ],
+      "evidence": [
+        {
+          "bookPage": 129,
+          "pdfPage": 129,
+          "region": "Ключевые факты, пункт 1",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_129.png",
+          "pngSha256": "ac108f931bc1937a6e55abb618d960b7f6b699d8d3963763ba88e6b94589255e",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-reading",
+      "statement": "При чтении обыкновенной дроби сначала читают число над чертой – количественное числительное в женском роде. Затем читают число под чертой – порядковое числительное.",
+      "language": "ru",
+      "isDirectQuote": true,
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        122
+      ],
+      "evidence": [
+        {
+          "bookPage": 122,
+          "pdfPage": 122,
+          "region": "Раздел II, правило перед «Проверьте себя»",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_122.png",
+          "pngSha256": "278e5ef5d19f13288fa2aa6bff6fe315bb787eacbe76c66348bad48f8d05f65d",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-denominator",
+      "statement": "Число под чертой дроби показывает, на сколько равных частей разделено целое. Его называют знаменателем дроби.",
+      "language": "ru",
+      "isDirectQuote": true,
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Раздел III, первый абзац",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-numerator",
+      "statement": "Число над чертой дроби показывает, сколько таких частей взято. Его называют числителем дроби.",
+      "language": "ru",
+      "isDirectQuote": true,
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Раздел III, второй абзац",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-domain",
+      "statement": "Числителем дроби может быть любое натуральное число или нуль, а знаменателем – любое натуральное число.",
+      "language": "ru",
+      "isDirectQuote": true,
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        129
+      ],
+      "evidence": [
+        {
+          "bookPage": 129,
+          "pdfPage": 129,
+          "region": "Ключевые факты, текст после пункта 2",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_129.png",
+          "pngSha256": "ac108f931bc1937a6e55abb618d960b7f6b699d8d3963763ba88e6b94589255e",
+          "verified": true
+        }
+      ],
+      "formula": "$\\frac{a}{b},\\quad a\\in\\{0,1,2,\\ldots\\},\\quad b\\in\\{1,2,3,\\ldots\\}$"
+    },
+    {
+      "id": "idea-fraction-bar",
+      "statement": "В записи обыкновенных дробей знак «–» называется дробной чертой. Черта дроби означает действие деления.",
+      "language": "ru",
+      "isDirectQuote": true,
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Под ответом задачи о яблоке",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-quotient",
+      "statement": "Частное от деления натуральных чисел можно записать в виде дроби, числитель которой равен делимому, а знаменатель – делителю.",
+      "language": "ru",
+      "isDirectQuote": true,
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Голубая рамка в нижней половине страницы",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ],
+      "formula": "$a:b=\\frac{a}{b}$"
+    },
+    {
+      "id": "idea-natural-as-fraction",
+      "statement": "Любое натуральное число можно представить в виде обыкновенной дроби с любым натуральным знаменателем.",
+      "language": "ru",
+      "isDirectQuote": true,
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Абзац перед заключительным примером",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "example-square",
+      "usable": true,
+      "origin": "textbook",
+      "language": "ru",
+      "statement": "Квадрат разделен на восемь равных частей (долей), и три восьмых этого квадрата закрашено.",
+      "solution": "3/8; читаем: «три восьмых».",
+      "formula": "$\\frac{3}{8}$",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        122
+      ],
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 122,
+          "pdfPage": 122,
+          "region": "Первый абзац и рис. 3.1",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_122.png",
+          "pngSha256": "278e5ef5d19f13288fa2aa6bff6fe315bb787eacbe76c66348bad48f8d05f65d",
+          "verified": true
+        }
+      ],
+      "transcriptionNote": "Линейная запись дробей и KaTeX; переносы сняты; условия и ответы переданы с минимальной нормализацией, а не как сплошная цитата.",
+      "note": "Содержимое первого абзаца сокращено; это описание примера, не дословная цитата всего абзаца. Изображение не требуется добавлять в урок."
+    },
+    {
+      "id": "example-reading",
+      "usable": true,
+      "origin": "textbook",
+      "language": "ru",
+      "statement": "Прочитайте обыкновенные дроби: 1/4; 2/5; 4/8.",
+      "solution": "Дробь 1/4 читают: «одна четвертая», дробь 2/5 читают: «две пятых», дробь 4/8 читают: «четыре восьмых».",
+      "formula": "$\\frac{1}{4};\\ \\frac{2}{5};\\ \\frac{4}{8}$",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        122
+      ],
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 122,
+          "pdfPage": 122,
+          "region": "Проверьте себя внизу страницы",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_122.png",
+          "pngSha256": "278e5ef5d19f13288fa2aa6bff6fe315bb787eacbe76c66348bad48f8d05f65d",
+          "verified": true
+        }
+      ],
+      "transcriptionNote": "Линейная запись дробей и KaTeX; переносы сняты; условия и ответы переданы с минимальной нормализацией, а не как сплошная цитата."
+    },
+    {
+      "id": "example-apple",
+      "usable": true,
+      "origin": "textbook",
+      "language": "ru",
+      "statement": "Мальчик разделил яблоко на 3 равные части (доли), из них он взял 2 части. Какую часть яблока взял мальчик?",
+      "solution": "Мальчик взял 2/3 яблока; 2 – числитель, 3 – знаменатель.",
+      "formula": "$\\frac{2}{3}$",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Задача и ответ в середине страницы",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ],
+      "transcriptionNote": "Линейная запись дробей и KaTeX; переносы сняты; условия и ответы переданы с минимальной нормализацией, а не как сплошная цитата."
+    },
+    {
+      "id": "example-division",
+      "usable": true,
+      "origin": "textbook",
+      "language": "ru",
+      "statement": "Частные записаны в виде дробей.",
+      "solution": "12 : 4 = 12/4; 100 : 25 = 100/25; 90 : 18 = 90/18.",
+      "formula": "$12:4=\\frac{12}{4};\\quad100:25=\\frac{100}{25};\\quad90:18=\\frac{90}{18}$",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Строка «Например» под голубой рамкой",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ],
+      "transcriptionNote": "Линейная запись дробей и KaTeX; переносы сняты; условия и ответы переданы с минимальной нормализацией, а не как сплошная цитата.",
+      "machineChecks": [
+        {
+          "expression": "12/4",
+          "expected": "3"
+        },
+        {
+          "expression": "100/25",
+          "expected": "4"
+        },
+        {
+          "expression": "90/18",
+          "expected": "5"
+        }
+      ]
+    },
+    {
+      "id": "example-natural",
+      "usable": true,
+      "origin": "textbook",
+      "language": "ru",
+      "statement": "Представление числа 3 в виде дроби.",
+      "solution": "3 = 3 : 1 = 3/1, или 3 = 3/1; 3 = 12 : 4 = 12/4, или 3 = 12/4.",
+      "formula": "$3=3:1=\\frac{3}{1};\\quad3=12:4=\\frac{12}{4}$",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Последние строки страницы",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ],
+      "transcriptionNote": "Линейная запись дробей и KaTeX; переносы сняты; условия и ответы переданы с минимальной нормализацией, а не как сплошная цитата.",
+      "machineChecks": [
+        {
+          "expression": "3/1",
+          "expected": "3"
+        },
+        {
+          "expression": "12/4",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": "example-zero-numerator",
+      "usable": true,
+      "origin": "textbook",
+      "language": "ru",
+      "statement": "Названы числители и знаменатели дробей 7/10; 4/9; 0/8.",
+      "solution": "7, 4, 0 – числители, а 10, 9, 8 – знаменатели дроби.",
+      "formula": "$\\frac{7}{10};\\ \\frac{4}{9};\\ \\frac{0}{8}$",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        129
+      ],
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 129,
+          "pdfPage": 129,
+          "region": "Ключевые факты, пример 2",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_129.png",
+          "pngSha256": "ac108f931bc1937a6e55abb618d960b7f6b699d8d3963763ba88e6b94589255e",
+          "verified": true
+        }
+      ],
+      "transcriptionNote": "Линейная запись дробей и KaTeX; переносы сняты; условия и ответы переданы с минимальной нормализацией, а не как сплошная цитата.",
+      "machineChecks": [
+        {
+          "expression": "0/8",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "example-quotient-summary",
+      "usable": true,
+      "origin": "textbook",
+      "language": "ru",
+      "statement": "Запись деления в виде дроби.",
+      "solution": "12 : 5 = 12/5; 19 : 4 = 19/4; 6 : 7 = 6/7.",
+      "formula": "$12:5=\\frac{12}{5};\\quad19:4=\\frac{19}{4};\\quad6:7=\\frac{6}{7}$",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        129
+      ],
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 129,
+          "pdfPage": 129,
+          "region": "Ключевые факты, пример 3",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_129.png",
+          "pngSha256": "ac108f931bc1937a6e55abb618d960b7f6b699d8d3963763ba88e6b94589255e",
+          "verified": true
+        }
+      ],
+      "transcriptionNote": "Линейная запись дробей и KaTeX; переносы сняты; условия и ответы переданы с минимальной нормализацией, а не как сплошная цитата.",
+      "machineChecks": [
+        {
+          "expression": "12/5",
+          "expected": "12/5"
+        },
+        {
+          "expression": "19/4",
+          "expected": "19/4"
+        },
+        {
+          "expression": "6/7",
+          "expected": "6/7"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "term-1",
+      "ru": "доля",
+      "kk": "",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        122
+      ],
+      "evidence": [
+        {
+          "bookPage": 122,
+          "pdfPage": 122,
+          "region": "Определение или обозначение термина в основном тексте / ключевых фактах",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_122.png",
+          "pngSha256": "278e5ef5d19f13288fa2aa6bff6fe315bb787eacbe76c66348bad48f8d05f65d",
+          "verified": true
+        }
+      ],
+      "kkStatus": "absent_in_russian_textbook"
+    },
+    {
+      "id": "term-2",
+      "ru": "обыкновенная дробь",
+      "kk": "",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        122
+      ],
+      "evidence": [
+        {
+          "bookPage": 122,
+          "pdfPage": 122,
+          "region": "Определение или обозначение термина в основном тексте / ключевых фактах",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_122.png",
+          "pngSha256": "278e5ef5d19f13288fa2aa6bff6fe315bb787eacbe76c66348bad48f8d05f65d",
+          "verified": true
+        }
+      ],
+      "kkStatus": "absent_in_russian_textbook"
+    },
+    {
+      "id": "term-3",
+      "ru": "числитель дроби",
+      "kk": "",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Определение или обозначение термина в основном тексте / ключевых фактах",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ],
+      "kkStatus": "absent_in_russian_textbook"
+    },
+    {
+      "id": "term-4",
+      "ru": "знаменатель дроби",
+      "kk": "",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Определение или обозначение термина в основном тексте / ключевых фактах",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ],
+      "kkStatus": "absent_in_russian_textbook"
+    },
+    {
+      "id": "term-5",
+      "ru": "дробная черта",
+      "kk": "",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Определение или обозначение термина в основном тексте / ключевых фактах",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ],
+      "kkStatus": "absent_in_russian_textbook"
+    },
+    {
+      "id": "term-6",
+      "ru": "частное",
+      "kk": "",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "evidence": [
+        {
+          "bookPage": 123,
+          "pdfPage": 123,
+          "region": "Определение или обозначение термина в основном тексте / ключевых фактах",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_123.png",
+          "pngSha256": "cf1f49e2696e016e6d1a04b941f80a8e65b4738464eaee88cbb3af6abe13a0ee",
+          "verified": true
+        }
+      ],
+      "kkStatus": "absent_in_russian_textbook"
+    },
+    {
+      "id": "term-7",
+      "ru": "делимое",
+      "kk": "",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        129
+      ],
+      "evidence": [
+        {
+          "bookPage": 129,
+          "pdfPage": 129,
+          "region": "Определение или обозначение термина в основном тексте / ключевых фактах",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_129.png",
+          "pngSha256": "ac108f931bc1937a6e55abb618d960b7f6b699d8d3963763ba88e6b94589255e",
+          "verified": true
+        }
+      ],
+      "kkStatus": "absent_in_russian_textbook"
+    },
+    {
+      "id": "term-8",
+      "ru": "делитель",
+      "kk": "",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "sourcePages": [
+        129
+      ],
+      "evidence": [
+        {
+          "bookPage": 129,
+          "pdfPage": 129,
+          "region": "Определение или обозначение термина в основном тексте / ключевых фактах",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Обыкновенная дробь. Чтение и запись обыкновенных дробей\\.local\\pdf-cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_129.png",
+          "pngSha256": "ac108f931bc1937a6e55abb618d960b7f6b699d8d3963763ba88e6b94589255e",
+          "verified": true
+        }
+      ],
+      "kkStatus": "absent_in_russian_textbook"
+    }
+  ],
+  "pageCoverage": [
+    {
+      "bookPages": [
+        122,
+        123
+      ],
+      "content": "Основное объяснение и разобранные примеры",
+      "included": true
+    },
+    {
+      "bookPages": [
+        124,
+        125,
+        126,
+        127,
+        128
+      ],
+      "content": "Упражнения 349–374 и повторение",
+      "included": false,
+      "reason": "Страницы просмотрены; задания без полного решения не объявлены разобранными примерами."
+    },
+    {
+      "bookPages": [
+        129
+      ],
+      "content": "Ключевые факты и примеры 1–3",
+      "included": true
+    }
+  ],
+  "ocrInfo": {
+    "languages": [],
+    "ocrAppliedThisStage": false,
+    "parsedHistoricalOcrLanguages": [
+      "rus"
+    ],
+    "method": "visual_png_primary",
+    "textLayerUsable": false,
+    "manifestAllReadable": true,
+    "note": "Текстовый слой содержит водяной знак. OCR не запускался. Общий кэш данного SHA-256 осмотрен: обнаруженный OCR-каталог содержит только с. 9. Все записи этапа изолированы внутри урока; PNG и manifest находятся в .local/pdf-cache.",
+    "visualVerification": {
+      "complete": true,
+      "bookPages": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "checked": [
+        "Все keyIdeas",
+        "Числители и знаменатели примеров",
+        "Латинские a и b",
+        "Нулевой числитель 0/8",
+        "Деление и дробная черта"
+      ],
+      "note": "allVerified=false исходного manifest — инструмент не отмечает ручную сверку; ручные свидетельства отдельно в evidence."
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-kk",
+      "severity": "minor",
+      "blocking": false,
+      "description": "В PDF нет казахских формулировок; terms[].kk оставлены пустыми по скиллу parser. Автор переводит, редактор проверяет смысловой и числовой паритет RU/KK."
+    },
+    {
+      "id": "gap-parsed-rule",
+      "severity": "minor",
+      "blocking": false,
+      "description": "R010 parsed — пересказ, не цитата. Вместо него использованы формулировки PDF; обозначения a/b: a — натуральное число или нуль, b — натуральное число."
+    },
+    {
+      "id": "gap-task-solutions",
+      "severity": "minor",
+      "blocking": false,
+      "description": "Упражнения 349–374 без полного разбора не включены в workedExamples. Краткие ответы с. 129 не выданы за решения. Внешнее исследование задания 374 не выполнялось."
+    }
+  ],
+  "issues": [],
+  "handoff": {
+    "lessonId": "lesson-5-60d2fa3e3d",
+    "lessonSchemaVersion": 2,
+    "minimumRevision": 1,
+    "lessonStatus": "draft",
+    "languageMode": "BOTH",
+    "requirements": [
+      "Полные title.ru и title.kk",
+      "Источники и sourceRefs обязательны",
+      "Числовой и смысловой паритет RU/KK",
+      "Числовые равенства сопровождать machineChecks",
+      "Русское грамматическое правило чтения дробей адаптировать для казахского языка",
+      "Не включать основное свойство и сокращение дробей из 3.2",
+      "Не создавать изображения"
+    ],
+    "lessonSha256": null,
+    "lessonSha256Note": "Главный JSON урока ещё не создан; его SHA-256 вычисляется по реальным байтам после создания."
+  }
+}

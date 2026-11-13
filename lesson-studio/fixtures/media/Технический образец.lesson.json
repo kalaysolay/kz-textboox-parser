@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "id": "media-compatibility-fixture",
+  "revision": 1,
+  "status": "draft",
+  "grade": 5,
+  "title": {"ru": "Техническая проверка медиа", "kk": "Медианы техникалық тексеру"},
+  "subject": {"ru": "технические образцы", "kk": "техникалық үлгілер"},
+  "summary": {"ru": "Образец для проверки редактора; не учебная лекция.", "kk": "Редакторды тексеруге арналған үлгі; оқу дәрісі емес."},
+  "estimatedMinutes": 5,
+  "objectives": {"ru": ["Проверить сохранность изображения, видео и таблицы."], "kk": ["Суреттің, бейненің және кестенің сақталуын тексеру."]},
+  "sources": [
+    {"id": "author", "type": "authored", "title": "Технический образец проекта Damulab", "usage": {"ru": "Тестовые подписи и структуры, существующий значок приложения.", "kk": "Сынақ жазулары мен құрылымдары, қолданбаның бар белгішесі."}},
+    {"id": "youtube-docs", "type": "web", "title": "YouTube IFrame Player API — официальный пример", "url": "https://developers.google.com/youtube/iframe_api_reference", "accessedAt": "2026-10-23", "evidenceNote": "В разделе Getting started указан videoId M7lc1UVf-VE. Используется только для технического теста встраивания.", "usage": {"ru": "Официальный технический пример плеера.", "kk": "Ойнатқыштың ресми техникалық мысалы."}}
+  ],
+  "assets": [{"id": "damulab-icon", "path": "assets/Значок Damulab.png", "credit": "Существующий src/main/resources/static/icons/icon-512.png из репозитория dlab; только техническая проверка."}],
+  "blocks": [
+    {"id": "warning", "type": "callout", "origin": "authored", "sourceRefs": ["author"], "tone": "warning", "content": {"ru": "Это технический образец. Его не следует публиковать как учебный урок.", "kk": "Бұл — техникалық үлгі. Оны оқу сабағы ретінде жариялауға болмайды."}},
+    {"id": "image-heading", "type": "heading", "origin": "authored", "sourceRefs": ["author"], "level": 2, "content": {"ru": "Изображение и подпись", "kk": "Сурет пен жазу"}},
+    {"id": "icon", "type": "image", "origin": "authored", "sourceRefs": ["author"], "assetId": "damulab-icon", "alt": {"ru": "Значок приложения Damulab для проверки загрузки изображения", "kk": "Суретті жүктеуді тексеруге арналған Damulab қолданбасының белгішесі"}, "caption": {"ru": "Существующий значок приложения. Проверяем подпись, alt и масштабирование.", "kk": "Қолданбаның бар белгішесі. Жазуды, alt мәтінін және масштабтауды тексереміз."}},
+    {"id": "video-heading", "type": "heading", "origin": "authored", "sourceRefs": ["author"], "level": 2, "content": {"ru": "Видео между абзацами", "kk": "Абзацтар арасындағы бейне"}},
+    {"id": "video", "type": "video", "origin": "external", "sourceRefs": ["youtube-docs"], "provider": "youtube", "videoId": "M7lc1UVf-VE", "title": {"ru": "Технический пример YouTube", "kk": "YouTube техникалық мысалы"}, "content": {"ru": "Проверяем положение плеера и ссылку на оригинал. Это не материал по школьному предмету.", "kk": "Ойнатқыштың орнын және түпнұсқаға сілтемені тексереміз. Бұл мектеп пәнінің материалы емес."}},
+    {"id": "after-video", "type": "paragraph", "origin": "authored", "sourceRefs": ["author"], "content": {"ru": "Этот абзац должен остаться после видео.", "kk": "Бұл абзац бейнеден кейін қалуы керек."}},
+    {"id": "table-heading", "type": "heading", "origin": "authored", "sourceRefs": ["author"], "level": 2, "content": {"ru": "Широкая таблица", "kk": "Кең кесте"}},
+    {"id": "table", "type": "table", "origin": "authored", "sourceRefs": ["author"], "headers": {"ru": ["Проверка", "Данные", "Формула", "Ожидаемый результат"], "kk": ["Тексеру", "Деректер", "Формула", "Күтілетін нәтиже"]}, "rows": {"ru": [["Первая строка", "1", "$1+1=2$", "Ячейки не сливаются"], ["Вторая строка", "2", "$2+2=4$", "Таблица прокручивается внутри"]], "kk": [["Бірінші жол", "1", "$1+1=2$", "Ұяшықтар бірігіп кетпейді"], ["Екінші жол", "2", "$2+2=4$", "Кесте өз ішінде айналдырылады"]]}},
+    {"id": "steps", "type": "list", "origin": "authored", "sourceRefs": ["author"], "ordered": true, "items": {"ru": ["Открыть редактор", "Сохранить и открыть снова"], "kk": ["Редакторды ашу", "Сақтау және қайта ашу"]}}
+  ]
+}

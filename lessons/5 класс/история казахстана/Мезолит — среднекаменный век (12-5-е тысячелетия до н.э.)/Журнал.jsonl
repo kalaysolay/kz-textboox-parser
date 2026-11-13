@@ -1,0 +1,113 @@
+{"timestamp":"2026-11-01T08:37:43.101Z","actor":"lesson-studio-pipeline","event":"stage_started","stage":"source","execution":"local"}
+{"timestamp":"2026-11-01T08:37:43.108Z","actor":"lesson-studio-pipeline","event":"source_loaded","stage":"source","mode":"parsed_json","sourceSha256":"4cb70ce860070d15ea950484a9dffd8ae4e7098d4f5f8f356260058240e910c9","pages":[29,30,31,32],"textCharacters":4996,"textbookTasks":9}
+{"timestamp":"2026-11-01T08:37:43.120Z","actor":"lesson-studio-pipeline","event":"stage_completed","stage":"source","file":"01-Источник учебника.json","sha256":"73fa75cd57eba76af2a8633576a1b9f12f02b4897101ab265fe0061ffc6a8b96","durationMs":19,"execution":"local"}
+{"timestamp":"2026-11-01T08:37:43.124Z","actor":"lesson-studio-pipeline","event":"stage_started","stage":"research","execution":"ai","ai":{"runtime":"codex","model":"gpt-5.6-sol","reasoningEffort":"medium","configSource":"order","cliVersion":"codex-cli 0.165.0-alpha.1.2"}}
+{"timestamp":"2026-11-01T08:37:43.143Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Процесс агента запущен; ожидается первый ответ"}
+{"timestamp":"2026-11-01T08:37:43.759Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Агент подключён; подготавливает этап"}
+{"timestamp":"2026-11-01T08:37:44.532Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Агент начал работу"}
+{"timestamp":"2026-11-01T08:37:49.480Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:37:52.137Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:37:52.535Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:37:56.314Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:37:56.720Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:38:00.157Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:38:00.507Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:38:04.143Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:38:05.771Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Команда завершилась с ошибкой; агент проверяет результат"}
+{"timestamp":"2026-11-01T08:38:09.284Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:38:09.692Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:38:13.312Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:38:13.660Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:38:16.363Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:38:16.635Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Ищет дополнительный источник"}
+{"timestamp":"2026-11-01T08:38:20.390Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Получил результаты поиска"}
+{"timestamp":"2026-11-01T08:38:22.820Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Ищет дополнительный источник"}
+{"timestamp":"2026-11-01T08:38:25.438Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Получил результаты поиска"}
+{"timestamp":"2026-11-01T08:38:27.041Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Ищет дополнительный источник"}
+{"timestamp":"2026-11-01T08:38:29.931Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Получил результаты поиска"}
+{"timestamp":"2026-11-01T08:39:00.078Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:39:00.486Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:39:00.488Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Записывает рабочие файлы этапа"}
+{"timestamp":"2026-11-01T08:39:01.944Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Сохранил рабочие файлы этапа"}
+{"timestamp":"2026-11-01T08:39:04.400Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:39:07.770Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:39:08.250Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:39:10.805Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:39:10.822Z","actor":"lesson-studio-pipeline","event":"activity","stage":"research","action":"Агент закончил работу; ожидается завершение процесса"}
+{"timestamp":"2026-11-01T08:39:14.532Z","actor":"lesson-studio-pipeline","event":"stage_completed","stage":"research","file":"Дополнительные источники.json","sha256":"9646145324d045b226a803e41101222f96454c6e50e7ba28bd5f62726f2ca3cd","durationMs":91410,"execution":"ai"}
+{"timestamp":"2026-11-01T08:39:14.534Z","actor":"lesson-studio-pipeline","event":"stage_started","stage":"author","execution":"ai","ai":{"runtime":"codex","model":"gpt-5.6-sol","reasoningEffort":"medium","configSource":"order","cliVersion":"codex-cli 0.165.0-alpha.1.2"}}
+{"timestamp":"2026-11-01T08:39:14.556Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Процесс агента запущен; ожидается первый ответ"}
+{"timestamp":"2026-11-01T08:39:15.090Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент подключён; подготавливает этап"}
+{"timestamp":"2026-11-01T08:39:15.537Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент начал работу"}
+{"timestamp":"2026-11-01T08:39:20.334Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:39:21.846Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:39:22.228Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:39:25.248Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:39:25.589Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:39:29.426Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:39:29.826Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:39:32.821Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:39:33.228Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:39:37.434Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:39:38.016Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:39:45.086Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:40:17.417Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Записывает рабочие файлы этапа"}
+{"timestamp":"2026-11-01T08:40:18.832Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Сохранил рабочие файлы этапа"}
+{"timestamp":"2026-11-01T08:40:22.063Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:40:27.242Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:40:27.820Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:40:33.715Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:40:34.299Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:40:40.982Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:40:41.000Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент закончил работу; ожидается завершение процесса"}
+{"timestamp":"2026-11-01T08:40:44.038Z","actor":"lesson-studio-pipeline","event":"stage_completed","stage":"author","file":"Мезолит — среднекаменный век (12-5-е тысячелетия до н.э.).lesson.json","sha256":"7f72215f615e29a4fe07d854a20f9839264be16a8eb3fe757d7c6fe5ab7c64a4","durationMs":89505,"execution":"ai"}
+{"timestamp":"2026-11-01T08:40:44.041Z","actor":"lesson-studio-pipeline","event":"stage_started","stage":"review","execution":"ai","ai":{"runtime":"codex","model":"gpt-5.6-sol","reasoningEffort":"medium","configSource":"order","cliVersion":"codex-cli 0.165.0-alpha.1.2"}}
+{"timestamp":"2026-11-01T08:40:44.051Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Процесс агента запущен; ожидается первый ответ"}
+{"timestamp":"2026-11-01T08:40:44.622Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент подключён; подготавливает этап"}
+{"timestamp":"2026-11-01T08:40:45.097Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент начал работу"}
+{"timestamp":"2026-11-01T08:40:49.993Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:40:51.201Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:40:51.536Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:40:54.769Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:40:55.912Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:40:56.227Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:40:59.530Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:40:59.892Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:02.634Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:04.583Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда завершилась с ошибкой; агент проверяет результат"}
+{"timestamp":"2026-11-01T08:41:07.535Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:07.939Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:10.999Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:41:14.354Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:14.721Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:15.506Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:15.819Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:16.577Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:16.943Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:17.683Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:18.047Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:18.778Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:19.127Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:19.867Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:20.211Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:23.935Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:24.420Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:28.335Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:41:28.813Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:41:31.255Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:41:31.658Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Ищет дополнительный источник"}
+{"timestamp":"2026-11-01T08:41:35.367Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Получил результаты поиска"}
+{"timestamp":"2026-11-01T08:42:05.045Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:42:12.166Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Записывает рабочие файлы этапа"}
+{"timestamp":"2026-11-01T08:42:12.933Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Сохранил рабочие файлы этапа"}
+{"timestamp":"2026-11-01T08:42:21.480Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:42:21.961Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:42:38.960Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Записывает рабочие файлы этапа"}
+{"timestamp":"2026-11-01T08:42:40.543Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Сохранил рабочие файлы этапа"}
+{"timestamp":"2026-11-01T08:42:43.942Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:42:46.475Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Выполняет рабочую команду"}
+{"timestamp":"2026-11-01T08:42:47.028Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Команда выполнена; агент готовит следующий шаг"}
+{"timestamp":"2026-11-01T08:42:51.504Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент подводит итог этапа"}
+{"timestamp":"2026-11-01T08:42:51.520Z","actor":"lesson-studio-pipeline","event":"activity","stage":"review","action":"Агент закончил работу; ожидается завершение процесса"}
+{"timestamp":"2026-11-01T08:42:54.648Z","actor":"lesson-studio-pipeline","event":"review_bound","stage":"review","inputSha256":"7f72215f615e29a4fe07d854a20f9839264be16a8eb3fe757d7c6fe5ab7c64a4","lessonSha256":"773bebeb8a329727962b951c9d90bf8cbd87a97ff100a1b8055ee54256fafc78","edited":true}
+{"timestamp":"2026-11-01T08:42:54.648Z","actor":"lesson-studio-pipeline","event":"stage_completed","stage":"review","file":"04-Ревью.json","sha256":"a8d07ce9a25a676efeda99a2b9fc02d49dc5ff416aaea49de354f0f5bd40932c","durationMs":130608,"execution":"ai"}

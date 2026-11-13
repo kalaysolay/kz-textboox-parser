@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-670257f993",
+  "topicRu": "Свойства арифметических действий",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "математика",
+  "subjectKk": "Математика",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\математика\\5 класс\\math_aldamuratova_5grade_part1_parsed_v2.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\5 класс\\Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+  "textbookTopic": {
+    "id": "d197c27ff6ef3d17b98f4c59",
+    "title": "Свойства арифметических действий",
+    "titleRu": "Свойства арифметических действий",
+    "titleKk": "",
+    "pageStart": 29,
+    "pageEnd": 33,
+    "pageEndEstimated": true,
+    "sourceId": null,
+    "lessonNo": 7,
+    "parentTitle": null,
+    "confidence": null
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-23T12:31:56.994Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 1,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  }
+}

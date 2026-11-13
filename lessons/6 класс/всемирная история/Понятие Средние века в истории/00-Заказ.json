@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-6-f4a30bb15b",
+  "topicRu": "Понятие Средние века в истории",
+  "topicKk": "",
+  "gradeNo": 6,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\6 класс\\world_history_kokebayeva_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\6 класс\\Всемирная история Кокебаева Г. учебник для 6 класса.pdf",
+  "textbookTopic": {
+    "id": "c3d2af398aa491330d6d32d9",
+    "title": "Понятие Средние века в истории",
+    "titleRu": "Понятие Средние века в истории",
+    "titleKk": "",
+    "pageStart": 8,
+    "pageEnd": 11,
+    "pageEndEstimated": true,
+    "sourceId": "paragraph_1",
+    "lessonNo": 1,
+    "parentTitle": null,
+    "confidence": "medium"
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 0 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-28T19:02:40.753Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 0,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-60d2fa3e3d",
+  "artifactType": "lesson_review",
+  "reviewer": "independent-reviewer",
+  "reviewedAt": "2026-10-23T09:20:41.471Z",
+  "lessonFile": "Обыкновенная дробь. Чтение и запись обыкновенных дробей.lesson.json",
+  "lessonRevision": 2,
+  "lessonSha256": "6e68a8a75e1608e158d77e6b39bc116c0ef4875866b52cc546c21262993a0931",
+  "verdict": "ready_for_preview",
+  "summary": "Повторно проверены все 30 блоков revision 2. R1 исправлено автором до начала текущего ревью и независимо перепроверено. Нерешённых blocker/major нет. Источники, числа, ответы RU/KK и граница раздела 122–129 подтверждены. Готово к локальному предпросмотру.",
+  "counts": {
+    "blocksReviewed": 30,
+    "accepted": 29,
+    "fixed": 1,
+    "rejected": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "inputsRead": [
+    "00-Заказ.json",
+    "01-Источник учебника.json",
+    "02-План.json",
+    "Дополнительные источники.json",
+    "Обыкновенная дробь. Чтение и запись обыкновенных дробей.lesson.json",
+    "Проверка.json",
+    "04-Ревью.json (предыдущее адресное замечание)",
+    ".local/revisions/revision-1.json (сравнение артефактов)",
+    "D:/Projects/kz-textboox-parser/lessons/Формат урока.md",
+    "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\математика\\5 класс\\math_aldamuratova_5grade_part1_parsed_v2.json",
+    "D:\\Projects\\kz-textboox-parser\\sources\\математика\\5 класс\\Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+    ".local/boundary/manifest.json",
+    "PNG страниц PDF 122–130",
+    "HTML трёх внешних источников"
+  ],
+  "excludedInputs": [
+    "logs/Автор.md",
+    "Чужие рассуждения"
+  ],
+  "items": [
+    {
+      "blockId": "meaning-heading",
+      "status": "accepted",
+      "note": "Заголовок соответствует содержанию и переводу.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "whole-and-share",
+      "status": "accepted",
+      "note": "Равные доли, выбор единицы, различие размера целых объяснены; RU/KK передают один смысл.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "fraction-definition",
+      "status": "accepted",
+      "note": "Смысл дроби через равные доли согласуется с PDF с.129; область числителя уточнена в domain-and-zero и natural-worked.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "square-eight",
+      "status": "accepted",
+      "note": "PDF с.122: 8 равных частей, выделены 3, дробь 3/8. Воспроизведено словами без ссылки на отсутствующий рисунок.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "equal-parts-question",
+      "status": "accepted",
+      "note": "Проверяет возможность произвольно назвать одну из неравных частей четвертью; по условию это не гарантируется. Число 4 и смысл ответа совпадают.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "notation-heading",
+      "status": "accepted",
+      "note": "Алым/бөлім корректно соответствуют числителю/знаменателю.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "numerator-denominator",
+      "status": "accepted",
+      "note": "Расположение и роли числителя и знаменателя сверены с PDF с.123; 3/8 и числа RU/KK совпадают.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "general-fraction",
+      "status": "accepted",
+      "note": "Общая формула a/b корректна; область a,b дана следующим блоком.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "domain-and-zero",
+      "status": "accepted",
+      "note": "PDF с.123,129 допускает нулевой числитель и натуральный знаменатель; 0/8=0 независимо подтверждено.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "apple-worked",
+      "status": "accepted",
+      "note": "PDF с.123: 2 из 3 равных частей яблока, 2/3. Объяснение каждого числа и перевод корректны.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "two-questions-method",
+      "status": "accepted",
+      "note": "Приём двух вопросов подтверждён OpenStax, Example 4.1. Ссылки и происхождение адаптации обозначены.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "reading-heading",
+      "status": "accepted",
+      "note": "Заголовок соответствует теме чтения и записи.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "reading-rule",
+      "status": "accepted",
+      "note": "Русские формы сверены с PDF с.122; казахский порядок бөлім в шығыс септік, затем алым в атау септік подтверждён Ust.kz, раздел II.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "reading-examples",
+      "status": "accepted",
+      "note": "1/4, 2/5, 4/8 совпадают с PDF с.122; төрттен бір, бестен екі, сегізден төрт соответствуют тем же числам.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "reading-and-writing-question",
+      "status": "fixed",
+      "note": "R1 исправлено автором до текущего ревью: обе инструкции требуют записи цифрами; пять седьмых / жетіден бес соответствуют 5/7. Условие и ответ независимо сверены на revision 2.",
+      "issueRefs": [
+        "R1"
+      ],
+      "fixedBy": "author"
+    },
+    {
+      "blockId": "division-heading",
+      "status": "accepted",
+      "note": "Заголовок соответствует связи дроби с делением.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "bar-meaning",
+      "status": "accepted",
+      "note": "PDF с.123,129: числитель соответствует делимому, знаменатель делителю; область букв оговорена.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "quotient-rule",
+      "status": "accepted",
+      "note": "Символическое правило a:b=a/b сверено с PDF с.129 для натуральных a,b.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "division-worked",
+      "status": "accepted",
+      "note": "12/4=3 независимо пересчитано; порядок чисел в 6:7=6/7 проверен отдельно. RU/KK совпадают.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "division-question",
+      "status": "accepted",
+      "note": "9:4 переводится в 9/4; 7/10 — в 7:10. Ответы и порядок чисел корректны.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "natural-heading",
+      "status": "accepted",
+      "note": "Заголовок корректен на обоих языках.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "natural-worked",
+      "status": "accepted",
+      "note": "PDF с.123: 3=3/1=12/4. Независимо проверены 3*4=12 и 12/4=3; объяснение нескольких целых корректно.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "natural-question",
+      "status": "accepted",
+      "note": "В двух целых по пять пятых, всего десять: 2=10/5. Ответ и числовой паритет подтверждены.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "errors-heading",
+      "status": "accepted",
+      "note": "Авторский раздел диагностики ошибок явно обозначен происхождением.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "errors-warning",
+      "status": "accepted",
+      "note": "Ошибки не выданы за верные правила; равенство долей, порядок чисел и смысл черты описаны одинаково RU/KK.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "error-question",
+      "status": "accepted",
+      "note": "Ошибочная запись 8/3 явно принадлежит ученику; исправление 3/8 и объяснение корректны в обеих версиях.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "check-heading",
+      "status": "accepted",
+      "note": "Заголовок соответствует итоговой самопроверке.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "transfer-question",
+      "status": "accepted",
+      "note": "7 из 10 равных частей дают 7/10; числитель 7, знаменатель 10; семь десятых / оннан жеті. Авторское происхождение отмечено.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "exit-question",
+      "status": "accepted",
+      "note": "0/8=0 независимо пересчитано; запрет нулевого знаменателя и ответы RU/KK согласованы.",
+      "issueRefs": []
+    },
+    {
+      "blockId": "lesson-summary",
+      "status": "accepted",
+      "note": "Итог повторяет изученные роли чисел, чтение и деление; новых правил не вводит.",
+      "issueRefs": []
+    }
+  ],
+  "issues": [
+    {
+      "id": "R1",
+      "severity": "major",
+      "blockId": "reading-and-writing-question",
+      "status": "fixed",
+      "category": "localization_and_answer_alignment",
+      "description": "В revision 1 русская инструкция требовала словесной записи уже названной словами дроби, тогда как ответ давал 5/7.",
+      "resolution": "В revision 2 обе версии явно требуют записать словами названную дробь цифрами; ответ 5/7 соответствует обеим инструкциям.",
+      "fixedBy": "author",
+      "independentlyVerified": true,
+      "evidence": {
+        "ru": "Прочитай 5/7. Запиши цифрами дробь, названную словами: «пять седьмых».",
+        "kk": "5/7 бөлшегін оқы. «Жетіден бес» деп аталған бөлшекті цифрлармен жаз.",
+        "answer": {
+          "ru": "Пять седьмых; запись 5/7.",
+          "kk": "Жетіден бес; жазылуы 5/7."
+        }
+      },
+      "resolvedInRevision": 2
+    }
+  ],
+  "verification": {
+    "metadata": {
+      "schemaVersion": 2,
+      "id": "lesson-5-60d2fa3e3d",
+      "revision": 2,
+      "status": "draft",
+      "fullTitlesRuKk": true,
+      "sourceReferencesPresent": true,
+      "assetsEmpty": true
+    },
+    "independence": {
+      "lessonModifiedByReviewer": false,
+      "authorLogsRead": false,
+      "changesSinceRevision1": [
+        "revision: 1 -> 2",
+        "reading-and-writing-question.content.ru",
+        "reading-and-writing-question.content.kk"
+      ],
+      "note": "Проверяется уже существовавшее исправление автора; собственное исправление reviewer независимым ревью не объявляется."
+    },
+    "programmatic": {
+      "file": "Проверка.json",
+      "ok": true,
+      "hashMatches": true,
+      "validatorRerunByReviewer": true,
+      "checker": "lesson-studio/core-v2",
+      "checkedAt": "2026-10-23T09:18:40.514Z",
+      "stats": {
+        "blocks": 30,
+        "formulasChecked": 38,
+        "arithmeticChecked": 11
+      }
+    },
+    "independentArithmetic": {
+      "method": "Отдельный одноразовый Node.js-парсер в памяти; операции + - * / и скобки, рациональные BigInt без eval и без вызова вычислителя штатного валидатора. Python недоступен; независимая проверка выполнена Node.js.",
+      "checksPassed": 11,
+      "checksFailed": 0,
+      "verifiedEqualities": [
+        "0/8=0",
+        "12/4=3",
+        "3/1=3",
+        "3*4=12",
+        "2*5=10",
+        "10/5=2"
+      ],
+      "divisionOrderReviewed": [
+        "6:7=6/7",
+        "9:4=9/4",
+        "7/10=7:10"
+      ],
+      "tautologicalCheckLimit": "Разность одинаковых выражений не доказывает перевод условия; порядок чисел дополнительно проверен по смыслу задания."
+    },
+    "parity": {
+      "digitTokenDifferences": [],
+      "wordNumeralsReviewed": true,
+      "readingPairsReviewed": [
+        "одна четвертая / төрттен бір",
+        "две пятых / бестен екі",
+        "четыре восьмых / сегізден төрт",
+        "пять седьмых / жетіден бес",
+        "семь десятых / оннан жеті"
+      ],
+      "semanticException": null
+    },
+    "textbook": {
+      "pdfSha256": "d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390",
+      "pdfHashRecomputed": true,
+      "parsedSha256": "e703b4eaaca3dc30a1e9e973524b08cce0ba4ac9f6a68d502c95d7fd0cbcb0cb",
+      "requestedTopicId": "df297dbc0f2a698406bdcf53",
+      "requestedTopicIdFoundInParsed": false,
+      "sourceTopicId": "3.1",
+      "parsedTopicIndex": 30,
+      "lessonNo": 23,
+      "selectionBasis": "Точное название, lesson_no=23, page_start=122 и topic_code=3.1 в topics_with_pages[30]; заголовок 3.1 визуально сверён на с.122. ID заказа отсутствует в parsed, тождество ID не утверждается.",
+      "bookPages": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "visuallyInspectedCachedPdfPages": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "pageEndEstimated": false,
+      "boundaryEvidence": "С.129 содержит ключевые факты и ответы 3.1; подготовительный переход внизу исключён. С.130 продолжает подготовку, затем начинается 3.2 «Основное свойство дроби. Сокращение дробей». Основной диапазон 122–129 подтверждён.",
+      "method": "Осмотр готовых PNG из кэша данного SHA-256, повторное вычисление SHA-256 исходного PDF; новый рендер и OCR не запускались.",
+      "coverage": "Объяснения сверены с с.122,123,129. С.124–128 просмотрены как упражнения и повторение; их полное решение не заявляется."
+    },
+    "externalSources": [
+      {
+        "id": "web-openstax-prealgebra2e-4-1",
+        "url": "https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions",
+        "openedAndReadByReviewer": true,
+        "scope": "Understand the Meaning of Fractions; определение и Example 4.1, метод двух вопросов",
+        "accessedAt": "2026-10-23"
+      },
+      {
+        "id": "web-bilimland-kysabekova-fractions",
+        "url": "https://bilimland.kz/kk/teacher-page/sabaqtar-zhane-synyp-sahattary/matematika-kaz/matematika-matematika-kaz/material/zhay-bolshek-zhay-bolshekterdi-oqu-zh-ne-zhazu",
+        "openedAndReadByReviewer": true,
+        "scope": "Тілдік мақсаттар и задания с равными частями",
+        "accessedAt": "2026-10-23"
+      },
+      {
+        "id": "web-ust-zhumakanova-reading-fractions",
+        "url": "https://ust.kz/word/asyq_sabaq_jai_bolsek-319315.html",
+        "openedAndReadByReviewer": true,
+        "scope": "ІІ. Жай бөлшектерді оқу: порядок бөлім в шығыс септік, затем алым в атау септік; пример бестен екі",
+        "accessedAt": "2026-10-23"
+      }
+    ],
+    "pedagogy": {
+      "appropriateForGrade5": true,
+      "allSevenQuestionsAndAnswersReviewed": true,
+      "authoredExamplesMarked": true,
+      "scopeMatchesPlan": true
+    }
+  },
+  "limitations": [
+    "Независимое LLM-ревью не заменяет проверку носителем казахского языка.",
+    "Формальная проверка перечисленных чисел не доказывает всю математику урока; ответы и порядок деления дополнительно сверены по смыслу.",
+    "Совместимость Quill не подтверждается одним экспортом HTML; сквозной тест в Дамулаб на этом этапе не выполнялся.",
+    "ready_for_preview относится к локальному предпросмотру, не к публикации.",
+    "ID заказа отсутствует в parsed; исходный раздел 3.1 выбран по названию, номеру урока и страницам.",
+    "Внешние страницы проверены только в использованных фрагментах; вложения, видео и платные файлы не проверялись."
+  ]
+}

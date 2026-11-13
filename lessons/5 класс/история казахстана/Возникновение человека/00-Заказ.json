@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-5872ae0629",
+  "topicRu": "Возникновение человека",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\5 класс\\history_kumekov_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Кумеков Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "7bd9dfc811b6a58a21092cae",
+    "title": "Возникновение человека",
+    "titleRu": "Возникновение человека",
+    "titleKk": "",
+    "pageStart": 12,
+    "pageEnd": 16,
+    "pageEndEstimated": true,
+    "sourceId": "t_03",
+    "lessonNo": 3,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-30T18:54:29.653Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 1,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

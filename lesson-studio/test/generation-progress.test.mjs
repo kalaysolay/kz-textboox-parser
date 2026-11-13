@@ -43,6 +43,14 @@ test('card labels quiet periods and escapes actions; client clock ticks between 
  assert.equal(duration(59999),'59 с');assert.equal(duration(60000),'1 мин 0 с');
 });
 
+test('failed historical jobs never claim to wait for a process; polling omits internal history',()=>{
+ const pipeline=new LessonPipeline({repo:process.cwd(),lessonsRoot:process.cwd()});
+ const job={id:'a',lessonId:'lesson',title:'Тема',createdAt:'2026-10-31',status:'needs_attention',stage:2,message:'Ошибка модели',currentAction:'Агент сообщил об ошибке; ожидается результат процесса',completed:[{sha256:'a'.repeat(64),file:'source.json'}],technicalRepairs:{author:1},aiConfig:{runtime:'opencode',model:'fixture',executable:'SECRET'},aiHistory:[]};pipeline.jobs.set(job.id,job);
+ const full=pipeline.list()[0],brief=pipeline.list({summary:true})[0];assert.doesNotMatch(full.currentAction,/ожидается/);
+ assert.equal(brief.id,job.id);assert.equal(brief.status,'needs_attention');assert.equal(brief.completed,undefined);assert.equal(brief.technicalRepairs,undefined);assert.doesNotMatch(JSON.stringify(brief),/SECRET|sha256/);
+ assert.doesNotMatch(renderProgress(job,String),/ожидается результат процесса/);
+});
+
 test('live CLI events update the public job and persist only safe progress',async t=>{
  const repo=await fs.mkdtemp(path.join(os.tmpdir(),'studio-progress-'));
  const child=Object.assign(new EventEmitter(),{stdin:new PassThrough(),stdout:new PassThrough(),stderr:new PassThrough(),exitCode:null,killed:false});

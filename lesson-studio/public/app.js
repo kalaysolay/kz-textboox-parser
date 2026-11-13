@@ -1,4 +1,4 @@
-import {openGeneration} from './generation-ui.js';
+import {openGeneration as openGenerationDialog} from './generation-ui.js';
 import {mountPublication} from './publication-ui.js';
 const app=document.querySelector('#app');
 const state={lessons:[],selected:null,current:null,draft:null,tab:'read',previewMode:'damulab',lang:'ru',width:'desktop',query:'',grade:'all',subject:'all',dirty:false,saving:false,renderToken:0,previewTimer:null,mobileNav:false};
@@ -8,7 +8,11 @@ const tones={definition:'Определение',example:'Пример',warning:
 const origins={textbook:'Учебник',adaptation:'Адаптация',authored:'Авторский материал',external:'Внешний источник'};
 const route=id=>`/api/lessons/${encodeURIComponent(id)}`;
 const icon={arrow:'↗',back:'←',book:'▤',check:'✓',edit:'✎',dots:'···'};
-async function api(url,options={}){const res=await fetch(url,{...options,headers:{'Content-Type':'application/json',...options.headers}});const body=await res.json();if(!res.ok){const error=new Error(body.error?.message??'Не удалось выполнить запрос.');error.code=body.error?.code;error.validation=body.error?.validation;throw error;}return body;}
+const openGeneration=options=>openGenerationDialog({...options,
+ confirm:(message,{kind}={})=>confirmAction(message,{title:kind==='discard'?'Удаление записи':'Повторная генерация',confirmLabel:kind==='discard'?'Удалить запись':'Сгенерировать заново',cancelLabel:'Отмена',danger:true}),
+ onChanged:async()=>{state.lessons=(await api('/api/lessons')).lessons;if(!state.current||!state.lessons.some(l=>l.id===state.current.doc.id))library();}
+});
+async function api(url,options={}){const res=await fetch(url,{...options,headers:{'Content-Type':'application/json',...options.headers}});const body=await res.json();if(!res.ok){const error=new Error(body.error?.message??'Не удалось выполнить запрос.');error.code=body.error?.code;error.details=body.error?.details;error.validation=body.error?.validation;throw error;}return body;}
 function toast(message,error=false){const el=document.querySelector('#toast');el.textContent=message;el.className=error?'visible error':'visible';clearTimeout(el.timer);el.timer=setTimeout(()=>el.className='',6500);}
 function confirmAction(message,{title='Несохранённые изменения',confirmLabel='Отменить правки и перейти',cancelLabel='Остаться',danger=false}={}){
   return new Promise(resolve=>{

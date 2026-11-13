@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-53ac4ba822",
+  "topicRu": "§4. Почему древние цивилизации развивались в долинах рек (в-2)",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\5 класс\\world_history_bukaev_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\5 класс\\Всемирная история Букаева Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "64dd36c53a74691b77947b78",
+    "title": "§4. Почему древние цивилизации развивались в долинах рек",
+    "titleRu": "§4. Почему древние цивилизации развивались в долинах рек",
+    "titleKk": "",
+    "pageStart": 20,
+    "pageEnd": 21,
+    "pageEndEstimated": true,
+    "sourceId": "s04",
+    "lessonNo": 4,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 0 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-29T07:27:39.888Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 0,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/deepseek-v4.1-flash-free#high",
+    "configSource": "order",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

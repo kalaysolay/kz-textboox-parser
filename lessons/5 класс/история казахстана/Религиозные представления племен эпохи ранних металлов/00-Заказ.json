@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-b828043d72",
+  "topicRu": "Религиозные представления племен эпохи ранних металлов",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\5 класс\\history_kumekov_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Кумеков Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "83e70586c36c7774846b3a42",
+    "title": "Религиозные представления племен эпохи ранних металлов",
+    "titleRu": "Религиозные представления племен эпохи ранних металлов",
+    "titleKk": "",
+    "pageStart": 52,
+    "pageEnd": 55,
+    "pageEndEstimated": true,
+    "sourceId": "t_13",
+    "lessonNo": 18,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-01T12:04:34.528Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 1,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "codex",
+    "model": "gpt-5.6-sol",
+    "reasoningEffort": "medium",
+    "configSource": "order",
+    "cliVersion": "codex-cli 0.165.0-alpha.1.2"
+  }
+}

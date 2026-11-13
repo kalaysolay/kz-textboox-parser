@@ -93,4 +93,6 @@ test('HTML comparison preserves word boundaries and tolerates repeated whitespac
  assert.equal(compareHtml('<p>Кимакский каганат</p>','<p>Кимакский   каганат</p>').ok,true);
  assert.equal(compareHtml('<p>Кимакский каганат</p>','<p>Кимакскийкаганат</p>').ok,false);
  assert.equal(compareHtml('<p>25 учеников</p>','<p>25учеников</p>').ok,false);
+ assert.equal(compareHtml('<h2>Тема</h2>\n<p>Кимакский каганат</p>', '<h2>Тема</h2><p>Кимакский каганат</p>').ok,true);
+ assert.equal(compareHtml('<p>Кимакский <strong>каганат</strong></p>', '<p>Кимакский<strong>каганат</strong></p>').ok,false);
 });

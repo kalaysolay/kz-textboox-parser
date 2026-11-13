@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-823955346c",
+  "reviewer": "independent-reviewer",
+  "reviewedAt": "2026-10-23T08:20:28.5396108Z",
+  "lessonFile": "«Алтын адам» археологиялық олжасы.lesson.json",
+  "lessonRevision": 1,
+  "lessonSha256": "f86e3dfe00223977db74fb57f4e066ff8b0b65c010278c7a1f3cbc1bf059bbdf",
+  "verdict": "ready_for_preview",
+  "items": [
+    {
+      "blockId": "opening",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Исследовательский вопрос соответствует разделу 3.2; авторское вступление обозначено."
+    },
+    {
+      "blockId": "h-1",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Двуязычный заголовок соответствует содержанию."
+    },
+    {
+      "blockId": "discovery",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Страница 74: 1969, К. А. Акишев, IV–III вв. до н. э., 17–18 лет и статус ханзады переданы с атрибуцией учебнику."
+    },
+    {
+      "blockId": "dates-warning",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Верно разделены дата открытия и древнее время погребения; обе локализации согласованы."
+    },
+    {
+      "blockId": "h-2",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Заголовок соответствует переходу от находок к выводам."
+    },
+    {
+      "blockId": "finds",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Страницы 74–75: более 4 тысяч, посуда, зеркало, краска и оружие подтверждены; астам сохранено."
+    },
+    {
+      "blockId": "reasoning-example",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Авторский учебный пример обозначен; вывод о мастерстве ограничен особенностями предмета."
+    },
+    {
+      "blockId": "museum",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Прочитана музейная страница: реконструкция костюма подтверждена; origin=external и ссылка корректны."
+    },
+    {
+      "blockId": "task-01",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Обе версии вопроса выполнимы по тексту; ответ допускает пример и требует связи предмета с выводом."
+    },
+    {
+      "blockId": "h-3",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Заголовок соответствует странице 76."
+    },
+    {
+      "blockId": "animal-definition",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Определение аң стилі соответствует странице 76; пояснение дүниетаным понятно в контексте."
+    },
+    {
+      "blockId": "craft",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Страница 76 подтверждает движение, мышцы, суставы, миниатюрные детали и изображения барса. RU олени обобщает KK бұғы, марал без изменения вывода."
+    },
+    {
+      "blockId": "beliefs",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Страница 76: происхождение родов, защита и украшение одежды, оружия, конского снаряжения переданы как верования."
+    },
+    {
+      "blockId": "met-comparison",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Статья Met, раздел о Майкопском кладе: стилизация и возможная защитная функция подтверждены. Сравнение не перенесено на символику Есік."
+    },
+    {
+      "blockId": "task-02",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Ответ верно связывает верование с выбором изображений, не приписывает им реальной магической силы."
+    },
+    {
+      "blockId": "h-4",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Заголовок явно обозначает учебник как источник толкования."
+    },
+    {
+      "blockId": "headdress",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Страница 77: небесный, земной и подземный миры, включая ешкі и корни, переданы верно; интерпретация обозначена."
+    },
+    {
+      "blockId": "symbols",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Страница 77: архар, четыре стрелы и стороны света, крылатые кони с рогами таутеке и цвет Солнца сверены; порядок и смысл RU/KK совпадают."
+    },
+    {
+      "blockId": "symbol-warning",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Авторское пояснение корректно ограничивает вывод о реальных владениях по символу власти."
+    },
+    {
+      "blockId": "task-03",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Отрицательный ответ обоснован; различены символическое толкование и территориальный факт."
+    },
+    {
+      "blockId": "h-5",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Заголовок соответствует содержанию блока о чаше."
+    },
+    {
+      "blockId": "inscription",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Страница 77: 26 знаков и отсутствие общего мнения отражены рядом; окончательный перевод и язык не заявлены."
+    },
+    {
+      "blockId": "reading-warning",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Предупреждение согласовано с оговоркой учебника; спорное прочтение не выдано за установленное."
+    },
+    {
+      "blockId": "evidence-practice",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Авторская последовательность предмет — источник толкования — вывод логична и согласована на RU/KK."
+    },
+    {
+      "blockId": "task-04",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Вопрос содержит намеренно неверное утверждение; ответ исправляет его, сохраняя 26 знаков и оговорку."
+    },
+    {
+      "blockId": "h-6",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Заголовок соответствует итоговому обобщению."
+    },
+    {
+      "blockId": "conclusion",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Выводы опираются на страницы 75–77; ограничения интерпретации и прочтения сохранены."
+    },
+    {
+      "blockId": "task-05",
+      "status": "accepted",
+      "checks": [
+        "source_accuracy",
+        "logic_and_age",
+        "ru_kk_parity",
+        "origin"
+      ],
+      "comment": "Задание адаптировано со страницы 75; ответ содержит три разных аргумента с опорой на находки и допускает альтернативу."
+    }
+  ],
+  "issues": [],
+  "changes": [],
+  "summary": {
+    "blocksReviewed": 28,
+    "accepted": 28,
+    "fixed": 0,
+    "rejected": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0,
+    "conclusion": "Факты и страницы проверены по PDF, внешние дополнения — по прочитанным музейным страницам. Ответы самопроверки, происхождение примеров, переводы названий, числа и смысловой паритет RU/KK проверены. Нерешённых замечаний нет; урок готов к локальному предпросмотру."
+  },
+  "topicVerification": {
+    "requestedId": "f3c1bc1178fda4dbe1fc8b57",
+    "requestedIdPresentInParsed": false,
+    "sourceTopicId": "t_302",
+    "sourceIdPresentInParsed": true,
+    "titleMatches": true,
+    "parsedPageStart": 74,
+    "parsedPageEnd": null,
+    "parsedPageEndEstimated": 77,
+    "verifiedPrintedPages": [
+      74,
+      75,
+      76,
+      77
+    ],
+    "verifiedPdfPages": [
+      72,
+      73,
+      74,
+      75
+    ],
+    "primaryPrintedPages": [
+      76,
+      77
+    ],
+    "verifiedPageEnd": 77,
+    "pageEndEstimated": false,
+    "boundaryEvidence": "Новый рендер PDF 76: печатная 78 начинает раздел 3.3 «Шілікті және Бесшатыр патша қорғандары». PDF 72 и 74 показывают 3.2, первое и второе занятия.",
+    "idResolution": "Выбран исходный t_302, прямо указанный в заказе, при совпадении названия и страниц. Заказ не изменён."
+  },
+  "sourceVerification": {
+    "pdfSha256": "13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a",
+    "pdfHashMatchesSource": true,
+    "method": "Независимый рендер исходного PDF через pdftoppm и визуальное чтение пяти полных страниц.",
+    "renderFiles": [
+      ".local/reviewer/page-072.png",
+      ".local/reviewer/page-073.png",
+      ".local/reviewer/page-074.png",
+      ".local/reviewer/page-075.png",
+      ".local/reviewer/page-076.png"
+    ],
+    "webSources": [
+      {
+        "id": "web-gylym-ordasy",
+        "url": "https://gylymordasy.gov.kz/ru/museum/muzey-arkheologii/?ELEMENT_ID=1030",
+        "checkedAt": "2026-10-23T08:20:28.5396108Z",
+        "locator": "Разделы о раннем железном веке и «ЗОЛОТОЙ ЧЕЛОВЕК»",
+        "result": "Реконструированный костюм подтверждён. Даты 1969–1970 внешнего источника не подменяют 1969 учебника."
+      },
+      {
+        "id": "web-met-animal-style",
+        "url": "https://www.metmuseum.org/essays/scythian-art",
+        "checkedAt": "2026-10-23T08:20:28.5396108Z",
+        "locator": "The Social Significance of Scythian Art: The Maikop Treasure",
+        "result": "Сочетание естественных и условных деталей, спорность значения и возможная защитная функция подтверждены. Ограничение сравнения сохранено."
+      }
+    ]
+  },
+  "programmaticVerification": {
+    "artifact": "Проверка.json",
+    "checkedAt": "2026-10-23T08:16:45.409Z",
+    "ok": true,
+    "lessonSha256Matches": true,
+    "blocks": 28,
+    "formulasChecked": 0,
+    "arithmeticChecked": 0,
+    "reviewerExtraChecks": "Повторно проверены уникальные ID, разрешимость sourceRefs, наличие языковых полей и совпадение цифровых/римских числовых токенов внутри блоков.",
+    "numericTokenChecks": [
+      {
+        "blockId": "discovery",
+        "field": "content",
+        "ru": "1969,IV,III,17,18",
+        "kk": "1969,IV,III,17,18",
+        "passed": true
+      },
+      {
+        "blockId": "dates-warning",
+        "field": "content",
+        "ru": "IV,III,1969",
+        "kk": "IV,III,1969",
+        "passed": true
+      },
+      {
+        "blockId": "finds",
+        "field": "content",
+        "ru": "4",
+        "kk": "4",
+        "passed": true
+      },
+      {
+        "blockId": "inscription",
+        "field": "content",
+        "ru": "26",
+        "kk": "26",
+        "passed": true
+      },
+      {
+        "blockId": "task-04",
+        "field": "content",
+        "ru": "26",
+        "kk": "26",
+        "passed": true
+      },
+      {
+        "blockId": "task-04",
+        "field": "answer",
+        "ru": "26",
+        "kk": "26",
+        "passed": true
+      }
+    ]
+  },
+  "numbersReview": {
+    "checkedValues": [
+      "1969",
+      "17–18",
+      "IV–III до н. э. / б.з.д.",
+      "более 4 тысяч / 4 мыңнан астам",
+      "четыре стрелы / төрт жебе",
+      "четыре стороны света / дүниенің төрт бұрышы",
+      "26",
+      "три довода / үш дәлел"
+    ],
+    "arithmeticExpressionsPresent": false,
+    "result": "Исторические числа сверены с PDF и обеими локализациями. Вычислительных равенств нет; независимый пересчёт арифметики не применим."
+  },
+  "limitations": [
+    "Независимое LLM-ревью не заменяет проверку носителем казахского языка.",
+    "Формальная проверка чисел не доказывает всю математику урока; в данном уроке вычислительных равенств нет.",
+    "Совместимость Quill не подтверждается одним экспортом HTML. Экспорт, импорт в Quill и отображение в локальном приложении в этом этапе не проверялись.",
+    "ready_for_preview означает готовность к локальному предпросмотру и не разрешает публикацию.",
+    "Проверка фактов выполнена относительно указанного учебника; его датировка и атрибуция возраста/статуса сохранены с явной ссылкой на учебник."
+  ]
+}

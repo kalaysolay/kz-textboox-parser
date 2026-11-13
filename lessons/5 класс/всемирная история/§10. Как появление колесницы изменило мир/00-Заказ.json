@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-1efb70e48a",
+  "topicRu": "§10. Как появление колесницы изменило мир",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\5 класс\\world_history_bukaev_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\5 класс\\Всемирная история Букаева Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "69c48b4b3e04382f682c8b1e",
+    "title": "§10. Как появление колесницы изменило мир",
+    "titleRu": "§10. Как появление колесницы изменило мир",
+    "titleKk": "",
+    "pageStart": 36,
+    "pageEnd": 37,
+    "pageEndEstimated": true,
+    "sourceId": "s10",
+    "lessonNo": 10,
+    "parentTitle": null,
+    "confidence": "medium"
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 0 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-28T20:14:41.756Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 0,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

@@ -1,0 +1,817 @@
+{
+  "schemaVersion": 2,
+  "lessonId": "kimak-khaganate-grade6",
+  "lessonSha256": "35f6d659ddead3b5fcdfb64bf49a56b62479f415217ead06909df0553ab71a36",
+  "revisionReviewed": 3,
+  "checkedAt": "2026-10-22T20:33:03.710Z",
+  "reviewer": "independent-history-editor",
+  "method": "Личное чтение RU/KK и PNG всех страниц §6, проверка реального PDF SHA и cache text hashes; агрегированный аудит не принят за доказательство каждой фразы.",
+  "sourceSha256": "e138cc3a231fd5c1208aac5cd13642416eea2e00e20979f7c98a4420daeeffbc",
+  "pageEvidence": [
+    {
+      "bookPage": 28,
+      "pdfPage": 28,
+      "printedNumberVisuallyRead": true,
+      "cachePngPath": "ocr/cache/e138cc3a231fd5c1208aac5cd13642416eea2e00e20979f7c98a4420daeeffbc/render-150-1.0.0/page_28.png",
+      "cachePngSha256": "932e963cfaa4ac53fd0ea6795babb964f0032cfd7790b20c6546903232f006d4",
+      "localPngPath": ".local/pages/history-028.png",
+      "localPngSha256": "5438b82b2011294bdd49ecd326eead47cb7980f32ce3a93eee6cca5c9b37d601",
+      "textArtifactHashMatches": true,
+      "textLayerUsable": false,
+      "visualCheck": "Лично прочитаны обе PNG-версии; печатный номер и содержание совпадают. SHA PNG различаются из-за двух вариантов рендера; равенство байтов не заявляется."
+    },
+    {
+      "bookPage": 29,
+      "pdfPage": 29,
+      "printedNumberVisuallyRead": true,
+      "cachePngPath": "ocr/cache/e138cc3a231fd5c1208aac5cd13642416eea2e00e20979f7c98a4420daeeffbc/render-150-1.0.0/page_29.png",
+      "cachePngSha256": "98350251c8af6f54a5ced3d5c32b0614447441796d3c9010af74572baf413488",
+      "localPngPath": ".local/pages/history-029.png",
+      "localPngSha256": "fda12ede11106b103b5af22a0a701e15a4c5b30dda4aa03085daacc825fdeb70",
+      "textArtifactHashMatches": true,
+      "textLayerUsable": false,
+      "visualCheck": "Лично прочитаны обе PNG-версии; печатный номер и содержание совпадают. SHA PNG различаются из-за двух вариантов рендера; равенство байтов не заявляется."
+    },
+    {
+      "bookPage": 30,
+      "pdfPage": 30,
+      "printedNumberVisuallyRead": true,
+      "cachePngPath": "ocr/cache/e138cc3a231fd5c1208aac5cd13642416eea2e00e20979f7c98a4420daeeffbc/render-150-1.0.0/page_30.png",
+      "cachePngSha256": "0b51ca26eef14fc58df18a044e68daad98b8f11ee7b0b837f9b45b8184df2a3f",
+      "localPngPath": ".local/pages/history-030.png",
+      "localPngSha256": "fde0a812df8dc3c95e93b5c796096871b5083af6134d580ec5fca03ede669f32",
+      "textArtifactHashMatches": true,
+      "textLayerUsable": false,
+      "visualCheck": "Лично прочитаны обе PNG-версии; печатный номер и содержание совпадают. SHA PNG различаются из-за двух вариантов рендера; равенство байтов не заявляется."
+    },
+    {
+      "bookPage": 31,
+      "pdfPage": 31,
+      "printedNumberVisuallyRead": true,
+      "cachePngPath": "ocr/cache/e138cc3a231fd5c1208aac5cd13642416eea2e00e20979f7c98a4420daeeffbc/render-150-1.0.0/page_31.png",
+      "cachePngSha256": "ba4a00767ebf4cd71068fd4d377d08cc396614e4ba2c58f36bbf0ace89a13d1c",
+      "localPngPath": ".local/pages/history-031.png",
+      "localPngSha256": "f37eb76620a463d32d75d2024a229aeb0806514bb0544d590e7d1a7dae2e9275",
+      "textArtifactHashMatches": true,
+      "textLayerUsable": false,
+      "visualCheck": "Лично прочитаны обе PNG-версии; печатный номер и содержание совпадают. SHA PNG различаются из-за двух вариантов рендера; равенство байтов не заявляется."
+    }
+  ],
+  "classificationPolicy": "Учебное ядро — проверяемые факты и причинные основания §6; авторские пояснения связывают их; внешние факты явно атрибутированы. Процентной квоты нет.",
+  "coreCoverage": {
+    "covered": [
+      "H1: союз и завершение каганата",
+      "H2: каган, уделы и войско",
+      "H3: хозяйство, города, Имекия",
+      "H4: письмо и верования",
+      "H5: соседи и торговля",
+      "H6: внутренние причины распада",
+      "Причины образования государства из боковой рамки с.29: противостояние враждебным соседям и подчинение покорённых племён.",
+      "656 год и ранний титул шад-тутук: врезка с.28; 656 закреплён в таблице и нужен для задания 1.2 с.31."
+    ],
+    "missingRequiredForFormationExplanation": [],
+    "recommendedForTextbookPractice": [],
+    "optionalOrExcluded": [
+      {
+        "fact": "Продвижение к Сырдарье и вытеснение печенегов",
+        "pages": [
+          28
+        ],
+        "reason": "Частная военная деталь, не обязательна для заявленных целей."
+      },
+      {
+        "fact": "11 управителей",
+        "pages": [
+          29
+        ],
+        "reason": "Не нужно для объяснения системы уделов; не смешивать с 7 племенными группами."
+      },
+      {
+        "fact": "Начало феодальных отношений",
+        "pages": [
+          29,
+          30
+        ],
+        "reason": "Термин требует отдельного предварительного объяснения; основное отношение наследования раскрыто без него."
+      },
+      {
+        "fact": "Карта с.23 и межпараграфные сравнения",
+        "pages": [
+          30,
+          31
+        ],
+        "reason": "Вне согласованного набора страниц; не заявлять их выполненными."
+      }
+    ]
+  },
+  "claims": [
+    {
+      "blockId": "history-context-heading",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28
+      ],
+      "ideaIds": [
+        "H1"
+      ],
+      "claim": "Заголовок по теме §6.",
+      "authoredExplanation": "редакторская навигация",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-context-intro",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        29,
+        31
+      ],
+      "ideaIds": [
+        "H1",
+        "H6"
+      ],
+      "claim": "Конец IX — начало XI вв.; история племени предшествует государству.",
+      "authoredExplanation": "расшифровка римских цифр и основной вопрос",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-context-geography",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        30
+      ],
+      "ideaIds": [
+        "H1",
+        "H5",
+        "HF11"
+      ],
+      "claim": "Северо-Восточный Казахстан, Иртыш; расселение от Алтая к Уралу.",
+      "authoredExplanation": "оговорка о меняющейся территории; это не карта постоянной границы",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-formation-heading",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        29
+      ],
+      "ideaIds": [
+        "H1"
+      ],
+      "claim": "Образование каганата.",
+      "authoredExplanation": "редакторская навигация",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-formation-process",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28
+      ],
+      "ideaIds": [
+        "H1",
+        "HF01",
+        "HF02",
+        "HF03",
+        "HF04"
+      ],
+      "claim": "Середина VII в.: Западная Монголия → Алтай/Иртыш; 656: обособление при ослаблении/распаде Западнотюркского каганата, титул шад-тутук; рубеж VIII–IX вв.: союз; семь групп с многочисленными кыпчаками; причины западного расселения.",
+      "authoredExplanation": "Внутреннее участие кыпчаков; ранний этап не подменяет конец IX в. для образования каганата.",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-formation-definition",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        29
+      ],
+      "ideaIds": [
+        "H1",
+        "H2"
+      ],
+      "claim": "Союз и каганат; причины образования: противостояние враждебным соседям и подчинение покорённых племён (верхняя боковая рамка с.29).",
+      "authoredExplanation": "Общее войско и руководство — причинное пояснение; постепенное укрепление общей власти. Обе причины присутствуют в RU/KK.",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported",
+      "additionalEvidence": {
+        "bookPage": 29,
+        "location": "Верхняя правая боковая рамка: «Продолжите перечисление причин образования государства кимаков…»",
+        "note": "Причины прочитаны непосредственно по PNG; их нет отдельным HF в прежней выжимке, поэтому указано прямое страничное свидетельство."
+      }
+    },
+    {
+      "blockId": "history-formation-date-warning",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        29
+      ],
+      "ideaIds": [
+        "H1",
+        "HF05"
+      ],
+      "claim": "Падение Уйгурского каганата в 840 г.; после 840 г. принят титул кагана; конец IX в. — завершение образования.",
+      "authoredExplanation": "предотвращение смешения точной даты и периода",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-government-heading",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        29
+      ],
+      "ideaIds": [
+        "H2"
+      ],
+      "claim": "Государственное устройство.",
+      "authoredExplanation": "редакторская навигация",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-government-explanation",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        29
+      ],
+      "ideaIds": [
+        "H2",
+        "HF06",
+        "HF07"
+      ],
+      "claim": "Каган — верховный правитель/главнокомандующий; уделы за военные заслуги, воины, наследование с утверждением кагана.",
+      "authoredExplanation": "удел пояснён своими словами; собственная опора — объяснение отношений власти",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-government-duties",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        29
+      ],
+      "ideaIds": [
+        "H2",
+        "HF06",
+        "HF07"
+      ],
+      "claim": "Каган, правитель удела, конное родовое ополчение и пехота городов-крепостей.",
+      "authoredExplanation": "сводка данных страницы",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-government-tension",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        29,
+        31
+      ],
+      "ideaIds": [
+        "H2",
+        "HF07",
+        "H6"
+      ],
+      "claim": "Наследование власти и стремление правителей к отделению.",
+      "authoredExplanation": "условная причинная модель, не описание документированного отдельного эпизода",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-economy-heading",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H3"
+      ],
+      "claim": "Хозяйство.",
+      "authoredExplanation": "редакторская навигация",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-economy-pastures",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        30
+      ],
+      "ideaIds": [
+        "H3",
+        "HF04"
+      ],
+      "claim": "Кочевое скотоводство — главное занятие; потребность в пастбищах — причина расселения.",
+      "authoredExplanation": "пояснение зависимости стада от пастбища; повторяет уже сказанную связь",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-economy-settlements",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H3",
+        "HF08"
+      ],
+      "claim": "Пашни, селения, города, Имекия на Иртыше; сообщения средневековых авторов переданы через учебник.",
+      "authoredExplanation": "Главное занятие совместимо с другими формами жизни; повторное заключительное предложение удалено.",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-economy-source-caution",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H3",
+        "HF08"
+      ],
+      "claim": "16 городов по аль-Идриси в пересказе учебника; большинство в бассейне Иртыша и Алаколя.",
+      "authoredExplanation": "письменное сообщение само по себе не доказывает раскопки всех 16 городов",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-culture-heading",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H4"
+      ],
+      "claim": "Культура.",
+      "authoredExplanation": "редакторская навигация",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-culture-writing",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H4",
+        "HF09"
+      ],
+      "claim": "Древнетюркский алфавит, тростниковые перья; надписи IX–X вв. в Прииртышье и Тарбагатае.",
+      "authoredExplanation": "сопоставление сообщения об орудии письма и самих надписей; находки перьев не заявлены",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-culture-beliefs",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H4",
+        "HF10"
+      ],
+      "claim": "Культ Тенгри и культ предков IX — начала XI вв.",
+      "authoredExplanation": "Краткое языковое толкование слова культ и почитания предков; общие повторные фразы удалены.",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-connections-heading",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H5"
+      ],
+      "claim": "Внешние связи.",
+      "authoredExplanation": "редакторская навигация",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-connections-neighbours",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H5",
+        "HF12",
+        "HF13"
+      ],
+      "claim": "Кыргызы, огузы, походы Караханидов до Иртыша; начало X в. — стабилизация границ; военные и мирные контакты.",
+      "authoredExplanation": "Смена военных набегов мирными контактами передана без добавочного усиления частотности.",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-connections-trade",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H5",
+        "HF13"
+      ],
+      "claim": "Пути из Поволжья и Средней Азии; ответвления Шёлкового пути к ставке на Иртыше.",
+      "authoredExplanation": "Оставлена одна краткая связь дорог с обменом, повторные общие фразы удалены.",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-decline-heading",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        31
+      ],
+      "ideaIds": [
+        "H6"
+      ],
+      "claim": "Упадок.",
+      "authoredExplanation": "редакторская навигация",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-decline-internal",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        29,
+        31
+      ],
+      "ideaIds": [
+        "HF03",
+        "HF07",
+        "H6",
+        "HF14"
+      ],
+      "claim": "Вторая половина X в.; самостоятельность уделов и борьба кыпчакских вождей.",
+      "authoredExplanation": "внутреннее происхождение противоречий; не заявлено, что внешние причины невозможны",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-decline-migrations",
+      "sourceCategory": "external_fact",
+      "pages": [],
+      "ideaIds": [],
+      "claim": "Внешний обзор: миграции из Центральной Азии как дополнительный фактор распада.",
+      "authoredExplanation": "краткий синтез одновременных внутренних/внешних изменений",
+      "externalSource": "e-history-overview",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-decline-result",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        31
+      ],
+      "ideaIds": [
+        "HF03",
+        "H6",
+        "HF15"
+      ],
+      "claim": "Начало XI в.: прекращение государства и переход территории к кыпчакам.",
+      "authoredExplanation": "причинная сводка изменения сил внутри объединения",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-decline-population",
+      "sourceCategory": "external_fact",
+      "pages": [],
+      "ideaIds": [],
+      "claim": "Внешний обзор: часть кимаков осталась у Иртыша, часть переселялась и вошла в другие объединения.",
+      "authoredExplanation": "различение истории государства и населения",
+      "externalSource": "e-history-kz-decline",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-consolidation-heading",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "ideaIds": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": "Сводка темы.",
+      "authoredExplanation": "редакторская навигация",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-timeline",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        29,
+        31
+      ],
+      "ideaIds": [
+        "H1",
+        "HF02",
+        "HF05",
+        "H6",
+        "HF14",
+        "HF15"
+      ],
+      "claim": "656; рубеж VIII–IX; 840; после 840; конец IX; вторая половина X; начало XI.",
+      "authoredExplanation": "Семь строк хронологии. 656 отличён от основания каганата, строка 840 отделена от последующего периода.",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-practice-instruction",
+      "sourceCategory": "authored_instruction",
+      "pages": [],
+      "ideaIds": [],
+      "claim": "Новых исторических фактов нет.",
+      "authoredExplanation": "авторская инструкция самопроверки",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-question-causality",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        29,
+        31
+      ],
+      "ideaIds": [
+        "H2",
+        "HF07",
+        "H6"
+      ],
+      "claim": "Воины и управление укрепляют центр; наследование даёт местную опору, самостоятельность ослабляет центр.",
+      "authoredExplanation": "авторский вопрос; ответ логически следует из устройства и причин упадка",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-question-economy",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "H3",
+        "HF08"
+      ],
+      "claim": "Главное занятие совместимо с пашнями, селениями и городами.",
+      "authoredExplanation": "авторский вопрос; ответ верен и дан в предшествующем объяснении",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-question-date",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        29
+      ],
+      "ideaIds": [
+        "H1",
+        "HF05"
+      ],
+      "claim": "840 — уйгурское падение; титул после 840; завершение государства конец IX; две причины образования из рамки с.29.",
+      "authoredExplanation": "Авторский вопрос состоит из исправления даты и называния двух причин. Ответ в RU/KK содержит все требуемые части, соответствует объяснению и с.28–29.",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported",
+      "additionalEvidence": {
+        "bookPage": 29,
+        "location": "Верхняя правая боковая рамка",
+        "note": "Две причины воспроизведены в ответах без подмены причинами переселения."
+      }
+    },
+    {
+      "blockId": "history-question-kipchaks",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        31
+      ],
+      "ideaIds": [
+        "HF03",
+        "H6",
+        "HF14"
+      ],
+      "claim": "Кыпчаки — участники союза; борьба вождей связана с внутренним ослаблением.",
+      "authoredExplanation": "авторский вопрос; ответ корректен",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-question-evidence",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        30
+      ],
+      "ideaIds": [
+        "HF08"
+      ],
+      "claim": "16 городов — письменное сообщение по учебнику.",
+      "authoredExplanation": "авторский вопрос; ответ корректно ограничивает доказательную силу источника",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    },
+    {
+      "blockId": "history-final-summary",
+      "sourceCategory": "textbook_core_with_explanation",
+      "pages": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "ideaIds": [
+        "H1",
+        "H2",
+        "H5",
+        "H6"
+      ],
+      "claim": "Объединение, внешние контакты и самостоятельность местных правителей.",
+      "authoredExplanation": "авторская причинная сводка",
+      "languagesChecked": [
+        "ru",
+        "kk"
+      ],
+      "verdict": "supported"
+    }
+  ],
+  "externalChecks": [
+    {
+      "id": "e-history-overview",
+      "url": "https://e-history.kz/ru/history-of-kazakhstan/show/9126",
+      "checkedAt": "2026-10-22T20:26:56.817Z",
+      "evidence": "Абзац о начале XI в. связывает падение каганата с внутренними распрями и миграцией кочевых племён Центральной Азии; выбранный внешний блок это передаёт без новых точных дат."
+    },
+    {
+      "id": "e-history-kz-decline",
+      "url": "https://e-history.kz/kz/history-of-kazakhstan/show/8776",
+      "checkedAt": "2026-10-22T20:26:56.817Z",
+      "evidence": "Финальные абзацы: часть кимаков осталась на Иртыше, другие переселились в Туркестан/Среднюю Азию и на запад в составе кыпчаков. Краткая оговорка о населении подтверждается."
+    },
+    {
+      "id": "e-history-kz-timeline",
+      "url": "https://e-history.kz/kz/chronology/event/279",
+      "checkedAt": "2026-10-22T20:26:56.817Z",
+      "evidence": "Название Қимақ қағанаты, Ертіс, 656, начало X и начало XI вв. доступны; различия подробностей союза/титула не перенесены вместо учебника."
+    }
+  ],
+  "limitations": [
+    "Независимое LLM-ревью не заменяет вычитку носителем казахского языка и учителем истории; отдельного такого согласования не было.",
+    "Рукописи и научные издания аль-Идриси и других средневековых авторов не читались; их сообщения проверены в пересказе учебника.",
+    "Вычислений и формул в уроке нет; формальная проверка чисел не доказывает всю математику и не является проверкой исторических дат.",
+    "Совместимость Quill и мобильного reader Дамулаб не подтверждается одним экспортом HTML; это ревью проверяет содержание, а не полный сквозной интерфейс.",
+    "Карта с.23 и предыдущие параграфы не изучались; задания сравнения с огузами, карлуками и Тюркским каганатом требуют отдельного контекста и здесь сознательно не воспроизводятся.",
+    "Библиографические страницы заново визуально не открывались; метаданные взяты из подтверждённого пакета."
+  ],
+  "recheck": {
+    "reviewedAt": "2026-10-22T20:33:03.710Z",
+    "fromLessonSha256": "afc510dea6cf9fccee16619e08d5046d1d2c3fc3b848bd28f7db7c2178269f28",
+    "changedBlockIds": [
+      "history-formation-process",
+      "history-formation-definition",
+      "history-economy-settlements",
+      "history-culture-beliefs",
+      "history-connections-neighbours",
+      "history-connections-trade",
+      "history-timeline",
+      "history-question-date"
+    ],
+    "allExistingPageEvidenceRetained": true,
+    "note": "Источник PDF и ранее прочитанные страницы не менялись; новые факты добавлены только из лично прочитанных с.28–29. Дополнительные веб-блоки не изменены."
+  }
+}

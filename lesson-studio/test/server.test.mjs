@@ -48,11 +48,26 @@ test('invalid AI config remains visible in the generation catalog with lessons a
  assert.equal(response.status,200);assert.equal(response.body.runtime.available,false);assert.equal(response.body.runtime.error.code,'ai_config_invalid');assert.equal(response.body.books.length,1);
 });
 
+test('poll and paginated history have separate bounded selections',async t=>{
+ const calls=[],id='a'.repeat(24),p={initialize:async()=>{},close:async()=>{},list:options=>{calls.push(options);return options.active?[{id,status:'completed',aiHistory:['not polled']}]:Array.from({length:21},(_,i)=>({id:String(i),status:'completed'}));}};
+ const f=await fixture(t,p),poll=await f.get('/api/generation?ids='+id);
+ assert.deepEqual(calls[0],{summary:true,active:true,ids:[id]});assert.equal(poll.body.jobs[0].aiHistory,undefined);
+ const history=await f.get('/api/generation/history');assert.equal(history.body.jobs.length,20);assert.equal(history.body.nextCursor,'19');assert.equal(calls[1].limit,21);
+ assert.equal((await f.get('/api/generation?ids=bad')).status,422);assert.equal((await f.get('/api/generation/history?limit=500')).status,422);
+});
+
 test('resume API forwards the explicit AI selection to the existing job',async t=>{
  const calls=[],id='a'.repeat(24),pipeline={initialize:async()=>{},close:async()=>{},resume:async(...args)=>{calls.push(args);return {id,status:'running'};}};
  const f=await fixture(t,pipeline),input={aiOverride:{runtime:'opencode',model:'provider/backup#high'}};
  const res=await fetch(f.base+`/api/generation/${id}/resume`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
  assert.equal(res.status,200);assert.deepEqual(calls,[[id,input]]);
+});
+
+test('generation conflict includes confirmation details and discard forwards explicit confirmation',async t=>{
+ const calls=[],id='a'.repeat(24),details={replacementToken:'t',title:'Урок',hasLesson:false};
+ const f=await fixture(t,{initialize:async()=>{},close:async()=>{},start:async()=>{throw Object.assign(Error('exists'),{status:409,code:'lesson_exists',details});},discard:async(...args)=>{calls.push(args);return {archived:true};}});
+ const conflict=await fetch(f.base+'/api/generation',{method:'POST',body:'{}'});assert.equal(conflict.status,409);assert.deepEqual((await conflict.json()).error.details,details);
+ const removed=await fetch(f.base+`/api/generation/${id}/discard`,{method:'POST',body:JSON.stringify({confirmed:true})});assert.equal(removed.status,200);assert.deepEqual(calls,[[id,{confirmed:true}]]);
 });
 
 test('save increments revision, invalidates review, preserves refs and writes exact previous revision',async t=>{

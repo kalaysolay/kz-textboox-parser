@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-670257f993",
+  "revision": 1,
+  "status": "draft",
+  "role": "parser",
+  "createdAt": "2026-10-23T12:36:41.925Z",
+  "runId": "Свойства арифметических действий",
+  "sourceStatus": "ready",
+  "title": {
+    "ru": "Свойства арифметических действий",
+    "kk": "Арифметикалық амалдардың қасиеттері"
+  },
+  "titleProvenance": {
+    "ru": "Заказ и заголовок PDF, с. 29",
+    "kk": "Перевод названия парсером; не цитата."
+  },
+  "orderPath": "00-Заказ.json",
+  "orderSha256": "cb4661c2f5530e470e1a7cbbdc48d6530e97a6976432686425c649f901546ee3",
+  "constraints": {
+    "languageMode": "BOTH",
+    "targetWordsPerLanguage": 450,
+    "maxWordsPerLanguage": 650,
+    "countIncludes": "Заголовки, текст, списки, таблицы, подписи, вопросы и ответы; без библиографии и служебных полей.",
+    "maxExternalSourcesWholeLesson": 1,
+    "mediaPolicy": "no_generated_images",
+    "note": "Источник не является лекцией. Автор выбирает материал в рамках бюджета; все примеры переносить не требуется."
+  },
+  "textbook": {
+    "pdfPath": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\5 класс\\Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+    "sha256": "d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390",
+    "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\математика\\5 класс\\math_aldamuratova_5grade_part1_parsed_v2.json",
+    "sourceId": "textbook-main",
+    "bibliography": {
+      "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы",
+      "subject": "Математика",
+      "grade": 5,
+      "part": 1,
+      "authors": [
+        "Алдамуратова Т. А.",
+        "Байшоланова К. С.",
+        "Байшоланов Е. С."
+      ],
+      "publisher": "Атамура",
+      "city": "Алматы",
+      "publication_year": 2017,
+      "page_count": 224,
+      "isbn": {
+        "part_1": "978-601-306-725-4",
+        "overall": "978-601-306-724-7"
+      },
+      "languages": [
+        "ru"
+      ],
+      "udc": "373.167.1",
+      "bbc": "22.1я72"
+    }
+  },
+  "sources": [
+    {
+      "id": "textbook-main",
+      "type": "textbook",
+      "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы. Часть 1",
+      "path": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\5 класс\\Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+      "sha256": "d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390",
+      "pages": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "pageScope": "С. 29 — с заголовка 1.6; с. 34 — только верх до дополнительного чтения о Гауссе.",
+      "bibliography": {
+        "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы",
+        "subject": "Математика",
+        "grade": 5,
+        "part": 1,
+        "authors": [
+          "Алдамуратова Т. А.",
+          "Байшоланова К. С.",
+          "Байшоланов Е. С."
+        ],
+        "publisher": "Атамура",
+        "city": "Алматы",
+        "publication_year": 2017,
+        "page_count": 224,
+        "isbn": {
+          "part_1": "978-601-306-725-4",
+          "overall": "978-601-306-724-7"
+        },
+        "languages": [
+          "ru"
+        ],
+        "udc": "373.167.1",
+        "bbc": "22.1я72"
+      },
+      "bibliographyProvenance": "Из метаданных parsed JSON; выходные данные отдельно не сверялись.",
+      "usage": {
+        "ru": "Правила свойств сложения и умножения, формулы и разобранные вычисления раздела 1.6.",
+        "kk": "1.6-бөлімдегі қосу мен көбейту қасиеттері, формулалар және шешілген есептеу мысалдары; қазақша мәтінді автор аударады."
+      }
+    }
+  ],
+  "topicSelection": {
+    "requestedTopicId": "d197c27ff6ef3d17b98f4c59",
+    "requestedTopicTitle": "Свойства арифметических действий",
+    "requestedPages": [
+      29,
+      33
+    ],
+    "requestedPageEndEstimated": true,
+    "originalParsedTopicId": "1.6",
+    "originalParsedTopicIndex": 8,
+    "originalParsedTopicTitle": "Свойства арифметических действий",
+    "originalParsedPages": [
+      29,
+      33
+    ],
+    "idMatch": false,
+    "resolution": "ID заказа отсутствует в указанном parsed JSON. Единственное совпадение точного названия и страниц — раздел 1.6; его ID сохранён отдельно от ID заказа.",
+    "verifiedPageStart": 29,
+    "verifiedPageEnd": 34,
+    "boundaryVerified": true,
+    "boundaryEvidence": "На с. 33 «Ключевые факты» содержат пункты 1–2; на с. 34 сверху продолжаются пунктом 3 и примерами. Ниже начинается исключённый «Способ сложения Гаусса»."
+  },
+  "pageMapping": {
+    "pdfOffset": 0,
+    "verified": true,
+    "method": "visual_printed_page_numbers",
+    "evidence": "На PNG физических страниц 29–34 прочитаны печатные номера 29–34.",
+    "manifestPath": ".local/pages/manifest.json",
+    "note": "Manifest подготовлен с --page-numbering pdf: его bookPage=null и mappingVerified=false. Подтверждённое вручную соответствие зафиксировано здесь.",
+    "pages": [
+      {
+        "bookPage": 29,
+        "pdfPage": 29,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_29.png",
+        "pngSha256": "a3a2d063a7a8e9926a82bb3f1bbfafb73fb721d0d5c4f651635078b1fe1b1a3e",
+        "visuallyInspected": true,
+        "textLayerUsable": false,
+        "scope": "С заголовка 1.6; предшествующий текст исключён."
+      },
+      {
+        "bookPage": 30,
+        "pdfPage": 30,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_30.png",
+        "pngSha256": "f3852cd836835dd3df4ce9b0ab014023b8e58d0617d603b7fc908e18c5c00715",
+        "visuallyInspected": true,
+        "textLayerUsable": false,
+        "scope": "Выбранный раздел 1.6."
+      },
+      {
+        "bookPage": 31,
+        "pdfPage": 31,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_31.png",
+        "pngSha256": "9c670902a4a2f4ebbab4064a939b553346dc9e61ac9523cfaee4a2bef286f750",
+        "visuallyInspected": true,
+        "textLayerUsable": false,
+        "scope": "Выбранный раздел 1.6."
+      },
+      {
+        "bookPage": 32,
+        "pdfPage": 32,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_32.png",
+        "pngSha256": "bb70d24d0ef04a0a64a71e6fe5bf7d6885cfbb565836ca8e73021e583d9568fe",
+        "visuallyInspected": true,
+        "textLayerUsable": false,
+        "scope": "Выбранный раздел 1.6."
+      },
+      {
+        "bookPage": 33,
+        "pdfPage": 33,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_33.png",
+        "pngSha256": "739c29988cae064bd5af819bf949679ab2dd0e2b6d2361f2883d37b5ce9c18a2",
+        "visuallyInspected": true,
+        "textLayerUsable": false,
+        "scope": "Выбранный раздел 1.6."
+      },
+      {
+        "bookPage": 34,
+        "pdfPage": 34,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_34.png",
+        "pngSha256": "2b1749f3221383ac426ff031397fc174e3949114f70aaf8cbab9d9cfaddf770d",
+        "visuallyInspected": true,
+        "textLayerUsable": false,
+        "scope": "Только верх: окончание ключевых фактов до заголовка о Гауссе."
+      }
+    ]
+  },
+  "ocrInfo": {
+    "languages": [],
+    "ocrPerformedThisStage": false,
+    "pdfTextLayerUsable": false,
+    "pdfTextLayerNote": "Все шесть страниц содержат в текстовом слое лишь водяной знак; candidateUsable=false.",
+    "previousParsedOcrLanguages": [
+      "rus"
+    ],
+    "previousParsedOcrNote": "Заявлены в метаданных parsed; не использованы как свидетельство цитат.",
+    "verificationMethod": "Прочитаны PNG всех страниц 29–34. Правила, формулы и числа выписаны с изображений; типографские переносы соединены.",
+    "visualVerificationComplete": true,
+    "manifestAllReadable": true,
+    "manifestAllVerified": false,
+    "note": "allReadable означает наличие PNG. Визуальная сверка записана отдельно; OCR не запускался."
+  },
+  "keyIdeas": [
+    {
+      "id": "addition-commutative",
+      "sourceId": "textbook-main",
+      "statement": "От перестановки слагаемых значение суммы не меняется.",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$a+b=b+a$",
+      "sourcePages": [
+        29
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 29,
+          "pdfPage": 29,
+          "region": "Рамка внизу страницы.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_29.png",
+          "pngSha256": "a3a2d063a7a8e9926a82bb3f1bbfafb73fb721d0d5c4f651635078b1fe1b1a3e"
+        }
+      ]
+    },
+    {
+      "id": "addition-associative",
+      "sourceId": "textbook-main",
+      "statement": "Чтобы к сумме двух чисел прибавить третье число, можно к первому числу прибавить сумму второго и третьего.",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$(a+b)+c=a+(b+c)$",
+      "sourcePages": [
+        30
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 30,
+          "pdfPage": 30,
+          "region": "Голубая рамка под примером 2.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_30.png",
+          "pngSha256": "f3852cd836835dd3df4ce9b0ab014023b8e58d0617d603b7fc908e18c5c00715"
+        }
+      ]
+    },
+    {
+      "id": "multiplication-commutative",
+      "sourceId": "textbook-main",
+      "statement": "От перестановки множителей значение произведения не меняется.",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$a\\cdot b=b\\cdot a$",
+      "sourcePages": [
+        30
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 30,
+          "pdfPage": 30,
+          "region": "Таблица, первая строка.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_30.png",
+          "pngSha256": "f3852cd836835dd3df4ce9b0ab014023b8e58d0617d603b7fc908e18c5c00715"
+        }
+      ]
+    },
+    {
+      "id": "multiplication-associative",
+      "sourceId": "textbook-main",
+      "statement": "Чтобы произведение двух чисел умножить на третье число, можно первое число умножить на произведение второго и третьего чисел.",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$(a\\cdot b)\\cdot c=a\\cdot(b\\cdot c)$",
+      "sourcePages": [
+        30
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 30,
+          "pdfPage": 30,
+          "region": "Таблица, вторая строка.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_30.png",
+          "pngSha256": "f3852cd836835dd3df4ce9b0ab014023b8e58d0617d603b7fc908e18c5c00715"
+        }
+      ]
+    },
+    {
+      "id": "multiplication-distributive-addition",
+      "sourceId": "textbook-main",
+      "statement": "Чтобы умножить сумму на число, можно умножить на это число каждое слагаемое и сложить полученные значения произведений.",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$(a+b)\\cdot c=a\\cdot c+b\\cdot c$",
+      "sourcePages": [
+        31
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 31,
+          "pdfPage": 31,
+          "region": "Продолжение таблицы, первая строка.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_31.png",
+          "pngSha256": "9c670902a4a2f4ebbab4064a939b553346dc9e61ac9523cfaee4a2bef286f750"
+        }
+      ]
+    },
+    {
+      "id": "multiplication-distributive-subtraction",
+      "sourceId": "textbook-main",
+      "statement": "Чтобы умножить разность двух чисел на число, можно умножить на это число уменьшаемое и вычитаемое и из первого произведения вычесть второе.",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$(a-b)\\cdot c=a\\cdot c-b\\cdot c,\\quad a\\ge b$",
+      "sourcePages": [
+        31
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 31,
+          "pdfPage": 31,
+          "region": "Продолжение таблицы, вторая строка; условие a ≥ b.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_31.png",
+          "pngSha256": "9c670902a4a2f4ebbab4064a939b553346dc9e61ac9523cfaee4a2bef286f750"
+        }
+      ]
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "ex-addition-commutative",
+      "sourceId": "textbook-main",
+      "statement": "2 + 7 = 7 + 2",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$2 + 7 = 7 + 2$",
+      "sourcePages": [
+        29
+      ],
+      "ideaRefs": [
+        "addition-commutative"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 29,
+          "pdfPage": 29,
+          "region": "Пример 1, рис. 1.18",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_29.png",
+          "pngSha256": "a3a2d063a7a8e9926a82bb3f1bbfafb73fb721d0d5c4f651635078b1fe1b1a3e"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "2+7",
+          "expected": 9
+        },
+        {
+          "expression": "7+2",
+          "expected": 9
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ex-addition-associative",
+      "sourceId": "textbook-main",
+      "statement": "(5 + 6) + 4 = 11 + 4 = 15; 5 + (6 + 4) = 5 + 10 = 15",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$(5 + 6) + 4 = 11 + 4 = 15; 5 + (6 + 4) = 5 + 10 = 15$",
+      "sourcePages": [
+        30
+      ],
+      "ideaRefs": [
+        "addition-associative"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 30,
+          "pdfPage": 30,
+          "region": "Пример 2, рис. 1.19",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_30.png",
+          "pngSha256": "f3852cd836835dd3df4ce9b0ab014023b8e58d0617d603b7fc908e18c5c00715"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "(5+6)+4",
+          "expected": 15
+        },
+        {
+          "expression": "11+4",
+          "expected": 15
+        },
+        {
+          "expression": "5+(6+4)",
+          "expected": 15
+        },
+        {
+          "expression": "5+10",
+          "expected": 15
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ex-addition-shortcut",
+      "sourceId": "textbook-main",
+      "statement": "(38 + 17) + 43 = 38 + (17 + 43) = 98",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$(38 + 17) + 43 = 38 + (17 + 43) = 98$",
+      "sourcePages": [
+        30
+      ],
+      "ideaRefs": [
+        "addition-associative"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 30,
+          "pdfPage": 30,
+          "region": "Пример 3",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_30.png",
+          "pngSha256": "f3852cd836835dd3df4ce9b0ab014023b8e58d0617d603b7fc908e18c5c00715"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "(38+17)+43",
+          "expected": 98
+        },
+        {
+          "expression": "38+(17+43)",
+          "expected": 98
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ex-multiplication-commutative",
+      "sourceId": "textbook-main",
+      "statement": "34 · 5 = 170 и 5 · 34 = 170, поэтому верно равенство 34 · 5 = 5 · 34",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$34\\cdot5=5\\cdot34=170$",
+      "sourcePages": [
+        31
+      ],
+      "ideaRefs": [
+        "multiplication-commutative"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 31,
+          "pdfPage": 31,
+          "region": "Примеры, пункт 1",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_31.png",
+          "pngSha256": "9c670902a4a2f4ebbab4064a939b553346dc9e61ac9523cfaee4a2bef286f750"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "34*5",
+          "expected": 170
+        },
+        {
+          "expression": "5*34",
+          "expected": 170
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ex-multiplication-associative",
+      "sourceId": "textbook-main",
+      "statement": "(25 · 4) · 5 = 25 · (4 · 5)",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$(25\\cdot 4)\\cdot 5 = 25\\cdot (4\\cdot 5)$",
+      "sourcePages": [
+        31
+      ],
+      "ideaRefs": [
+        "multiplication-associative"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 31,
+          "pdfPage": 31,
+          "region": "Примеры, пункт 2",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_31.png",
+          "pngSha256": "9c670902a4a2f4ebbab4064a939b553346dc9e61ac9523cfaee4a2bef286f750"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "(25*4)*5",
+          "expected": 500
+        },
+        {
+          "expression": "25*(4*5)",
+          "expected": 500
+        },
+        {
+          "expression": "100*5",
+          "expected": 500
+        },
+        {
+          "expression": "25*20",
+          "expected": 500
+        }
+      ],
+      "note": "В учебнике показаны равные выражения и промежуточные произведения 100 · 5 и 25 · 20; конечное значение 500 вычислено парсером для проверки."
+    },
+    {
+      "id": "ex-distributive-addition",
+      "sourceId": "textbook-main",
+      "statement": "(100 + 4) · 12 = 100 · 12 + 4 · 12 = 1200 + 48 = 1248",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$(100 + 4)\\cdot 12 = 100\\cdot 12 + 4\\cdot 12 = 1200 + 48 = 1248$",
+      "sourcePages": [
+        31
+      ],
+      "ideaRefs": [
+        "multiplication-distributive-addition"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 31,
+          "pdfPage": 31,
+          "region": "Примеры, пункт 3",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_31.png",
+          "pngSha256": "9c670902a4a2f4ebbab4064a939b553346dc9e61ac9523cfaee4a2bef286f750"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "(100+4)*12",
+          "expected": 1248
+        },
+        {
+          "expression": "100*12+4*12",
+          "expected": 1248
+        },
+        {
+          "expression": "1200+48",
+          "expected": 1248
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ex-distributive-subtraction",
+      "sourceId": "textbook-main",
+      "statement": "(70 − 43) · 18 = 70 · 18 − 43 · 18 = 1260 − 774 = 486",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$(70 - 43)\\cdot 18 = 70\\cdot 18 - 43\\cdot 18 = 1260 - 774 = 486$",
+      "sourcePages": [
+        31
+      ],
+      "ideaRefs": [
+        "multiplication-distributive-subtraction"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 31,
+          "pdfPage": 31,
+          "region": "Примеры, пункт 4",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_31.png",
+          "pngSha256": "9c670902a4a2f4ebbab4064a939b553346dc9e61ac9523cfaee4a2bef286f750"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "(70-43)*18",
+          "expected": 486
+        },
+        {
+          "expression": "70*18-43*18",
+          "expected": 486
+        },
+        {
+          "expression": "1260-774",
+          "expected": 486
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ex-group-addition",
+      "sourceId": "textbook-main",
+      "statement": "46 + 325 + 54 + 75 = (46 + 54) + (325 + 75) = 100 + 400 = 500",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$46 + 325 + 54 + 75 = (46 + 54) + (325 + 75) = 100 + 400 = 500$",
+      "sourcePages": [
+        33
+      ],
+      "ideaRefs": [
+        "addition-associative"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 33,
+          "pdfPage": 33,
+          "region": "Ключевые факты, пример 1",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_33.png",
+          "pngSha256": "739c29988cae064bd5af819bf949679ab2dd0e2b6d2361f2883d37b5ce9c18a2"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "46+325+54+75",
+          "expected": 500
+        },
+        {
+          "expression": "(46+54)+(325+75)",
+          "expected": 500
+        },
+        {
+          "expression": "100+400",
+          "expected": 500
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ex-group-multiplication",
+      "sourceId": "textbook-main",
+      "statement": "14 · 125 · 5 · 8 = (14 · 5) · (125 · 8) = 70 · 1000 = 70 000",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$14\\cdot 125\\cdot 5\\cdot 8 = (14\\cdot 5)\\cdot (125\\cdot 8) = 70\\cdot 1000 = 70000$",
+      "sourcePages": [
+        33
+      ],
+      "ideaRefs": [
+        "multiplication-associative"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 33,
+          "pdfPage": 33,
+          "region": "Ключевые факты, пример 2",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_33.png",
+          "pngSha256": "739c29988cae064bd5af819bf949679ab2dd0e2b6d2361f2883d37b5ce9c18a2"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "14*125*5*8",
+          "expected": 70000
+        },
+        {
+          "expression": "(14*5)*(125*8)",
+          "expected": 70000
+        },
+        {
+          "expression": "70*1000",
+          "expected": 70000
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ex-common-factor-addition",
+      "sourceId": "textbook-main",
+      "statement": "37 · 15 + 63 · 15 = (37 + 63) · 15 = 100 · 15 = 1500",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$37\\cdot 15 + 63\\cdot 15 = (37 + 63)\\cdot 15 = 100\\cdot 15 = 1500$",
+      "sourcePages": [
+        34
+      ],
+      "ideaRefs": [
+        "multiplication-distributive-addition"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 34,
+          "pdfPage": 34,
+          "region": "Верх страницы, пример 3, пункт 1",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_34.png",
+          "pngSha256": "2b1749f3221383ac426ff031397fc174e3949114f70aaf8cbab9d9cfaddf770d"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "37*15+63*15",
+          "expected": 1500
+        },
+        {
+          "expression": "(37+63)*15",
+          "expected": 1500
+        },
+        {
+          "expression": "100*15",
+          "expected": 1500
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ex-common-factor-subtraction",
+      "sourceId": "textbook-main",
+      "statement": "56 · 25 − 16 · 25 = (56 − 16) · 25 = 40 · 25 = 1000",
+      "isDirectQuote": true,
+      "sourceLanguage": "ru",
+      "formula": "$56\\cdot 25 - 16\\cdot 25 = (56 - 16)\\cdot 25 = 40\\cdot 25 = 1000$",
+      "sourcePages": [
+        34
+      ],
+      "ideaRefs": [
+        "multiplication-distributive-subtraction"
+      ],
+      "origin": "textbook",
+      "usable": true,
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 34,
+          "pdfPage": 34,
+          "region": "Верх страницы, пример 3, пункт 2",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_34.png",
+          "pngSha256": "2b1749f3221383ac426ff031397fc174e3949114f70aaf8cbab9d9cfaddf770d"
+        }
+      ],
+      "machineChecks": [
+        {
+          "expression": "56*25-16*25",
+          "expected": 1000
+        },
+        {
+          "expression": "(56-16)*25",
+          "expected": 1000
+        },
+        {
+          "expression": "40*25",
+          "expected": 1000
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "terms": [
+    {
+      "ru": "переместительное свойство сложения",
+      "kk": "",
+      "sourceId": "textbook-main",
+      "sourcePages": [
+        29
+      ],
+      "kkStatus": "absent_in_russian_textbook",
+      "evidence": [
+        {
+          "bookPage": 29,
+          "pdfPage": 29,
+          "region": "Название свойства в тексте или таблице.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_29.png",
+          "pngSha256": "a3a2d063a7a8e9926a82bb3f1bbfafb73fb721d0d5c4f651635078b1fe1b1a3e"
+        }
+      ]
+    },
+    {
+      "ru": "сочетательное свойство сложения",
+      "kk": "",
+      "sourceId": "textbook-main",
+      "sourcePages": [
+        30
+      ],
+      "kkStatus": "absent_in_russian_textbook",
+      "evidence": [
+        {
+          "bookPage": 30,
+          "pdfPage": 30,
+          "region": "Название свойства в тексте или таблице.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_30.png",
+          "pngSha256": "f3852cd836835dd3df4ce9b0ab014023b8e58d0617d603b7fc908e18c5c00715"
+        }
+      ]
+    },
+    {
+      "ru": "переместительное свойство умножения",
+      "kk": "",
+      "sourceId": "textbook-main",
+      "sourcePages": [
+        30
+      ],
+      "kkStatus": "absent_in_russian_textbook",
+      "evidence": [
+        {
+          "bookPage": 30,
+          "pdfPage": 30,
+          "region": "Название свойства в тексте или таблице.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_30.png",
+          "pngSha256": "f3852cd836835dd3df4ce9b0ab014023b8e58d0617d603b7fc908e18c5c00715"
+        }
+      ]
+    },
+    {
+      "ru": "сочетательное свойство умножения",
+      "kk": "",
+      "sourceId": "textbook-main",
+      "sourcePages": [
+        30
+      ],
+      "kkStatus": "absent_in_russian_textbook",
+      "evidence": [
+        {
+          "bookPage": 30,
+          "pdfPage": 30,
+          "region": "Название свойства в тексте или таблице.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_30.png",
+          "pngSha256": "f3852cd836835dd3df4ce9b0ab014023b8e58d0617d603b7fc908e18c5c00715"
+        }
+      ]
+    },
+    {
+      "ru": "распределительное свойство умножения относительно сложения",
+      "kk": "",
+      "sourceId": "textbook-main",
+      "sourcePages": [
+        31
+      ],
+      "kkStatus": "absent_in_russian_textbook",
+      "evidence": [
+        {
+          "bookPage": 31,
+          "pdfPage": 31,
+          "region": "Название свойства в тексте или таблице.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_31.png",
+          "pngSha256": "9c670902a4a2f4ebbab4064a939b553346dc9e61ac9523cfaee4a2bef286f750"
+        }
+      ]
+    },
+    {
+      "ru": "распределительное свойство умножения относительно вычитания",
+      "kk": "",
+      "sourceId": "textbook-main",
+      "sourcePages": [
+        31
+      ],
+      "kkStatus": "absent_in_russian_textbook",
+      "evidence": [
+        {
+          "bookPage": 31,
+          "pdfPage": 31,
+          "region": "Название свойства в тексте или таблице.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_31.png",
+          "pngSha256": "9c670902a4a2f4ebbab4064a939b553346dc9e61ac9523cfaee4a2bef286f750"
+        }
+      ]
+    }
+  ],
+  "scopeNotes": [
+    {
+      "sourcePages": [
+        33
+      ],
+      "statement": "Ключевые факты 1–2 подтверждают перестановку и произвольную группировку слагаемых в сумме и множителей в произведении.",
+      "isDirectQuote": false,
+      "origin": "adaptation",
+      "evidence": [
+        {
+          "bookPage": 33,
+          "pdfPage": 33,
+          "region": "Ключевые факты, пункты 1–2.",
+          "method": "visual_png",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\математика\\Свойства арифметических действий\\.local\\cache\\d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390\\render-150-1.0.0\\page_33.png",
+          "pngSha256": "739c29988cae064bd5af819bf949679ab2dd0e2b6d2361f2883d37b5ce9c18a2"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "kk-source-absent",
+      "severity": "info",
+      "description": "Учебник русский. Казахских формулировок и терминов на страницах нет; kk терминов оставлены пустыми. Автор переводит, reviewer проверяет смысловой паритет."
+    },
+    {
+      "id": "topic-id-mismatch",
+      "severity": "minor",
+      "description": "ID заказа не совпадает с исходным ID parsed; соответствие подтверждено уникальным названием, страницами и PDF. Заказ не менялся."
+    },
+    {
+      "id": "estimated-end-corrected",
+      "severity": "info",
+      "description": "Оценённый конец с. 33 исправлен на верх с. 34 до нового заголовка."
+    },
+    {
+      "id": "exercise-exclusion",
+      "severity": "info",
+      "description": "Упражнения 62–72 не выдаются за разобранные примеры. Краткие ответы 67, 69, 71 на с. 34 не включены. Вводные задачи над заголовком 1.6 на с. 29 исключены."
+    }
+  ],
+  "externalSourcesUsed": 0,
+  "handoff": {
+    "author": "id=lesson-5-670257f993, schemaVersion=2, revision>=1, status=draft. Источники и machineChecks чисел обязательны RU/KK. Потолок 650 слов отдельно на каждом языке.",
+    "reviewer": "Читать заказ, план, источники, главный JSON и программную проверку; не читать logs/Автор.md и чужие рассуждения. lessonSha256 — по реальным байтам; ready только без blocker/major."
+  }
+}

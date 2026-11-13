@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-4-fca532849f",
+  "topicRu": "Класс миллионов. Округление чисел",
+  "topicKk": "",
+  "gradeNo": 4,
+  "subjectRu": "математика",
+  "subjectKk": "Математика",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\математика\\4 класс\\math_akpaeva_4grade_part1_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\4 класс\\Математика Акпаева А.Б.  4 класс 1 часть.pdf",
+  "textbookTopic": {
+    "id": "53fccb425ac1f698a001ee89",
+    "title": "Класс миллионов. Округление чисел",
+    "titleRu": "Класс миллионов. Округление чисел",
+    "titleKk": "",
+    "pageStart": 18,
+    "pageEnd": 21,
+    "pageEndEstimated": false,
+    "sourceId": "lesson_4",
+    "lessonNo": 4,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-01T15:57:02.297Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 1,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

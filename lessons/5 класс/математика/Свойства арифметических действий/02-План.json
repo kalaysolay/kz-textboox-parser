@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-670257f993",
+  "revision": 1,
+  "status": "draft",
+  "role": "planner",
+  "createdAt": "2026-10-23T12:44:37.499Z",
+  "title": {
+    "ru": "Свойства арифметических действий",
+    "kk": "Арифметикалық амалдардың қасиеттері"
+  },
+  "grade": 5,
+  "subject": {
+    "ru": "Математика",
+    "kk": "Математика"
+  },
+  "estimatedMinutes": 8,
+  "canonicalFormat": "D:/Projects/kz-textboox-parser/lessons/Формат урока.md",
+  "inputs": [
+    {
+      "path": "00-Заказ.json",
+      "sha256": "cb4661c2f5530e470e1a7cbbdc48d6530e97a6976432686425c649f901546ee3"
+    },
+    {
+      "path": "01-Источник учебника.json",
+      "sha256": "c683e1c0ca116fc49f51e6ac68d6cd6ea34156874b8f66c4e7baa5ead0ab64f4"
+    },
+    {
+      "path": "Дополнительные источники.json",
+      "sha256": "3936f929bd6244176ba520695e23966204c6bc1a5520341c54104c43aedaf7de"
+    }
+  ],
+  "topicSelection": {
+    "requestedTopicId": "d197c27ff6ef3d17b98f4c59",
+    "requestedTopicTitle": "Свойства арифметических действий",
+    "requestedPages": [
+      29,
+      33
+    ],
+    "requestedPageEndEstimated": true,
+    "originalParsedTopicId": "1.6",
+    "originalParsedTopicIndex": 8,
+    "originalParsedTopicTitle": "Свойства арифметических действий",
+    "originalParsedPages": [
+      29,
+      33
+    ],
+    "idMatch": false,
+    "resolution": "ID заказа отсутствует в указанном parsed JSON. Единственное совпадение точного названия и страниц — раздел 1.6; его ID сохранён отдельно от ID заказа.",
+    "verifiedPageStart": 29,
+    "verifiedPageEnd": 34,
+    "boundaryVerified": true,
+    "boundaryEvidence": "На с. 33 «Ключевые факты» содержат пункты 1–2; на с. 34 сверху продолжаются пунктом 3 и примерами. Ниже начинается исключённый «Способ сложения Гаусса».",
+    "plannerVerification": {
+      "originalParsedRecord": {
+        "lesson_no": 7,
+        "section": "I",
+        "section_title": "Натуральные числа и нуль",
+        "topic_code": "1.6",
+        "topic_title": "Свойства арифметических действий",
+        "page_start": 29,
+        "supplementary": false,
+        "page_end_estimated": 33
+      },
+      "visuallyInspectedPdfRenders": [
+        29,
+        30,
+        31,
+        34
+      ],
+      "boundaryConfirmed": true,
+      "scope": "С заголовка 1.6 на с. 29 до конца ключевого факта 3 вверху с. 34. Ответы к упражнениям и способ Гаусса исключены.",
+      "orderModified": false
+    }
+  },
+  "constraints": {
+    "languageMode": "BOTH",
+    "targetWordsPerLanguage": 450,
+    "maxWordsPerLanguage": 650,
+    "plannedWordsPerLanguage": 440,
+    "countIncludes": [
+      "Название, summary, цели, заголовки, текст, списки, таблицы, подписи, вопросы и ответы; формулы учитывать одинаково в обеих версиях"
+    ],
+    "countExcludes": [
+      "Библиография",
+      "Служебные поля"
+    ],
+    "budgetPolicy": "450 — ориентир, не минимум. Потолок 650 отдельно RU/KK. Не дописывать ради объёма; сохранять определения и причинные связи.",
+    "maxExternalSourcesWholeLesson": 1,
+    "selectedExternalSources": 0,
+    "mediaPolicy": "no_generated_images",
+    "plannedMedia": []
+  },
+  "objectives": {
+    "ru": [
+      "Различать перестановку и группировку слагаемых и множителей.",
+      "Применять распределительное свойство к сумме и разности.",
+      "Выбирать удобный способ вычисления и объяснять его."
+    ],
+    "kk": [
+      "Қосылғыштар мен көбейткіштердің орнын ауыстыруды және топтастыруды ажырату.",
+      "Үлестірімділік қасиетін қосынды мен айырмаға қолдану.",
+      "Есептеудің ыңғайлы тәсілін таңдап, оны түсіндіру."
+    ]
+  },
+  "terms": [
+    {
+      "ru": "переместительное свойство сложения",
+      "kk": "қосудың ауыстырымдылық қасиеті",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "translationStatus": "planner_translation_requires_bilingual_review"
+    },
+    {
+      "ru": "сочетательное свойство сложения",
+      "kk": "қосудың терімділік қасиеті",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "translationStatus": "planner_translation_requires_bilingual_review"
+    },
+    {
+      "ru": "переместительное свойство умножения",
+      "kk": "көбейтудің ауыстырымдылық қасиеті",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "translationStatus": "planner_translation_requires_bilingual_review"
+    },
+    {
+      "ru": "сочетательное свойство умножения",
+      "kk": "көбейтудің терімділік қасиеті",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "translationStatus": "planner_translation_requires_bilingual_review"
+    },
+    {
+      "ru": "распределительное свойство умножения относительно сложения",
+      "kk": "көбейтудің қосуға қатысты үлестірімділік қасиеті",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "translationStatus": "planner_translation_requires_bilingual_review"
+    },
+    {
+      "ru": "распределительное свойство умножения относительно вычитания",
+      "kk": "көбейтудің азайтуға қатысты үлестірімділік қасиеті",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "translationStatus": "planner_translation_requires_bilingual_review"
+    }
+  ],
+  "scope": {
+    "requiresSplit": false,
+    "decision": "Шесть правил в трёх группах помещаются в короткий урок с одним разбором, ошибкой и двумя вопросами. Весь набор упражнений не переносить.",
+    "excluded": [
+      "История обозначений",
+      "Способ Гаусса",
+      "Упражнения 62–72 целиком и уровни A/B/C",
+      "Дроби, отрицательные числа, уравнения",
+      "Видео, изображения, дополнительные бытовые сюжеты",
+      "Итоговый пересказ правил"
+    ]
+  },
+  "budget": {
+    "titleSummaryObjectivesPerLanguage": 40,
+    "sectionsPerLanguage": 400,
+    "totalPerLanguage": 440,
+    "note": "Резерв до 650 не предназначен для расширения темы; KK укладывается самостоятельно."
+  },
+  "sections": [
+    {
+      "id": "meaning",
+      "title": {
+        "ru": "Зачем нужны свойства",
+        "kk": "Қасиеттер не үшін қажет"
+      },
+      "wordBudgetPerLanguage": 35,
+      "blockTypes": [
+        "paragraph"
+      ],
+      "ideaRefs": [
+        "addition-commutative",
+        "addition-associative",
+        "multiplication-commutative",
+        "multiplication-associative"
+      ],
+      "pages": [
+        29,
+        30
+      ],
+      "origin": "adaptation",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "keyIdeas": {
+        "ru": [
+          "Смысл: заменить вычисление удобным, сохраняя результат. Различить перестановку и группировку в сумме и произведении."
+        ],
+        "kk": [
+          "Мағынасы: нәтижені өзгертпей, есептеуді жеңілдету. Қосынды мен көбейтіндіде орын ауыстыру мен топтастыруды ажырату."
+        ]
+      }
+    },
+    {
+      "id": "properties",
+      "title": {
+        "ru": "Перестановка и группировка",
+        "kk": "Орын ауыстыру және топтастыру"
+      },
+      "wordBudgetPerLanguage": 105,
+      "blockTypes": [
+        "heading",
+        "paragraph",
+        "formula"
+      ],
+      "ideaRefs": [
+        "addition-commutative",
+        "addition-associative",
+        "multiplication-commutative",
+        "multiplication-associative"
+      ],
+      "pages": [
+        29,
+        30
+      ],
+      "origin": "adaptation",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "keyIdeas": {
+        "ru": [
+          "Назвать переместительное и сочетательное свойства сложения и умножения. Перестановка меняет порядок, группировка — скобки при сохранении порядка. Пояснить пользу круглых сумм и произведений, без серии примеров."
+        ],
+        "kk": [
+          "Қосу мен көбейтудің ауыстырымдылық және терімділік қасиеттерін атау. Біріншісі сандардың орнын, екіншісі ретін сақтап, жақшаларды өзгертеді. Дөңгелек қосынды мен көбейтіндінің пайдасын түсіндіру; мысалдар қатарын қоспау."
+        ]
+      },
+      "formulas": [
+        "a+b=b+a",
+        "(a+b)+c=a+(b+c)",
+        "a\\cdot b=b\\cdot a",
+        "(a\\cdot b)\\cdot c=a\\cdot(b\\cdot c)"
+      ]
+    },
+    {
+      "id": "distribute",
+      "title": {
+        "ru": "Умножение суммы и разности",
+        "kk": "Қосынды мен айырманы көбейту"
+      },
+      "wordBudgetPerLanguage": 80,
+      "blockTypes": [
+        "heading",
+        "paragraph",
+        "formula"
+      ],
+      "ideaRefs": [
+        "multiplication-distributive-addition",
+        "multiplication-distributive-subtraction"
+      ],
+      "pages": [
+        31,
+        34
+      ],
+      "origin": "adaptation",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "keyIdeas": {
+        "ru": [
+          "Умножить каждое слагаемое и сложить результаты. В разности умножить уменьшаемое и вычитаемое, сохраняя минус; a >= b. Область: натуральные числа и нуль. Коротко назвать обратное применение — вынесение общего множителя, без второго разбора."
+        ],
+        "kk": [
+          "Әр қосылғышты көбейтіп, нәтижелерді қосу. Айырмада азайғыш пен азайтқышты көбейтіп, азайту таңбасын сақтау; a >= b. Натурал сандар мен нөлді қарастыру. Ортақ көбейткішті жақша сыртына шығаруды қысқа атау; екінші талдау қоспау."
+        ]
+      },
+      "formulas": [
+        "(a+b)\\cdot c=a\\cdot c+b\\cdot c",
+        "(a-b)\\cdot c=a\\cdot c-b\\cdot c,\\quad a\\ge b"
+      ]
+    },
+    {
+      "id": "example",
+      "title": {
+        "ru": "Один пример по шагам",
+        "kk": "Бір мысалды қадаммен шығару"
+      },
+      "wordBudgetPerLanguage": 65,
+      "blockTypes": [
+        "callout",
+        "formula"
+      ],
+      "ideaRefs": [
+        "multiplication-distributive-addition"
+      ],
+      "pages": [
+        31
+      ],
+      "origin": "adaptation",
+      "sourceRefs": [
+        "textbook-main"
+      ],
+      "keyIdeas": {
+        "ru": [
+          "Разобрать (100+4)*12: множитель относится к обоим слагаемым; затем сложить частичные произведения. Числа учебника, объяснение самостоятельное."
+        ],
+        "kk": [
+          "(100+4)*12 өрнегін талдау: көбейткіш екі қосылғышқа да қолданылады; кейін көбейтінділерді қосу. Сандар оқулықтан, түсіндірме өз сөзімен."
+        ]
+      },
+      "exampleRefs": [
+        "ex-distributive-addition"
+      ],
+      "steps": [
+        "(100+4)*12",
+        "100*12+4*12",
+        "1200+48",
+        "1248"
+      ],
+      "machineChecks": [
+        {
+          "expression": "(100+4)*12",
+          "expected": 1248
+        },
+        {
+          "expression": "100*12",
+          "expected": 1200
+        },
+        {
+          "expression": "4*12",
+          "expected": 48
+        },
+        {
+          "expression": "100*12+4*12",
+          "expected": 1248
+        },
+        {
+          "expression": "1200+48",
+          "expected": 1248
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "title": {
+        "ru": "Не пропусти слагаемое",
+        "kk": "Қосылғышты ұмытпа"
+      },
+      "wordBudgetPerLanguage": 50,
+      "blockTypes": [
+        "callout"
+      ],
+      "ideaRefs": [
+        "multiplication-distributive-addition"
+      ],
+      "pages": [
+        31
+      ],
+      "origin": "authored",
+      "sourceRefs": [
+        "textbook-main",
+        "authored-examples"
+      ],
+      "keyIdeas": {
+        "ru": [
+          "Явно обозначить ошибку: (10+2)*3 нельзя заменить на 10+2*3. Получаются 36 и 16; первое слагаемое тоже надо умножить. Правильно: 10*3+2*3."
+        ],
+        "kk": [
+          "Қатені анық белгілеу: (10+2)*3 өрнегін 10+2*3 деп түрлендіруге болмайды. Нәтижелер 36 және 16; бірінші қосылғыш та көбейтіледі. Дұрысы: 10*3+2*3."
+        ]
+      },
+      "machineChecks": [
+        {
+          "expression": "(10+2)*3",
+          "expected": 36
+        },
+        {
+          "expression": "10+2*3",
+          "expected": 16
+        },
+        {
+          "expression": "10*3+2*3",
+          "expected": 36
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": {
+        "ru": "Проверь себя",
+        "kk": "Өзіңді тексер"
+      },
+      "wordBudgetPerLanguage": 65,
+      "blockTypes": [
+        "heading",
+        "question"
+      ],
+      "ideaRefs": [
+        "addition-commutative",
+        "addition-associative",
+        "multiplication-commutative",
+        "multiplication-associative"
+      ],
+      "pages": [
+        30
+      ],
+      "origin": "adaptation",
+      "sourceRefs": [
+        "textbook-main",
+        "authored-examples"
+      ],
+      "keyIdeas": {
+        "ru": [
+          "Два коротких вопроса с ответами; назвать свойства, объясняющие выбранный способ."
+        ],
+        "kk": [
+          "Жауабы бар екі қысқа сұрақ; таңдалған тәсілді түсіндіретін қасиеттерді атау."
+        ]
+      },
+      "tasks": [
+        {
+          "id": "q-sum",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-main"
+          ],
+          "ideaRefs": [
+            "addition-associative"
+          ],
+          "exampleRefs": [
+            "ex-addition-shortcut"
+          ],
+          "prompt": {
+            "ru": "Вычислить 38+17+43 удобным способом и назвать свойство.",
+            "kk": "38+17+43 қосындысын ыңғайлы тәсілмен есептеп, қасиетті атау."
+          },
+          "answerPlan": {
+            "ru": "38+(17+43)=98; сочетательное свойство сложения, сначала получить 60.",
+            "kk": "38+(17+43)=98; қосудың терімділік қасиеті, алдымен 60 алу."
+          },
+          "machineChecks": [
+            {
+              "expression": "38+17+43",
+              "expected": 98
+            },
+            {
+              "expression": "17+43",
+              "expected": 60
+            },
+            {
+              "expression": "38+(17+43)",
+              "expected": 98
+            }
+          ]
+        },
+        {
+          "id": "q-product",
+          "origin": "authored",
+          "sourceRefs": [
+            "textbook-main",
+            "authored-examples"
+          ],
+          "ideaRefs": [
+            "multiplication-commutative",
+            "multiplication-associative"
+          ],
+          "prompt": {
+            "ru": "Вычислить 25*7*4 удобным способом и объяснить преобразования.",
+            "kk": "25*7*4 көбейтіндісін ыңғайлы тәсілмен есептеп, түрлендіруді түсіндіру."
+          },
+          "answerPlan": {
+            "ru": "(25*4)*7=700; переместительное и сочетательное свойства умножения.",
+            "kk": "(25*4)*7=700; көбейтудің ауыстырымдылық және терімділік қасиеттері."
+          },
+          "machineChecks": [
+            {
+              "expression": "25*7*4",
+              "expected": 700
+            },
+            {
+              "expression": "25*4",
+              "expected": 100
+            },
+            {
+              "expression": "(25*4)*7",
+              "expected": 700
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "textbook-main",
+      "type": "textbook",
+      "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы. Часть 1",
+      "path": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\5 класс\\Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+      "sha256": "d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390",
+      "pages": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "pageScope": "С. 29 — с заголовка 1.6; с. 34 — только верх до дополнительного чтения о Гауссе.",
+      "bibliography": {
+        "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы",
+        "subject": "Математика",
+        "grade": 5,
+        "part": 1,
+        "authors": [
+          "Алдамуратова Т. А.",
+          "Байшоланова К. С.",
+          "Байшоланов Е. С."
+        ],
+        "publisher": "Атамура",
+        "city": "Алматы",
+        "publication_year": 2017,
+        "page_count": 224,
+        "isbn": {
+          "part_1": "978-601-306-725-4",
+          "overall": "978-601-306-724-7"
+        },
+        "languages": [
+          "ru"
+        ],
+        "udc": "373.167.1",
+        "bbc": "22.1я72"
+      },
+      "bibliographyProvenance": "Из метаданных parsed JSON; выходные данные отдельно не сверялись.",
+      "usage": {
+        "ru": "Правила свойств сложения и умножения, формулы и разобранные вычисления раздела 1.6.",
+        "kk": "1.6-бөлімдегі қосу мен көбейту қасиеттері, формулалар және шешілген есептеу мысалдары; қазақша мәтінді автор аударады."
+      }
+    },
+    {
+      "id": "authored-examples",
+      "type": "authored",
+      "title": "Авторская ошибка и задание на свойства умножения",
+      "usage": {
+        "ru": "Ошибка раскрытия скобок и вопрос 25*7*4; не внешний источник.",
+        "kk": "Жақшаны ашу қатесі және 25*7*4 сұрағы; сыртқы дереккөз емес."
+      }
+    }
+  ],
+  "additionalSourceDecision": {
+    "availableSourceIds": [
+      "web-openstax-distributive"
+    ],
+    "selectedSourceIds": [],
+    "reason": "OpenStax не выбран: учебник объясняет умножение каждого слагаемого. Не включать неиспользованный источник в библиографию лекции. Входной массив не менять."
+  },
+  "verificationRequirements": {
+    "machine": "Перенести machineChecks на соответствующие блоки; числовые стороны и промежуточные результаты проверять точными дробями. Буквенные формулы сверять по учебнику, подстановка не является доказательством.",
+    "source": [
+      "Шесть формул и названия — keyIdeas, с. 29–31.",
+      "Сохранить a >= b; обратное применение распределительного свойства подтверждено с. 34.",
+      "Разбор — ex-distributive-addition, с. 31. Авторскую ошибку не выдавать за правило или цитату."
+    ],
+    "bilingual": [
+      "Полноценные title.ru и title.kk; одинаковые числа, формулы, цели, вопросы и ответы.",
+      "KK — перевод, не цитата из русского учебника; проверить термины и смысл каждого абзаца.",
+      "Независимо считать видимый текст и ответы RU/KK."
+    ],
+    "review": [
+      "Каждый абзац проверять на пользу; вода и повторы — major с требованием сокращения.",
+      "Проверить потолок 650 и лимит внешних источников всего урока, включая видео."
+    ]
+  },
+  "handoff": {
+    "author": "Создать главный .lesson.json: id=lesson-5-670257f993, schemaVersion=2, revision>=1, status=draft. Канонические блоки, sourceRefs, origin, обе локализации; sources и assets обязательны, assets=[]. План — не готовая лекция.",
+    "reviewer": "Читать заказ, план, источники, главный JSON и программную проверку. Не читать logs/Автор.md и чужие рассуждения. lessonSha256 — по реальным байтам главного JSON; ready_for_preview только без blocker/major. Хеш плана не заменяет хеш урока."
+  }
+}

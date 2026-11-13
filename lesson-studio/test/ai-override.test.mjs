@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {parseAIConfig,orderAIConfig,runtimeExecutable} from '../ai-config.mjs';
-import {generationRequest,aiOverrideControls,selectedAIAvailable} from '../public/generation-ai-ui.js';
+import {generationRequest,aiOverrideControls,selectedAIAvailable,generationStartBlocker} from '../public/generation-ai-ui.js';
 import {LessonPipeline} from '../pipeline.mjs';
 
 test('per-order model inherits the configured executable and effort without mutating defaults',async()=>{
@@ -27,6 +27,31 @@ test('OpenCode installed outside PATH can be selected from the browser',async t=
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'studio-cli-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
  const installed=path.join(dir,'Programs','OpenCodeCLI','opencode.exe');await fs.mkdir(path.dirname(installed),{recursive:true});await fs.writeFile(installed,'fixture');
  assert.equal(await runtimeExecutable('opencode',{runtime:'codex',executable:'codex'},{env:{LOCALAPPDATA:dir}}),installed);
+});
+
+test('Codex installed by the desktop app is found without a refreshed server PATH',async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'studio-codex-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+ const bin=path.join(dir,'OpenAI','Codex','bin'),old=path.join(bin,'old','codex.exe'),current=path.join(bin,'current','codex.exe');
+ for(const file of [old,current]){await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,'fixture');}
+ await fs.utimes(old,new Date('2026-01-01'),new Date('2026-01-01'));
+ await fs.mkdir(path.join(bin,'incomplete'),{recursive:true});
+ const base={runtime:'opencode',executable:'opencode'},env={LOCALAPPDATA:dir,PATH:''};
+ assert.equal(await runtimeExecutable('codex',base,{env}),current);
+ assert.equal((await orderAIConfig(base,{runtime:'codex',model:'fixture-model'},{env})).executable,current);
+ assert.equal(await runtimeExecutable('codex',base,{env:{...env,LESSON_STUDIO_CODEX_EXE:'custom-codex'}}),'custom-codex');
+ assert.equal(await runtimeExecutable('codex',{runtime:'codex',executable:'pinned-codex'},{env}),'pinned-codex');
+ assert.equal(await runtimeExecutable('codex',base,{env:{}}),'codex');
+});
+
+test('every disabled generation state explains its cause, while prepared text works without PDF',()=>{
+ const valid={aiAvailable:true,runtime:'codex',book:{status:'available'},topic:{textAvailable:true}};
+ assert.equal(generationStartBlocker(valid),'');
+ assert.match(generationStartBlocker({...valid,aiAvailable:false}),/Codex CLI не найден сервером/);
+ assert.match(generationStartBlocker({...valid,aiAvailable:false,runtime:'opencode'}),/OpenCode CLI/);
+ assert.match(generationStartBlocker({...valid,book:null}),/Выберите/);
+ assert.match(generationStartBlocker({...valid,book:{status:'source_missing'}}),/PDF/);
+ assert.match(generationStartBlocker({...valid,book:{status:'parsed_available'},topic:null}),/тему с готовым текстом/);
+ assert.equal(generationStartBlocker({...valid,book:{status:'parsed_available'}}),'');
 });
 
 test('browser cannot set executable paths, credentials or malformed model parameters',async()=>{

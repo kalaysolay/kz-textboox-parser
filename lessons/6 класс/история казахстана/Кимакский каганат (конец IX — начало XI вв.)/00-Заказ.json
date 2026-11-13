@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "kimak-khaganate-grade6",
+  "topicRu": "Кимакский каганат (конец IX — начало XI вв.)",
+  "topicKk": "Қимақ қағанаты (IX ғасырдың соңы — XI ғасырдың басы)",
+  "gradeNo": 6,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "parsed_outputs/история казахстана/6 класс/history_bakina_6grade_parsed_v3.json",
+  "pdfTextbookPath": "sources/история казахстана/6 класс/История Казахстана Бакина Н. учебник для 6 класса.pdf",
+  "languageMode": "BOTH",
+  "targetLength": "medium",
+  "targetWordsPerLanguage": [
+    1000,
+    1500
+  ],
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "verified_web_and_authored_examples",
+  "createdAt": "2026-10-22T12:44:30+05:00",
+  "delivery": "local_lesson_studio",
+  "publish": false
+}

@@ -1,0 +1,28 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "code": "source_file",
+      "message": "Не удалось проверить textbook-1: ENOENT: no such file or directory, open 'D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Ахметова С 5 класс.PDF'"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "semantic_review",
+      "message": "Автоматическая проверка не подтверждает факты, педагогическое качество и естественность казахского языка."
+    }
+  ],
+  "stats": {
+    "blocks": 28,
+    "formulasChecked": 0,
+    "arithmeticChecked": 0
+  },
+  "lessonSha256": "f86e3dfe00223977db74fb57f4e066ff8b0b65c010278c7a1f3cbc1bf059bbdf",
+  "checkedAt": "2026-11-04T15:21:13.860Z",
+  "checker": "lesson-studio/core-v2",
+  "file": "«Алтын адам» археологиялық олжасы.lesson.json",
+  "limitations": [
+    "Совместимость с редактором и мобильным reader Дамулаб требует отдельного сквозного теста.",
+    "Веб-источники и естественность казахского проверяются редактором; этот скрипт не подтверждает их автоматически."
+  ]
+}

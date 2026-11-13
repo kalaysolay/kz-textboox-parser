@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-3f905a140c",
+  "topicRu": "§5. Как мы можем узнать о цивилизациях речных долин",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\5 класс\\world_history_bukaev_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\5 класс\\Всемирная история Букаева Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "fcca2fc7dc9640191c2f81e6",
+    "title": "§5. Как мы можем узнать о цивилизациях речных долин",
+    "titleRu": "§5. Как мы можем узнать о цивилизациях речных долин",
+    "titleKk": "",
+    "pageStart": 22,
+    "pageEnd": 23,
+    "pageEndEstimated": true,
+    "sourceId": "s05",
+    "lessonNo": 5,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-29T07:57:15.088Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 1,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/deepseek-v4.1-flash-free#high",
+    "configSource": "order",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

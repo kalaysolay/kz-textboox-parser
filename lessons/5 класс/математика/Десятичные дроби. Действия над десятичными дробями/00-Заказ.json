@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "id": "decimal-operations-grade5",
+  "topicRu": "Десятичные дроби. Действия над десятичными дробями",
+  "topicKk": "Ондық бөлшектер. Ондық бөлшектерге амалдар қолдану",
+  "gradeNo": 5,
+  "subjectRu": "математика",
+  "subjectKk": "Математика",
+  "parsedTextbookPath": "parsed_outputs/математика/5 класс/math_aldamuratova_5grade_part2_parsed_v2.json",
+  "pdfTextbookPath": "sources/математика/5 класс/Математика Алдамуратова Т. учебник для 5 класса Часть 2.pdf",
+  "languageMode": "BOTH",
+  "targetLength": "overview",
+  "targetWordsPerLanguage": [
+    1500,
+    2200
+  ],
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "verified_web_and_authored_examples",
+  "createdAt": "2026-10-22T12:44:30+05:00",
+  "delivery": "local_lesson_studio",
+  "publish": false
+}

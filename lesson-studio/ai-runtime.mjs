@@ -25,7 +25,7 @@ export function probeAI(config,{spawnProcess=spawn,timeoutMs=10000}={}) {
  });
 }
 
-export function opencodePermissions({repo,dir,key,externalSources=1}) {
+export function opencodePermissions({repo,dir,key,externalSources=1,preparedOnly=false}) {
  const normalized=p=>path.resolve(p).replaceAll('\\','/');
  const root=normalized(repo),workspace=normalized(dir);
  const rules=[
@@ -35,6 +35,10 @@ export function opencodePermissions({repo,dir,key,externalSources=1}) {
   ...['read','glob','grep'].map(action=>({action,resource:'*',effect:'allow'})),
   {action:'external_directory',resource:`${root}/*`,effect:'allow'},
   {action:'external_directory',resource:`${workspace}/*`,effect:'allow'},
+  // Native PDF reads attach the entire binary, ignoring page offsets. Text
+  // extraction belongs to local preparation, not the model's tool response.
+  ...['*.pdf','*.PDF','**/*.pdf','**/*.PDF'].map(resource=>({action:'read',resource,effect:'deny'})),
+  ...(preparedOnly?['sources','parsed_outputs'].map(folder=>({action:'read',resource:`${root}/${folder}/*`,effect:'deny'})):[]),
   // Internal paths are location-relative; explicit external paths are absolute.
   {action:'edit',resource:'*',effect:'allow'},
   ...['../*','/*','?:/*'].map(resource=>({action:'edit',resource,effect:'deny'})),
@@ -48,7 +52,7 @@ export function opencodePermissions({repo,dir,key,externalSources=1}) {
  return rules;
 }
 
-export function stageCommand({config,repo,key,dir,externalSources,env=process.env}) {
+export function stageCommand({config,repo,key,dir,externalSources,preparedOnly=false,env=process.env}) {
  if(config.runtime==='codex')return {
   executable:config.executable,
   args:['-a','never',...(key==='research'&&externalSources!==0?['--search']:[]),'exec','--ephemeral','--json','--sandbox','workspace-write','-C',dir,...(config.model?['--model',config.model]:[]),...(config.reasoningEffort?['-c',`model_reasoning_effort=${JSON.stringify(config.reasoningEffort)}`]:[]),...(key==='source'?['--add-dir',path.join(repo,'ocr')]:[]),'-'],
@@ -59,19 +63,31 @@ export function stageCommand({config,repo,key,dir,externalSources,env=process.en
  const content={...inherited,agents:{...inherited.agents,'lesson-studio':{
   description:'Выполнить отдельный этап создания урока',mode:'primary',
   system:'Выполни задание отдельной роли. Записывай результат в указанные файлы. Не задавай интерактивных вопросов. Не запускай других агентов. Не меняй конфигурацию и код приложения. Если входных данных или инструментов недостаточно, сообщи об этом и не выдумывай результат.',
-  permissions:opencodePermissions({repo,dir,key,externalSources}),
+  permissions:opencodePermissions({repo,dir,key,externalSources,preparedOnly}),
  }}};
  return {executable:config.executable,args:['run','--standalone','--format','json','--model',config.model,'--agent','lesson-studio'],env:{...env,OPENCODE_CONFIG_CONTENT:JSON.stringify(content)}};
 }
 
 // Inspect errors only to choose fixed messages; never return provider text or bodies.
 export function runtimeError(runtime,error) {
+ const data=error?.data&&typeof error.data==='object'?{...error,...error.data}:error;
+ const result=classifyRuntimeError(runtime,data);
+ const type=String(data?.type??data?.code??'');
+ const status=data?.status??data?.statusCode;
+ // Keep diagnostic identifiers only, never provider response bodies or messages.
+ result.runtimeDiagnostic={runtime,errorType:/^provider\.[a-z][a-z0-9_.-]{0,63}$/.test(type)?type:'unknown',...(Number.isInteger(status)&&status>=100&&status<=599?{httpStatus:status}:{})};
+ return result;
+}
+
+function classifyRuntimeError(runtime,error) {
  const name=runtime==='opencode'?'OpenCode':'Codex';
  const type=String(error?.type??error?.code??''),status=error?.status??error?.statusCode;
  const message=typeof error?.message==='string'?error.message:'';
  if(status===402||/provider\.quota|insufficient.*fund|insufficient_quota/i.test(type+' '+message))return fail('ai_quota',`${name}: недостаточно средств или исчерпана квота. Проверьте аккаунт поставщика.`);
  if(status===429||/free.limit|rate.limit|usage.limit|limit.reached/i.test(type+' '+message))return fail('ai_limit',`${name}: исчерпан лимит запросов. Восстановите доступ и продолжите этот заказ.`);
  if(status===401||status===403||/auth|credential|unauthorized|forbidden/i.test(type))return fail('ai_auth',`${name}: требуется вход или доступ к выбранной модели. Проверьте авторизацию CLI.`);
+ if(status===413||/context.length|context.window|input.too.large|request.too.large|maximum.context|too many tokens/i.test(type+' '+message))return fail('ai_input_too_large',`${name}: входные данные превышают лимит модели. Используйте подготовленный текст раздела вместо полного PDF или учебника.`);
+ if(/unsupported.*(?:file|mime|pdf|media)|(?:file|mime|pdf|media).*unsupported/i.test(type+' '+message))return fail('ai_input_unsupported',`${name}: модель не поддерживает переданный формат файла. Используйте подготовленный текст раздела.`);
  if(/provider\.transport|ECONNRESET|ECONNREFUSED|ETIMEDOUT|connection lost|socket.*closed/i.test(type+' '+message))return fail('ai_connection',`${name}: соединение с поставщиком модели прервано. Проверьте подключение и доступность поставщика, затем продолжите заказ; готовые этапы сохранены.`);
  if(/model.*(?:not.found|unavailable|unsupported|not.supported)|unknown.model|variant.*(?:not.found|unavailable|unsupported|unknown)/i.test(type+' '+message))return fail('ai_model',`${name}: выбранная модель или её вариант недоступны. Проверьте точный ID и доступ аккаунта.`);
  return fail('ai_failed',`${name} не завершил этап. Проверьте доступ к модели, лимит и артефакты; затем продолжите заказ.`);
@@ -92,9 +108,9 @@ export function opencodeActivity(event) {
  return {action:'Выполняет инструмент этапа'};
 }
 
-export function runAIStage({config,repo,key,prompt,dir,externalSources=1,onSpawn=()=>{},onActivity=()=>{},spawnProcess=spawn,env=process.env}) {
+export function runAIStage({config,repo,key,prompt,dir,externalSources=1,preparedOnly=false,onSpawn=()=>{},onActivity=()=>{},spawnProcess=spawn,env=process.env}) {
  return new Promise((resolve,reject)=>{
-  let command;try{command=stageCommand({config,repo,key,dir,externalSources,env});}catch(error){reject(error);return;}
+  let command;try{command=stageCommand({config,repo,key,dir,externalSources,preparedOnly,env});}catch(error){reject(error);return;}
   let child;try{child=spawnProcess(command.executable,command.args,{cwd:dir,env:command.env,windowsHide:true,shell:false,stdio:['pipe','pipe','pipe']});}catch{reject(fail('ai_missing',`${label(config)} CLI не найден или недоступен.`));return;}
   onSpawn(child);onActivity('Процесс агента запущен; ожидается первый ответ');
   let terminalError=null,connectionError=null,finished=false,stderr='';

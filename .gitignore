@@ -5,6 +5,8 @@ parsed_outputs/ocr/
 /tools/
 /tool/
 content/tools/node_modules/
+lesson-studio/node_modules/
+lesson-studio/.local/
 
 # OS
 Thumbs.db

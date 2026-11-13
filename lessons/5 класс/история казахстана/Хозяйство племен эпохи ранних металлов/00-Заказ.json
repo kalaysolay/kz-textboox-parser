@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-6951583837",
+  "topicRu": "Хозяйство племен эпохи ранних металлов",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\5 класс\\history_kumekov_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Кумеков Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "af6f7e17c9dcbe61bfd6e51a",
+    "title": "Хозяйство племен эпохи ранних металлов",
+    "titleRu": "Хозяйство племен эпохи ранних металлов",
+    "titleKk": "",
+    "pageStart": 47,
+    "pageEnd": 51,
+    "pageEndEstimated": true,
+    "sourceId": "t_12",
+    "lessonNo": 16,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-01T11:49:56.766Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 1,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "codex",
+    "model": "gpt-5.6-sol",
+    "reasoningEffort": "medium",
+    "configSource": "order",
+    "cliVersion": "codex-cli 0.165.0-alpha.1.2"
+  }
+}

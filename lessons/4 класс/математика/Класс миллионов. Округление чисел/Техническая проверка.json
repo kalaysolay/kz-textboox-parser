@@ -1,0 +1,45 @@
+{
+  "stage": "author",
+  "errors": [
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-classes"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "def-million"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-units"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "ex-units"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-round"
+    },
+    {
+      "code": "list",
+      "message": "Проверьте обе версии списка и ordered",
+      "blockId": "list-round"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "ex-round"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "conclusion"
+    }
+  ]
+}

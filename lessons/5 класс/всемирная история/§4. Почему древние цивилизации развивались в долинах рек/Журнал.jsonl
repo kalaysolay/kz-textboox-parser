@@ -1,0 +1,11 @@
+{"timestamp":"2026-10-29T06:40:16.947Z","actor":"lesson-studio-pipeline","event":"stage_started","stage":"source","execution":"local"}
+{"timestamp":"2026-10-29T06:40:17.025Z","actor":"lesson-studio-pipeline","event":"source_loaded","stage":"source","mode":"parsed_json","sourceSha256":"cd19fc01345516cfbc0ea20a8fd65337d967b85d805beef776b22820244deb20","pages":[20,21],"textCharacters":2835,"textbookTasks":2}
+{"timestamp":"2026-10-29T06:40:17.037Z","actor":"lesson-studio-pipeline","event":"stage_completed","stage":"source","file":"01-Источник учебника.json","sha256":"27ab099cd2cf23f16e45598dbc04875bf53cf0bba2ecb2542c7c8a6315f6af38","durationMs":97,"execution":"local"}
+{"timestamp":"2026-10-29T06:40:17.042Z","actor":"lesson-studio-pipeline","event":"stage_started","stage":"author","execution":"ai"}
+{"timestamp":"2026-10-29T06:40:17.077Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Процесс агента запущен; ожидается первый ответ"}
+{"timestamp":"2026-10-29T06:40:24.170Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент начал работу"}
+{"timestamp":"2026-10-29T06:40:26.171Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Читает входные файлы этапа"}
+{"timestamp":"2026-10-29T06:40:26.982Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент завершил шаг; ожидается результат процесса"}
+{"timestamp":"2026-10-29T06:40:27.509Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент начал работу"}
+{"timestamp":"2026-10-29T06:40:28.315Z","actor":"lesson-studio-pipeline","event":"activity","stage":"author","action":"Агент сообщил об ошибке; ожидается результат процесса"}
+{"timestamp":"2026-10-29T06:40:28.805Z","actor":"lesson-studio-pipeline","event":"stage_failed","stage":"author","code":"ai_limit"}

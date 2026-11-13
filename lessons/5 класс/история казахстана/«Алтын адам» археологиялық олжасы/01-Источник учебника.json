@@ -1,0 +1,1073 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-823955346c",
+  "revision": 1,
+  "status": "draft",
+  "role": "parser",
+  "createdAt": "2026-10-23T06:01:23.686Z",
+  "title": {
+    "ru": "Археологическая находка «Золотой человек»",
+    "kk": "«Алтын адам» археологиялық олжасы"
+  },
+  "sourceStatus": "ready",
+  "textbook": {
+    "pdfPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Ахметова С 5 класс.PDF",
+    "parsedPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\5 класс\\history_ahmetova_5grade_parsed_v3.json",
+    "pdfSha256": "13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a",
+    "sourceId": "textbook-1",
+    "bibliography": {
+      "authors": [
+        "Ахметова С.Р.",
+        "Ибраева А.М.",
+        "Құлымбетова А.А.",
+        "Мағзұмова А.С.",
+        "Марқабаева А.М."
+      ],
+      "title": "Қазақстан тарихы. Жалпы білім беретін мектептің 5-сыныбына арналған оқулық",
+      "city": "Астана",
+      "publisher": "«Назарбаев Зияткерлік мектептері» ДББУ",
+      "year": 2017,
+      "isbn": "978-601-7916-13-8",
+      "totalPrintedPages": 176,
+      "language": "kk",
+      "evidence": {
+        "pdfPage": 1,
+        "method": "visual_png_comparison",
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_1.png",
+        "pngSha256": "0aaba78397aa9f355651c4346a1c82c0f11266891d90ccb1e3e06cc597201dee"
+      }
+    }
+  },
+  "selectedTopic": {
+    "requestedId": "f3c1bc1178fda4dbe1fc8b57",
+    "sourceTopicId": "t_302",
+    "idMatch": false,
+    "sourceIdMatch": true,
+    "titleMatch": true,
+    "pageRangeMatch": true,
+    "code": "3.2",
+    "lessonNo": 2,
+    "pageStart": 74,
+    "pageEnd": 77,
+    "pageEndEstimated": false,
+    "primaryLessonPages": [
+      76,
+      77
+    ],
+    "contextLessonPages": [
+      74,
+      75
+    ],
+    "selectionNote": "В parsed отсутствует requestedId; исходный ID t_302 подтверждён полем sourceId заказа и точным совпадением названия и страниц. Раздел содержит 1-сабақ (74–75) и 2-сабақ (76–77)."
+  },
+  "sources": [
+    {
+      "id": "textbook-1",
+      "type": "textbook",
+      "title": "Қазақстан тарихы. Жалпы білім беретін мектептің 5-сыныбына арналған оқулық",
+      "path": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Ахметова С 5 класс.PDF",
+      "sha256": "13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a",
+      "pages": [
+        74,
+        75,
+        76,
+        77
+      ],
+      "pdfPages": [
+        72,
+        73,
+        74,
+        75
+      ],
+      "usage": {
+        "ru": "Раздел 3.2: открытие и значение находки «Золотой человек», звериный стиль, мировоззрение саков и надпись на чаше. Основной акцент второго занятия — страницы 76–77.",
+        "kk": "3.2-бөлім: «Алтын адамның» табылуы мен маңызы, аң стилі, сақтардың дүниетанымы және тостағандағы жазу. Екінші сабақтың негізгі мазмұны — 76–77-беттер."
+      },
+      "bibliography": {
+        "authors": [
+          "Ахметова С.Р.",
+          "Ибраева А.М.",
+          "Құлымбетова А.А.",
+          "Мағзұмова А.С.",
+          "Марқабаева А.М."
+        ],
+        "title": "Қазақстан тарихы. Жалпы білім беретін мектептің 5-сыныбына арналған оқулық",
+        "city": "Астана",
+        "publisher": "«Назарбаев Зияткерлік мектептері» ДББУ",
+        "year": 2017,
+        "isbn": "978-601-7916-13-8",
+        "totalPrintedPages": 176,
+        "language": "kk",
+        "evidence": {
+          "pdfPage": 1,
+          "method": "visual_png_comparison",
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_1.png",
+          "pngSha256": "0aaba78397aa9f355651c4346a1c82c0f11266891d90ccb1e3e06cc597201dee"
+        }
+      }
+    }
+  ],
+  "pageMapping": {
+    "verified": true,
+    "scope": "Только выбранный диапазон и проверка границы; не глобальный offset всей книги.",
+    "pdfOffset": -2,
+    "formula": "pdfPage = bookPage - 2",
+    "pages": [
+      {
+        "bookPage": 74,
+        "pdfPage": 72,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+        "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+        "visuallyVerified": true
+      },
+      {
+        "bookPage": 75,
+        "pdfPage": 73,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_73.png",
+        "pngSha256": "ffa19915757febb28eb4239ebfbb98c80d366da77f0cd0a4f9bea7285173736a",
+        "visuallyVerified": true
+      },
+      {
+        "bookPage": 76,
+        "pdfPage": 74,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_74.png",
+        "pngSha256": "b75f2f7d7b8cdb1187005cdb94c714547414699db4c44d9bf78cd930b5be5559",
+        "visuallyVerified": true
+      },
+      {
+        "bookPage": 77,
+        "pdfPage": 75,
+        "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+        "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+        "visuallyVerified": true
+      }
+    ],
+    "boundaryCheck": {
+      "lastBookPage": 77,
+      "nextBookPage": 78,
+      "nextPdfPage": 76,
+      "nextTitle": "3.3. Шілікті және Бесшатыр патша қорғандары (1-сабақ)",
+      "method": "visual_png_comparison",
+      "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_76.png",
+      "pngSha256": "146a5c72e1662e4551a05e21ac09d4222af10869181f920a6e652835bc7ad5e7",
+      "includedInLessonSource": false
+    },
+    "tocEvidence": {
+      "pdfPage": 2,
+      "printedPage": 3,
+      "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_2.png",
+      "pngSha256": "b87c0ab65ba260be49d573048250a725b711e4298c30a09884ab93b43117d596",
+      "note": "Оглавление: 3.2 начинается на 74, 3.3 — на 78."
+    }
+  },
+  "keyIdeas": [
+    {
+      "id": "idea-01",
+      "sourceId": "textbook-1",
+      "statement": "1969 жылы К. А. Ақышевтің жетекшілігімен археологтар Есік обасынан «Алтын адамды» тапты.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "В 1969 году археологи под руководством К. А. Акишева нашли «Золотого человека» в Иссыкском кургане.",
+        "kk": "1969 жылы К. А. Ақышевтің жетекшілігімен археологтар Есік обасынан «Алтын адамды» тапты."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        74
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Правая колонка, начало",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-02",
+      "sourceId": "textbook-1",
+      "statement": "Ғалымдар жерленген адам 17–18 жастағы ханзада екенін анықтады. Ескерткіш б.з.д. IV–III ғасырларға жатады.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "Учёные установили, что погребённый был принцем 17–18 лет. Памятник относится к IV–III векам до н. э.",
+        "kk": "Ғалымдар жерленген адам 17–18 жастағы ханзада екенін анықтады. Ескерткіш б.з.д. IV–III ғасырларға жатады."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        74
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Правая колонка, середина",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Датировка, возраст и социальная атрибуция — утверждения данного учебника; обозначать «по учебнику», не заменять из памяти."
+    },
+    {
+      "id": "idea-03",
+      "sourceId": "textbook-1",
+      "statement": "Обадан 4 мыңнан астам алтын әшекей бұйымдар табылды.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "В кургане найдено более 4 тысяч золотых украшений.",
+        "kk": "Обадан 4 мыңнан астам алтын әшекей бұйымдар табылды."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        74
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Правая колонка, середина",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-04",
+      "sourceId": "textbook-1",
+      "statement": "Күміс тостаған мен қыш ыдыстар, қола айна, қызыл бояуы бар сөмке бірге жерленген. Ұзын семсері, қанжар-ақинақтары алтынмен безендірілген.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "Вместе с погребённым были захоронены серебряная чаша, глиняная посуда, бронзовое зеркало и сумка с красной краской. Длинный меч и кинжалы-акинаки были украшены золотом.",
+        "kk": "Күміс тостаған мен қыш ыдыстар, қола айна, қызыл бояуы бар сөмке бірге жерленген. Ұзын семсері, қанжар-ақинақтары алтынмен безендірілген."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        74
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Правая колонка, конец",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-05",
+      "sourceId": "textbook-1",
+      "statement": "Есік обасынан «Алтын адамның» табылуының маңызы зор. Ол сақ өнері, мәдениеті, жерлеу ғұрпы мен дүниетанымы туралы көптеген ақпарат береді.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "Находка «Золотого человека» в Иссыкском кургане имеет большое значение. Она даёт много сведений об искусстве, культуре, погребальных обычаях и мировоззрении саков.",
+        "kk": "Есік обасынан «Алтын адамның» табылуының маңызы зор. Ол сақ өнері, мәдениеті, жерлеу ғұрпы мен дүниетанымы туралы көптеген ақпарат береді."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        75
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 75,
+          "pdfPage": 73,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_73.png",
+          "pngSha256": "ffa19915757febb28eb4239ebfbb98c80d366da77f0cd0a4f9bea7285173736a",
+          "visuallyVerified": true,
+          "region": "Итоговая рамка внизу",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-06",
+      "sourceId": "textbook-1",
+      "statement": "Әшекейлеу мен безендіруде аңдарды бейнелеу өнері «аң стилі» деп аталады.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "Искусство изображения животных в украшениях и декоре называется «звериным стилем».",
+        "kk": "Әшекейлеу мен безендіруде аңдарды бейнелеу өнері «аң стилі» деп аталады."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        76
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 76,
+          "pdfPage": 74,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_74.png",
+          "pngSha256": "b75f2f7d7b8cdb1187005cdb94c714547414699db4c44d9bf78cd930b5be5559",
+          "visuallyVerified": true,
+          "region": "Правая колонка, конец верхнего абзаца",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-07",
+      "sourceId": "textbook-1",
+      "statement": "Сақтар ру-тайпалардың шығу тегін түрлі аңдармен байланыстырды.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "Саки связывали происхождение родов и племён с различными животными.",
+        "kk": "Сақтар ру-тайпалардың шығу тегін түрлі аңдармен байланыстырды."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        76
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 76,
+          "pdfPage": 74,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_74.png",
+          "pngSha256": "b75f2f7d7b8cdb1187005cdb94c714547414699db4c44d9bf78cd930b5be5559",
+          "visuallyVerified": true,
+          "region": "Правая колонка, нижний абзац, начало",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-08",
+      "sourceId": "textbook-1",
+      "statement": "Сақтардың түсінігі бойынша, аңдар олардың қорғаушысы, жанындағы бойтұмары ретінде болды.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "По представлениям саков, животные были их защитниками и оберегами.",
+        "kk": "Сақтардың түсінігі бойынша, аңдар олардың қорғаушысы, жанындағы бойтұмары ретінде болды."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        76
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 76,
+          "pdfPage": 74,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_74.png",
+          "pngSha256": "b75f2f7d7b8cdb1187005cdb94c714547414699db4c44d9bf78cd930b5be5559",
+          "visuallyVerified": true,
+          "region": "Правая колонка, нижний абзац, середина",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Описывать как верования саков."
+    },
+    {
+      "id": "idea-09",
+      "sourceId": "textbook-1",
+      "statement": "«Алтын адамның» баскиімінде бейнеленген құстар – аспан әлемі, тау мен жануарлар – жер әлемі, ешкі мен ағаш тамыры – жерасты әлемі деген ұғымды білдіреді.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "Птицы на головном уборе «Золотого человека» обозначают небесный мир, горы и животные — земной мир, коза и корни дерева — подземный мир.",
+        "kk": "«Алтын адамның» баскиімінде бейнеленген құстар – аспан әлемі, тау мен жануарлар – жер әлемі, ешкі мен ағаш тамыры – жерасты әлемі деген ұғымды білдіреді."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        77
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 77,
+          "pdfPage": 75,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+          "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+          "visuallyVerified": true,
+          "region": "Левая колонка «ҒАЖАЙЫП БАС КИІМ», начало",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Символическое толкование по учебнику."
+    },
+    {
+      "id": "idea-10",
+      "sourceId": "textbook-1",
+      "statement": "Баскиімнің ұшындағы алтын арқар тылсым күштен қорғаушы болса, төрт жебе дүниенің төрт бұрышындағы патша билігін ұлықтайды.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "Золотой архар на вершине головного убора выступает защитником от таинственных сил, а четыре стрелы прославляют царскую власть над четырьмя сторонами света.",
+        "kk": "Баскиімнің ұшындағы алтын арқар тылсым күштен қорғаушы болса, төрт жебе дүниенің төрт бұрышындағы патша билігін ұлықтайды."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        77
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 77,
+          "pdfPage": 75,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+          "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+          "visuallyVerified": true,
+          "region": "Левая колонка, середина",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Символическое толкование по учебнику."
+    },
+    {
+      "id": "idea-11",
+      "sourceId": "textbook-1",
+      "statement": "Таутеке мүйізді қанатты тұлпарлар бейнесіндегі пластиналар күнге табынушылықты білдіреді. Сақтардың түсініктері бойынша, алтын – Күннің түсі.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "Пластины с изображениями крылатых коней с рогами горного козла означают поклонение солнцу. По представлениям саков, золото — цвет Солнца.",
+        "kk": "Таутеке мүйізді қанатты тұлпарлар бейнесіндегі пластиналар күнге табынушылықты білдіреді. Сақтардың түсініктері бойынша, алтын – Күннің түсі."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        77
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 77,
+          "pdfPage": 75,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+          "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+          "visuallyVerified": true,
+          "region": "Левая колонка, вторая половина",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idea-12",
+      "sourceId": "textbook-1",
+      "statement": "Есік обасынан табылған күміс тостағандағы 26 таңба сақтарда жазу болғанын айғақтайды.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "По учебнику, 26 знаков на серебряной чаше из Иссыкского кургана свидетельствуют о наличии письменности у саков.",
+        "kk": "Есік обасынан табылған күміс тостағандағы 26 таңба сақтарда жазу болғанын айғақтайды."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        77
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 77,
+          "pdfPage": 75,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+          "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+          "visuallyVerified": true,
+          "region": "Правая колонка «Бұл қызықты», начало",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Обязательно использовать вместе с idea-13."
+    },
+    {
+      "id": "idea-13",
+      "sourceId": "textbook-1",
+      "statement": "Есік жазба ескерткішіне қатысты ғалымдар арасында әзірше ортақ пікір жоқ.",
+      "statementLanguage": "kk",
+      "translation": {
+        "ru": "Среди учёных пока нет единого мнения об Иссыкском письменном памятнике.",
+        "kk": "Есік жазба ескерткішіне қатысты ғалымдар арасында әзірше ортақ пікір жоқ."
+      },
+      "translationNote": "statement — цитата KK; ru — рабочий перевод parser, не цитата из русского учебника.",
+      "sourcePages": [
+        77
+      ],
+      "origin": "textbook",
+      "confidence": "high_visual",
+      "needsManualCheck": false,
+      "evidence": [
+        {
+          "bookPage": 77,
+          "pdfPage": 75,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+          "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+          "visuallyVerified": true,
+          "region": "Правая колонка «Бұл қызықты», конец",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "В учебнике приведены разные прочтения А. Аманжолова и Заура Гасанова. Прямые тексты прочтений не используются; ни одно не выдавать за установленный перевод."
+    }
+  ],
+  "workedExamples": [],
+  "terms": [
+    {
+      "id": "term-01",
+      "ru": "",
+      "kk": "«Алтын адам»",
+      "sourcePages": [
+        74
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-02",
+      "ru": "",
+      "kk": "Есік обасы",
+      "sourcePages": [
+        74
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-03",
+      "ru": "",
+      "kk": "археологиялық ескерткіш",
+      "sourcePages": [
+        74
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-04",
+      "ru": "",
+      "kk": "сақтар",
+      "sourcePages": [
+        76
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 76,
+          "pdfPage": 74,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_74.png",
+          "pngSha256": "b75f2f7d7b8cdb1187005cdb94c714547414699db4c44d9bf78cd930b5be5559",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-05",
+      "ru": "",
+      "kk": "ханзада",
+      "sourcePages": [
+        74
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-06",
+      "ru": "",
+      "kk": "қанжар-ақинақ",
+      "sourcePages": [
+        74
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-07",
+      "ru": "",
+      "kk": "күміс тостаған",
+      "sourcePages": [
+        77
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 77,
+          "pdfPage": 75,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+          "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-08",
+      "ru": "",
+      "kk": "жерлеу ғұрпы",
+      "sourcePages": [
+        75
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 75,
+          "pdfPage": 73,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_73.png",
+          "pngSha256": "ffa19915757febb28eb4239ebfbb98c80d366da77f0cd0a4f9bea7285173736a",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-09",
+      "ru": "",
+      "kk": "«аң стилі»",
+      "sourcePages": [
+        76
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 76,
+          "pdfPage": 74,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_74.png",
+          "pngSha256": "b75f2f7d7b8cdb1187005cdb94c714547414699db4c44d9bf78cd930b5be5559",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-10",
+      "ru": "",
+      "kk": "дүниетаным",
+      "sourcePages": [
+        76
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 76,
+          "pdfPage": 74,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_74.png",
+          "pngSha256": "b75f2f7d7b8cdb1187005cdb94c714547414699db4c44d9bf78cd930b5be5559",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-11",
+      "ru": "",
+      "kk": "бойтұмар",
+      "sourcePages": [
+        76
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 76,
+          "pdfPage": 74,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_74.png",
+          "pngSha256": "b75f2f7d7b8cdb1187005cdb94c714547414699db4c44d9bf78cd930b5be5559",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    },
+    {
+      "id": "term-12",
+      "ru": "",
+      "kk": "баскиім",
+      "sourcePages": [
+        77
+      ],
+      "sourceId": "textbook-1",
+      "form": "lemma_from_attested_text",
+      "evidence": [
+        {
+          "bookPage": 77,
+          "pdfPage": 75,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+          "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+          "visuallyVerified": true,
+          "region": "Основной текст или выделенные термины",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "note": "Русский термин в выбранном казахском учебнике отсутствует; перевод поручен автору и редактору."
+    }
+  ],
+  "numbers": [
+    {
+      "id": "number-01",
+      "value": 1969,
+      "text": {
+        "ru": "1969 год — год находки по учебнику",
+        "kk": "1969 жыл — оқулықтағы табылған жылы"
+      },
+      "sourcePages": [
+        74
+      ],
+      "ideaRef": "idea-01",
+      "sourceId": "textbook-1",
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Числовые сведения в основном тексте",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "machineChecks": [],
+      "note": "Историческое число, не арифметическое равенство."
+    },
+    {
+      "id": "number-02",
+      "value": [
+        17,
+        18
+      ],
+      "text": {
+        "ru": "17–18 лет — возраст погребённого по учебнику",
+        "kk": "17–18 жас — оқулықтағы жерленген адамның жасы"
+      },
+      "sourcePages": [
+        74
+      ],
+      "ideaRef": "idea-02",
+      "sourceId": "textbook-1",
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Числовые сведения в основном тексте",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "machineChecks": [],
+      "note": "Историческое число, не арифметическое равенство."
+    },
+    {
+      "id": "number-03",
+      "value": [
+        4,
+        3
+      ],
+      "text": {
+        "ru": "IV–III века до н. э. — датировка памятника в учебнике",
+        "kk": "Б.з.д. IV–III ғасырлар — оқулықтағы ескерткіштің мерзімі"
+      },
+      "sourcePages": [
+        74
+      ],
+      "ideaRef": "idea-02",
+      "sourceId": "textbook-1",
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Числовые сведения в основном тексте",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "machineChecks": [],
+      "note": "Историческое число, не арифметическое равенство."
+    },
+    {
+      "id": "number-04",
+      "value": 4000,
+      "text": {
+        "ru": "Более 4 тысяч золотых украшений; 4000 — нижняя граница, не точное количество",
+        "kk": "4 мыңнан астам алтын әшекей; 4000 — нақты саны емес, төменгі шегі"
+      },
+      "sourcePages": [
+        74
+      ],
+      "ideaRef": "idea-03",
+      "sourceId": "textbook-1",
+      "evidence": [
+        {
+          "bookPage": 74,
+          "pdfPage": 72,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_72.png",
+          "pngSha256": "29f1850d8f3afe0b992fb29c0e15470693e8e2219b3b3a956bf5b3338d5c20bd",
+          "visuallyVerified": true,
+          "region": "Числовые сведения в основном тексте",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "machineChecks": [],
+      "note": "Историческое число, не арифметическое равенство."
+    },
+    {
+      "id": "number-05",
+      "value": 4,
+      "text": {
+        "ru": "Четыре стрелы и четыре стороны света — символическое толкование учебника",
+        "kk": "Төрт жебе және дүниенің төрт бұрышы — оқулықтағы символдық түсіндіру"
+      },
+      "sourcePages": [
+        77
+      ],
+      "ideaRef": "idea-10",
+      "sourceId": "textbook-1",
+      "evidence": [
+        {
+          "bookPage": 77,
+          "pdfPage": 75,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+          "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+          "visuallyVerified": true,
+          "region": "Числовые сведения в основном тексте",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "machineChecks": [],
+      "note": "Историческое число, не арифметическое равенство."
+    },
+    {
+      "id": "number-06",
+      "value": 26,
+      "text": {
+        "ru": "26 знаков на серебряной чаше",
+        "kk": "Күміс тостағандағы 26 таңба"
+      },
+      "sourcePages": [
+        77
+      ],
+      "ideaRef": "idea-12",
+      "sourceId": "textbook-1",
+      "evidence": [
+        {
+          "bookPage": 77,
+          "pdfPage": 75,
+          "pngPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pdf-cache\\13e15eeb161e89037d43ac49c8679dab7f1735d1f02670ed386f53eaa4ac076a\\render-150-1.0.0\\page_75.png",
+          "pngSha256": "91555fed17c71d30f1bcca7d3355e78d9e4fe130dd85467da5cd909155dd3507",
+          "visuallyVerified": true,
+          "region": "Числовые сведения в основном тексте",
+          "method": "visual_png_comparison",
+          "verified": true
+        }
+      ],
+      "machineChecks": [],
+      "note": "Историческое число, не арифметическое равенство."
+    }
+  ],
+  "ocrInfo": {
+    "languages": [
+      "kaz",
+      "rus"
+    ],
+    "languagesProvenance": "Унаследованный OCR full_text выбранного раздела parsed v3; новый OCR в этом этапе не запускался.",
+    "newOcrRun": false,
+    "existingOcrReused": true,
+    "nativeTextUsable": false,
+    "nativeTextNote": "PDF text layer на всех четырёх страницах содержит водяной знак; candidateUsable=false.",
+    "visualVerification": {
+      "allSelectedPagesViewed": true,
+      "allExtractedQuotationsChecked": true,
+      "method": "Локальный рендер PDF в PNG, визуальная сверка каждой цитаты; переносы строк объединены, типографика тире и пробелы нормализованы.",
+      "manifestPath": "D:\\Projects\\kz-textboox-parser\\lessons\\5 класс\\история казахстана\\«Алтын адам» археологиялық олжасы\\.local\\pages\\manifest.json",
+      "manifestAllReadable": true,
+      "manifestAllVerified": false,
+      "note": "Флаг allVerified исходной утилиты не изменён; визуальная проверка отражена в evidence каждого фрагмента."
+    },
+    "cachePolicy": "Все новые артефакты сохранены внутри каталога урока по прямому ограничению пользователя."
+  },
+  "gaps": [
+    {
+      "id": "gap-01",
+      "severity": "minor",
+      "detail": "Учебник содержит только KK. terms.ru оставлены пустыми по скиллу parser; полный перевод терминов должен дать автор. Рабочие RU-переводы ключевых идей и чисел отделены от цитат."
+    },
+    {
+      "id": "gap-02",
+      "severity": "minor",
+      "detail": "Разобранных примеров с готовым решением в разделе нет. Задания без решений не превращены в workedExamples."
+    },
+    {
+      "id": "gap-03",
+      "severity": "minor",
+      "detail": "ID f3c1bc1178fda4dbe1fc8b57 отсутствует в parsed; исходная тема t_302 подтверждена по sourceId заказа, названию, диапазону и PDF."
+    }
+  ],
+  "authorHandoff": {
+    "schemaVersion": 2,
+    "id": "lesson-5-823955346c",
+    "minimumRevision": 1,
+    "status": "draft",
+    "requiredLanguages": [
+      "ru",
+      "kk"
+    ],
+    "sourceRefs": [
+      "textbook-1"
+    ],
+    "focusIdeaRefs": [
+      "idea-06",
+      "idea-07",
+      "idea-08",
+      "idea-09",
+      "idea-10",
+      "idea-11",
+      "idea-12",
+      "idea-13"
+    ],
+    "contextIdeaRefs": [
+      "idea-01",
+      "idea-02",
+      "idea-03",
+      "idea-04",
+      "idea-05"
+    ],
+    "constraints": [
+      "Не смешивать перевод RU с дословной цитатой KK.",
+      "Числа и хронологию сохранять одинаково в RU/KK; более 4 тысяч не превращать в ровно 4000.",
+      "Датировка IV–III вв. до н. э., возраст и атрибуция ханзады приведены по данному учебнику.",
+      "Символика передаёт интерпретацию учебника и верования саков.",
+      "Не представлять одно прочтение надписи как общепринятое.",
+      "mediaPolicy=no_generated_images: PNG служат свидетельствами parser, не иллюстрациями урока."
+    ]
+  }
+}

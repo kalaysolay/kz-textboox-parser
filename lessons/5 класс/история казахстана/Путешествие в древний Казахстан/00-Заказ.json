@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-5112c25e5e",
+  "topicRu": "Путешествие в древний Казахстан",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\5 класс\\history_kumekov_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Кумеков Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "cc16a9c186291bc888467181",
+    "title": "Путешествие в древний Казахстан",
+    "titleRu": "Путешествие в древний Казахстан",
+    "titleKk": "",
+    "pageStart": 133,
+    "pageEnd": 136,
+    "pageEndEstimated": true,
+    "sourceId": "t_34",
+    "lessonNo": 53,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-01T12:45:46.550Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 1,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "order",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

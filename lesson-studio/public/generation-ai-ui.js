@@ -17,3 +17,11 @@ export function selectedAIAvailable(defaults,options,enabled,runtime){
  if(!enabled)return !!defaults.available;
  return options?.find(o=>o.runtime===runtime)?.available??(runtime===defaults.runtime?!!defaults.available:true);
 }
+
+export function generationStartBlocker({aiAvailable,runtime,book,topic}){
+ if(!aiAvailable)return `${runtime==='codex'?'Codex':'OpenCode'} CLI не найден сервером мастерской. Если он уже установлен, перезапустите мастерскую и откройте это окно заново либо выберите другой доступный исполнитель.`;
+ if(!book)return 'Выберите доступный учебник.';
+ if(book.status==='source_missing')return 'Исходный PDF учебника не найден и готового текста нет. Выберите другой учебник или восстановите исходный файл.';
+ if(book.status==='parsed_available'&&!topic?.textAvailable)return 'Для этого учебника выберите тему с готовым текстом: исходный PDF недоступен.';
+ return '';
+}

@@ -34,6 +34,46 @@ test('five roles produce a validated lesson and a hash-bound independent review'
  const f=await fixture(t);await f.start();const done=await f.settled();assert.equal(done.status,'completed');assert.deepEqual(f.calls,['source','research','plan','author','review']);assert.equal(done.completed.length,5);
 });
 
+test('regeneration needs explicit confirmation, archives exact files and uses the current source',async t=>{
+ const f=await fixture(t);const old=await f.start();await f.settled();const state=f.pipeline.jobs.get(old.id),file=path.join(state.dir,state.title+'.lesson.json'),bytes=await fs.readFile(file);
+ const input={bookId:'book',topicRu:state.title,subjectKk:'Математика'};
+ let conflict;await assert.rejects(f.pipeline.start(input),e=>{conflict=e;return e.code==='lesson_exists'&&e.details.hasLesson;});
+ assert.deepEqual(await fs.readFile(file),bytes);assert.ok(f.pipeline.jobs.has(old.id));
+ f.pipeline.books=async()=>[{id:'book',grade:5,subjectRu:'математика',parsedTextbookPath:'new-v3.json',pdfTextbookPath:'textbook.pdf'}];
+ const next=await f.pipeline.start({...input,replacementToken:conflict.details.replacementToken});await f.settled();
+ assert.notEqual(next.id,old.id);assert.equal(f.pipeline.jobs.has(old.id),false);assert.equal(f.pipeline.list().length,1);
+ const archive=f.pipeline.jobs.get(next.id).replaces.archivePath;
+ assert.deepEqual(await fs.readFile(path.join(archive,'package',state.title+'.lesson.json')),bytes);
+ assert.equal(JSON.parse(await fs.readFile(path.join(state.dir,'00-Заказ.json'))).parsedTextbookPath,'new-v3.json');
+ assert.equal(JSON.parse(await fs.readFile(path.join(archive,'jobs',old.id+'.json'))).id,old.id);
+});
+
+test('a changed package invalidates confirmation and is never silently archived',async t=>{
+ const f=await fixture(t);await f.start();await f.settled();const state=[...f.pipeline.jobs.values()][0],input={bookId:'book',topicRu:state.title,subjectKk:'Математика'};
+ let token;await assert.rejects(f.pipeline.start(input),e=>{token=e.details.replacementToken;return e.code==='lesson_exists';});
+ const file=path.join(state.dir,state.title+'.lesson.json');await fs.appendFile(file,' ');
+ await assert.rejects(f.pipeline.start({...input,replacementToken:token}),e=>e.code==='lesson_exists'&&e.details.replacementToken!==token);
+ assert.equal(f.pipeline.jobs.size,1);assert.ok((await fs.readFile(file,'utf8')).endsWith(' '));
+});
+
+test('discard requires confirmation and frees a failed order while preserving a recovery copy',async t=>{
+ const f=await fixture(t,{invalidSourceAlways:true});const old=await f.start();await f.settled();const state=f.pipeline.jobs.get(old.id);
+ await assert.rejects(f.pipeline.discard(old.id),e=>e.code==='confirmation_required');
+ f.pipeline.running={job:state};await assert.rejects(f.pipeline.discard(old.id,{confirmed:true}),e=>e.code==='pipeline_busy');f.pipeline.running=null;
+ const result=await f.pipeline.discard(old.id,{confirmed:true});assert.equal(f.pipeline.list().length,0);
+ await assert.rejects(fs.access(state.dir));await assert.rejects(fs.access(path.join(f.pipeline.jobsDir,old.id+'.json')));
+ assert.equal(JSON.parse(await fs.readFile(path.join(result.archivePath,'package','00-Заказ.json'))).id,old.lessonId);
+ const next=await f.start();await f.settled();assert.notEqual(next.id,old.id);
+});
+
+test('archival failure restores the package and an invalid broad target is rejected',async t=>{
+ const f=await fixture(t,{invalidSourceAlways:true});const old=await f.start();await f.settled();const state=f.pipeline.jobs.get(old.id),dir=state.dir;
+ state.dir=f.pipeline.root;await assert.rejects(f.pipeline.discard(old.id,{confirmed:true}),e=>e.code==='archive_path');state.dir=dir;
+ const jobFile=path.join(f.pipeline.jobsDir,old.id+'.json'),bytes=await fs.readFile(jobFile);await fs.unlink(jobFile);
+ await assert.rejects(f.pipeline.discard(old.id,{confirmed:true}));assert.ok(f.pipeline.jobs.has(old.id));assert.ok(await fs.stat(path.join(dir,'00-Заказ.json')));
+ await fs.writeFile(jobFile,bytes);
+});
+
 test('malformed JSON gets one bounded technical correction before the next role runs',async t=>{
  const f=await fixture(t,{invalidSourceOnce:true});await f.start();const done=await f.settled();
  assert.equal(done.status,'completed');assert.equal(done.technicalRepairs.source,1);assert.deepEqual(f.calls.slice(0,3),['source','source','research']);

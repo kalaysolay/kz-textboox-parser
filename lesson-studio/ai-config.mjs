@@ -40,7 +40,25 @@ export async function loadAIConfig({configFile=path.join(HERE,'ai.config.json'),
 
 export async function runtimeExecutable(runtime,base,{env=process.env}={}) {
  if(runtime===base.runtime)return base.executable;
- if(runtime==='codex')return env.LESSON_STUDIO_CODEX_EXE||'codex';
+ if(runtime==='codex'){
+  if(env.LESSON_STUDIO_CODEX_EXE)return env.LESSON_STUDIO_CODEX_EXE;
+  // A running server retains its old PATH after Codex is installed/updated.
+  // Resolve the desktop CLI installation just as we do for OpenCode below.
+  if(env.LOCALAPPDATA){
+   const bin=path.join(env.LOCALAPPDATA,'OpenAI','Codex','bin');
+   try{
+    const entries=await fs.readdir(bin,{withFileTypes:true}),candidates=[];
+    for(const entry of entries.filter(e=>e.isDirectory())){
+     const executable=path.join(bin,entry.name,'codex.exe');
+     const stat=await fs.stat(executable).catch(()=>null);
+     if(stat?.isFile())candidates.push({executable,modified:stat.mtimeMs});
+    }
+    candidates.sort((a,b)=>b.modified-a.modified||a.executable.localeCompare(b.executable));
+    if(candidates.length)return candidates[0].executable;
+   }catch{}
+  }
+  return 'codex';
+ }
  if(runtime==='opencode'&&env.LOCALAPPDATA){
   const installed=path.join(env.LOCALAPPDATA,'Programs','OpenCodeCLI','opencode.exe');
   try{await fs.access(installed);return installed;}catch{}

@@ -18,6 +18,13 @@ export const fastStagePlan=externalSources=>[
  {key:'author',label:'Автор RU/KK',execution:'ai'},{key:'review',label:'Независимое ревью',execution:'ai'},
 ];
 
+// Native file readers truncate long JSON string lines. Keep a derived, wrapped
+// text view so the author/editor can read the whole section without opening PDF.
+export function sourceTextView(pack){
+ const wrap=line=>line.match(/.{1,160}(?:\s+|$)|\S{1,160}/gu)?.join('\n')??'';
+ return pack.text.split(/\r?\n/).map(wrap).join('\n')+'\n';
+}
+
 async function sourcePack(pipeline,job,brief){
  const parsed=await prepareParsedSource({brief,dir:job.dir});if(parsed)return parsed;
  pipeline.activity(job,'Готового текста раздела нет; подготавливает страницы');
@@ -37,7 +44,7 @@ async function prompt(job,key,brief,pack,reviewInputSha){
  if(key==='research')return common+'Найди и реально прочитай максимум один полезный дополнительный источник по теме '+job.title+'. Если он не нужен, запиши []. Выход: Дополнительные источники.json, массив {id,type:"web",title,url,accessedAt,evidenceNote,usage:{ru,kk}}. Не выдумывай источники. Краткие фактические действия запиши в logs/research.md.';
  const role=await fs.readFile(path.join(here,'prompts',key==='author'?'fast-author.md':'fast-review.md'),'utf8');
  const settings=brief.agentSettings;
- return common+role+'\nГлавный файл: '+job.title+'.lesson.json. ID: '+job.lessonId+'. Объём: ориентир '+settings.targetWords+', максимум '+settings.maxWords+' слов на каждом языке, включая название, цели и ответы. Дополнительных источников разрешено '+settings.externalSources+'. '+(job.attempt?'Исправь адресные замечания из 04-Ревью.json, затем будет отдельное независимое ревью. ':'')+(key==='author'?'\nШаблон структуры (замени учебный текст, сохрани источник): '+JSON.stringify(template(job,brief,pack)):'\nСервер зафиксировал входной файл: '+reviewInputSha+'. Поле lessonSha256 не заполняй и команды вычисления хеша не запускай: после твоих правок сервер сам привяжет отчёт к окончательным байтам.');
+ return common+role+'\nПолный текст выбранного раздела читай из 01-Текст учебника.txt: это представление поля text из 01-Источник учебника.json без длинных строк JSON. Метаданные и исходные задания читай из JSON. Если инструмент обрезал ответ, дочитай TXT через offset/limit. Не открывай исходный PDF через read: он прикрепляет весь файл, а не выбранные страницы. Не перечитывай весь parsed JSON и не обходи отказ инструмента через shell. Если подготовленного материала недостаточно, укажи конкретное ограничение в ревью.'+'\nГлавный файл: '+job.title+'.lesson.json. ID: '+job.lessonId+'. Объём: ориентир '+settings.targetWords+', максимум '+settings.maxWords+' слов на каждом языке, включая название, цели и ответы. Дополнительных источников разрешено '+settings.externalSources+'. '+(job.attempt?'Исправь адресные замечания из 04-Ревью.json, затем будет отдельное независимое ревью. ':'')+(key==='author'?'\nШаблон структуры (замени учебный текст, сохрани источник): '+JSON.stringify(template(job,brief,pack)):'\nСервер зафиксировал входной файл: '+reviewInputSha+'. Поле lessonSha256 не заполняй и команды вычисления хеша не запускай: после твоих правок сервер сам привяжет отчёт к окончательным байтам.');
 }
 
 async function validation(job,brief){
@@ -49,7 +56,7 @@ async function validation(job,brief){
 
 export async function runFastPipeline(pipeline,job){
  if(pipeline.running)return;
- const previousError=job.errorCode;pipeline.running={job,child:null};job.cancelled=false;job.status='running';delete job.errorCode;job.activeDurationMs??=0;job.runStartedAt=new Date().toISOString();
+ const previousError=job.errorCode;pipeline.running={job,child:null};job.cancelled=false;job.status='running';delete job.errorCode;delete job.errorDetails;job.activeDurationMs??=0;job.runStartedAt=new Date().toISOString();
  const stages=job.stagePlan;let pack;
  try{
   await fs.mkdir(path.join(job.dir,'logs'),{recursive:true});await pipeline.persist(job);
@@ -67,7 +74,10 @@ export async function runFastPipeline(pipeline,job){
    }else if(key==='research'&&await canReuseResearch(path.join(job.dir,file),brief.agentSettings.externalSources,previousError)){
     pipeline.activity(job,'Использует сохранённые дополнительные источники');
     await pipeline.event(job,{event:'research_reused',stage:key,reason:'format_rechecked'});
-   }else await pipeline.execute({job,key,prompt:await prompt(job,key,brief,pack,reviewInputSha),dir:job.dir,externalSources:brief.agentSettings.externalSources});
+   }else {
+    if(['author','review'].includes(key))await fs.writeFile(path.join(job.dir,'01-Текст учебника.txt'),sourceTextView(pack));
+    await pipeline.execute({job,key,prompt:await prompt(job,key,brief,pack,reviewInputSha),dir:job.dir,externalSources:brief.agentSettings.externalSources});
+   }
    if(job.cancelled)break;
    let bytes,data;
    try{bytes=await fs.readFile(path.join(job.dir,file));data=JSON.parse(bytes);}catch(error){if(error.code!=='ENOENT'&&!(error instanceof SyntaxError))throw error;await pipeline.technicalRepair(job,key,[{code:'artifact_json',message:'Сохрани '+file+' как корректный JSON, проверь экранирование через JSON.parse.'}]);continue;}
@@ -92,7 +102,7 @@ export async function runFastPipeline(pipeline,job){
    await pipeline.event(job,{event:'stage_completed',stage:key,file,sha256:sha(bytes),durationMs,execution});await pipeline.persist(job);
   }
   if(!job.cancelled){job.status='completed';job.currentAction='Урок создан и проверен';job.message='Урок создан и принят независимым редактором.';job.finishedAt=new Date().toISOString();}
- }catch(error){job.status=job.cancelled?'interrupted':'needs_attention';job.message=job.cancelled?'Остановлено. Готовые этапы сохранены.':error.status?error.message:'Этап не завершён. Проверьте журнал; можно продолжить заказ.';job.errorCode=error.code??'runtime_failed';await pipeline.event(job,{event:'stage_failed',stage:job.currentStage,code:job.errorCode});}
+ }catch(error){job.status=job.cancelled?'interrupted':'needs_attention';job.message=job.cancelled?'Остановлено. Готовые этапы сохранены.':error.status?error.message:'Этап не завершён. Проверьте журнал; можно продолжить заказ.';job.errorCode=error.code??'runtime_failed';if(error.runtimeDiagnostic)job.errorDetails=error.runtimeDiagnostic;job.currentAction=job.cancelled?'Генерация остановлена; готовые этапы сохранены':'Этап завершился с ошибкой; можно продолжить';await pipeline.event(job,{event:'stage_failed',stage:job.currentStage,code:job.errorCode,...(job.errorDetails?{details:job.errorDetails}:{})});}
  finally{
   clearTimeout(pipeline.progressTimer);pipeline.progressTimer=null;job.stageFinishedAt??=new Date().toISOString();job.activeDurationMs+=Date.now()-Date.parse(job.runStartedAt);delete job.runStartedAt;
   try{await pipeline.persist(job);}finally{pipeline.running=null;}

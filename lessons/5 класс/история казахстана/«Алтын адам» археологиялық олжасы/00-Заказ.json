@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-823955346c",
+  "topicRu": "«Алтын адам» археологиялық олжасы",
+  "topicKk": "«Алтын адам» археологиялық олжасы",
+  "gradeNo": 5,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\5 класс\\history_ahmetova_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Ахметова С 5 класс.PDF",
+  "textbookTopic": {
+    "id": "f3c1bc1178fda4dbe1fc8b57",
+    "title": "«Алтын адам» археологиялық олжасы",
+    "titleRu": "",
+    "titleKk": "«Алтын адам» археологиялық олжасы",
+    "pageStart": 74,
+    "pageEnd": 77,
+    "pageEndEstimated": true,
+    "sourceId": "t_302",
+    "lessonNo": 2,
+    "parentTitle": null,
+    "confidence": "medium"
+  },
+  "languageMode": "BOTH",
+  "targetLength": "По широте темы, полноценное школьное объяснение",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник — основа. Проверенные внешние материалы и авторские объяснения отмечаются отдельно.",
+  "createdAt": "2026-10-23T05:56:16.664Z"
+}

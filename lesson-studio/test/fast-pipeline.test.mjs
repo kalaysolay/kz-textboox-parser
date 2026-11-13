@@ -9,6 +9,7 @@ import {prepareParsedSource} from '../parsed-source.mjs';
 import {progressSnapshot} from '../generation-progress.mjs';
 import {renderProgress} from '../public/generation-progress-ui.js';
 import {hasOpenReviewIssues} from '../review.mjs';
+import {sourceTextView} from '../fast-pipeline.mjs';
 
 const pair=x=>({ru:x,kk:x}),sha=b=>createHash('sha256').update(b).digest('hex');
 async function fixture(t,{externalSources=0,rejectFirst=false,interruptReview=false,missingText=false,omitReviewHash=false,minorEdit=false}={}){
@@ -17,6 +18,7 @@ async function fixture(t,{externalSources=0,rejectFirst=false,interruptReview=fa
  await fs.writeFile(parsed,JSON.stringify(doc));let reviews=0,preparations=0;const calls=[];
  const pipeline=new LessonPipeline({repo,lessonsRoot:root,prepareSource:async()=>{preparations++;return {pdfPath:'original.pdf',pdfSha256:'a'.repeat(64),pages:[{bookPage:36,pdfPage:36,text:doc.topics_with_pages[0].full_text||'Содержимое из подготовленного PDF',pngPath:'page.png'}]};},runStage:async({job,key,dir,prompt})=>{
   calls.push(key);assert.match(prompt,/Дополнительные внешние источники — только казахстанские ресурсы/);assert.match(prompt,/evidenceNote/);assert.match(prompt,/зарубежный или непроверенный источник — major/);assert.equal(job.aiConfig.model,'fixture-model');assert.doesNotMatch(prompt,/Прочитай и выполняй скилл/);
+  if(key==='author'||key==='review')assert.match(prompt,/каждый абзац — отдельный block/iu);
   const pack=JSON.parse(await fs.readFile(path.join(dir,'01-Источник учебника.json'),'utf8'));let data,file;
   if(key==='research'){data=[];file='Дополнительные источники.json';}
   if(key==='author'){file=job.title+'.lesson.json';data={schemaVersion:2,id:job.lessonId,revision:job.attempt+1,status:'draft',grade:5,subject:pair('История'),title:pair(job.title),summary:pair('Описание'),objectives:pair(['Цель']),estimatedMinutes:5,sources:[pack.source],assets:[],blocks:[{id:'q',type:'question',origin:'adaptation',sourceRefs:['textbook'],sourceTaskId:pack.textbookTasks[0]?.id??null,sourcePages:[36],answerBasis:'Колесницы использовали для передвижения',content:pair('Для чего использовали колесницы?'),answer:pair('Для передвижения и военных действий.')}]};}
@@ -64,7 +66,15 @@ test('content rejection returns to a separate author and reviewer, never replans
 
 test('interrupted review resumes without model author or source preparation repeated',async t=>{
  const f=await fixture(t,{interruptReview:true});await f.start();let j=await f.settled();assert.equal(j.status,'needs_attention');
+ assert.doesNotMatch(j.currentAction,/ожидается/);assert.match(j.currentAction,/ошибкой/);
+ const state=f.pipeline.jobs.get(j.id),view=await fs.readFile(path.join(state.dir,'01-Текст учебника.txt'),'utf8');assert.match(view,/Колесницы использовали/);
  await f.pipeline.resume(j.id);j=await f.settled();assert.equal(j.status,'completed');assert.deepEqual(f.calls,['author','review','review']);assert.equal(f.preparations,0);
+});
+
+test('text view keeps the complete section readable without long JSON string truncation',()=>{
+ const text=('История Қазақстан 960 год. '.repeat(500))+'\n'+'я'.repeat(500);
+ const view=sourceTextView({text});assert.equal(view.replace(/\s/gu,''),text.replace(/\s/gu,''));
+ assert.ok(view.split('\n').every(line=>line.trimEnd().length<=160));
 });
 
 test('missing full text uses local PDF preparation without an AI parser or planner',async t=>{

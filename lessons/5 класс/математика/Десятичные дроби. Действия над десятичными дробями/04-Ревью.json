@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 2,
+  "reviewer": {
+    "role": "independent-mathematics-editor",
+    "agent": "math_final_review",
+    "method": "Независимое LLM-ревью текущего канонического файла без чтения истории автора, прежнего ревью и логов автора."
+  },
+  "reviewedAt": "2026-10-22T20:31:55.046329+00:00",
+  "lessonSha256": "47a581b8f21f29bc954a37f768eec5e5b04fa42e59c99b36e06601d7b1c846de",
+  "lessonRevision": 3,
+  "verdict": "ready_for_preview",
+  "items": [
+    {
+      "blockId": "decimal-meaning-heading",
+      "status": "accepted",
+      "summary": "Заголовок соответствует разделу на обоих языках.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-meaning-intro",
+      "status": "accepted",
+      "summary": "Десятые, сотые и тысячные получены последовательным делением единицы; смысл и порядок RU/KK совпадают.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-place-table",
+      "status": "accepted",
+      "summary": "Три позиции и доли 1/10, 1/100, 1/1000 верны, казахские названия дробных разрядов однозначны; PDF 16–17.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-meaning-formula",
+      "status": "accepted",
+      "summary": "4+9/1000=4,009; внутренние нули необходимы; пример подтверждён PDF 18.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-conversion",
+      "status": "accepted",
+      "summary": "0,401=401/1000; 3/4=75/100=0,75, множитель 25 верен. Нет ложного обещания конечной записи любой дроби. Чтение 4,009 совпадает RU/KK.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-zero-warning",
+      "status": "accepted",
+      "summary": "0,4=0,40, но 0,04 иное число. Целая и дробная части 4,009 различены верно; PDF 17,31,57.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-comparison-heading",
+      "status": "accepted",
+      "summary": "Заголовок соответствует разделу и переводу.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-comparison-rule",
+      "status": "accepted",
+      "summary": "Первый отличающийся разряд решает сравнение после сравнения целых частей; расположение на неотрицательном луче верно; PDF 31–32.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-comparison-example",
+      "status": "accepted",
+      "summary": "Независимо проверены 0,6>0,57 и 2,01>1,999; авторское происхождение отмечено.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-comparison-check",
+      "status": "accepted",
+      "summary": "3,09<3,9: различаются десятые 0 и 9; ответ дан с одинаковым объяснением RU/KK.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-addition-heading",
+      "status": "accepted",
+      "summary": "Заголовок отражает общий разрядный принцип RU/KK.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-addition-reason",
+      "status": "accepted",
+      "summary": "Объяснено выравнивание одноимённых долей и равенство 3,46=3,460; PDF 37–38.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-addition-steps",
+      "status": "accepted",
+      "summary": "Порядок справа налево, перенос десяти младших единиц и обратный обмен корректны.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-addition-example",
+      "status": "accepted",
+      "summary": "3,460+5,271=8,731; дробных позиций поровну, разряды в array выровнены; PDF 37–38.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-subtraction-example",
+      "status": "accepted",
+      "summary": "7,510−4,387=3,123; проверено независимо, пример PDF 37–38.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-subtraction-regrouping",
+      "status": "accepted",
+      "summary": "Проверена цепочка: 10−7=3 тысячных; 10−8=2 сотых; 4−3=1 десятая; 7−4=3 целых. Заимствование RU/KK не теряет разряд.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-addition-check",
+      "status": "accepted",
+      "summary": "3,123+4,387=7,51; оценка суммы около 9 допустима для обнаружения грубой ошибки.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-multiplication-heading",
+      "status": "accepted",
+      "summary": "Заголовок соответствует причинному объяснению умножения.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-multiply-natural",
+      "status": "accepted",
+      "summary": "423 сотых, взятые 5 раз, дают 2115 сотых=21,15; PDF 45–46. Переход к произведению дробных единиц верен.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-multiplication-reason",
+      "status": "accepted",
+      "summary": "(12/10)·(3/10)=36/100=0,36; авторский пример честно помечен, объясняет сумму числа знаков.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-multiplication-rule",
+      "status": "accepted",
+      "summary": "Подсчёт позиций до удаления конечных нулей корректен; предусмотрены начальные нули; PDF 51–52.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-multiplication-area",
+      "status": "accepted",
+      "summary": "615·43=26445, площадь 6,15·4,3=26,445 см²; условия и квадратные единицы совпадают с PDF 51 и между языками.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-multiplication-zero",
+      "status": "accepted",
+      "summary": "0,04·0,2=0,008 независимо проверено; авторское происхождение отмечено.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-multiplication-warning",
+      "status": "fixed",
+      "summary": "Фраза о произведении цифр заменена на явное 4·2=8 в обоих языках; отдельно проверено Python Fraction. Три дробные позиции, начальные нули и условие положительного множителя между 0 и 1 корректны.",
+      "issues": [
+        {
+          "id": "minor-digit-wording",
+          "blockId": "decimal-multiplication-warning",
+          "field": "content.ru/content.kk",
+          "severity": "minor",
+          "status": "fixed",
+          "message": "Начальную фразу про «произведение цифр» лучше заменить явным 4·2=8: у исходных десятичных записей есть также нули. Из контекста игнорирования запятых алгоритм понятен, поэтому замечание редакционное.",
+          "verifiedRevision": 3,
+          "resolution": "Согласованная редакционная правка применена автором; адресный diff и новые RU/KK выражения проверены независимым редактором."
+        }
+      ]
+    },
+    {
+      "blockId": "decimal-division-natural-heading",
+      "status": "accepted",
+      "summary": "Заголовок соответствует делению на натуральное число.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-natural-rule",
+      "status": "accepted",
+      "summary": "Запятая после целой части, 0 при меньшей целой части, переход к младшим разрядам и ненулевой делитель корректны; PDF 57–58.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-natural-example",
+      "status": "accepted",
+      "summary": "Пересчитаны все шаги: 41=8·5+1, 15=8·1+7, 76=8·9+4, 40=8·5. Остатки имеют правильные единицы, RU/KK совпадают.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-natural-check",
+      "status": "accepted",
+      "summary": "41,56:8=5,195 и 5,195·8=41,56 независимо подтверждены; PDF 57.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-finite-warning",
+      "status": "accepted",
+      "summary": "Не обещает конечного частного при любом делении. Повторяющиеся ненулевые остатки и обратная проверка объяснены корректно; PDF 58.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-decimal-heading",
+      "status": "accepted",
+      "summary": "Заголовок соответствует разделу на двух языках.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-invariance",
+      "status": "accepted",
+      "summary": "Одновременное умножение числителя и знаменателя сохраняет частное при ненулевом делителе. OpenStax 5.2 перепроверен по первоисточнику; внешний блок 85 слов суммарно RU/KK <130; PDF 65 подтверждает ту же идею.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-decimal-steps",
+      "status": "accepted",
+      "summary": "Обязательное изменение обоих чисел, выбор степени десяти и проверка исходным делителем верны; PDF 65–66.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-speed",
+      "status": "accepted",
+      "summary": "5,52:1,2=55,2:12=4,6; 4,6·1,2=5,52; PDF 65.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-less-than-one",
+      "status": "accepted",
+      "summary": "Скорость 4,6 км/ч и 1,2:0,3=4 отрезка корректны. Положительность обоих чисел указана; единицы RU/KK соответствуют.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-division-warning",
+      "status": "accepted",
+      "summary": "Перенос запятых объяснён через общее умножение; недостающие нули, запрет нулевого делителя и единицы ответа корректны.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-powers-ten-heading",
+      "status": "accepted",
+      "summary": "Заголовок отражает действия со степенями десяти и дробными единицами.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-powers-ten-reason",
+      "status": "accepted",
+      "summary": "Все направления изменения и равносильность ×0,1/:10, ×0,01/:100, ×0,001/:1000 верны; PDF 72–74.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-powers-ten-table",
+      "status": "accepted",
+      "summary": "Четыре примера независимо пересчитаны: 213,6; 1,965; 0,0329; 795,1. Все клетки RU/KK согласованы; PDF 72–74.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-powers-ten-warning",
+      "status": "accepted",
+      "summary": "0,08:10=0,008; направление уменьшения в 10 раз верно, ложное универсальное правило про умножение разобрано.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-rounding-heading",
+      "status": "accepted",
+      "summary": "Заголовок связывает округление с оценкой результата.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-rounding-reason",
+      "status": "accepted",
+      "summary": "Выбор разряда и первой отброшенной цифры верен; округление может сохранить значение, 1,230→1,23 — правильный пример. Знак приближения объяснён.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-rounding-rule",
+      "status": "accepted",
+      "summary": "Проверены ветви 0–4 и 5–9 и перенос. Правило согласовано RU/KK и PDF 84.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-rounding-examples",
+      "status": "accepted",
+      "summary": "34,18→34,2 до десятых и 0,896→0,90 до сотых независимо проверены Decimal ROUND_HALF_UP; ≈ использован правильно; PDF 82–84.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-estimation",
+      "status": "accepted",
+      "summary": "Перенос в 0,90 и смысл конечного нуля верны. 6·4=24 — грубая оценка, не выдаётся за доказательство точного 26,445.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-heading",
+      "status": "accepted",
+      "summary": "Практика соответствует объявленному обзору.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-place",
+      "status": "accepted",
+      "summary": "В 5,047 цифра 4 — сотые, 7 — тысячные; дробная часть 47/1000. В ответ не включена целая часть.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-compare",
+      "status": "accepted",
+      "summary": "2,08<2,8, первое различие в десятых. Ответ и объяснение RU/KK совпадают.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-add",
+      "status": "accepted",
+      "summary": "2,75+0,386=3,136. Выравнивание 2,750/0,386 и перенос из сотых в десятые корректны.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-subtract",
+      "status": "accepted",
+      "summary": "5−2,78=2,22. Последовательное разбиение целой в десятые и затем сотые корректно в обоих языках.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-multiply",
+      "status": "accepted",
+      "summary": "0,24·0,3=0,072. Три позиции и уменьшение до трёх десятых исходного числа верны.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-divide-natural",
+      "status": "accepted",
+      "summary": "3,6:8=0,45; 3,6=3,60 и продолжение в сотые корректны.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-divide-decimal",
+      "status": "accepted",
+      "summary": "4,32:0,6=43,2:6=7,2. Оба числа умножены на 10, частное сохраняется.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-powers",
+      "status": "accepted",
+      "summary": "0,75·100=75 и 0,75:0,01=75; смысл сотых объяснён одинаково.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-round",
+      "status": "accepted",
+      "summary": "7,995→8,00 до сотых независимо проверено Decimal ROUND_HALF_UP; перенос в целую часть и два нуля точности сохранены.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-practice-application",
+      "status": "accepted",
+      "summary": "2·0,75=1,5 м; 3,5−1,5=2 м. Порядок действий, единицы и условие RU/KK совпадают.",
+      "issues": []
+    },
+    {
+      "blockId": "decimal-final-summary",
+      "status": "accepted",
+      "summary": "Итог не вводит новых правил. 35 минут обозначены как чтение и разбор обзора, практика вынесена отдельно; это не обещание освоения главы за один урок.",
+      "issues": []
+    }
+  ],
+  "issues": [
+    {
+      "id": "minor-kk-objective",
+      "blockId": "__metadata__",
+      "field": "objectives.kk[0]",
+      "severity": "minor",
+      "status": "fixed",
+      "message": "В первом казахском результате обучения лучше назвать дробные доли явно: «оннан бір, жүзден бір және мыңнан бір». В основном тексте и таблице эти доли уже названы однозначно; смысловое расхождение в примерах не обнаружено.",
+      "verifiedRevision": 3,
+      "resolution": "Согласованная редакционная правка применена автором; адресный diff и новые RU/KK выражения проверены независимым редактором."
+    },
+    {
+      "id": "minor-digit-wording",
+      "blockId": "decimal-multiplication-warning",
+      "field": "content.ru/content.kk",
+      "severity": "minor",
+      "status": "fixed",
+      "message": "Начальную фразу про «произведение цифр» лучше заменить явным 4·2=8: у исходных десятичных записей есть также нули. Из контекста игнорирования запятых алгоритм понятен, поэтому замечание редакционное.",
+      "verifiedRevision": 3,
+      "resolution": "Согласованная редакционная правка применена автором; адресный diff и новые RU/KK выражения проверены независимым редактором."
+    }
+  ],
+  "summary": "Проверены все 56 блоков и 11 вопросов с ответами (10 в самостоятельной практике). Revision 3 отличается от полностью проверенной revision 2 только двумя согласованными редакционными уточнениями, новым machineChecks 4*2=8 и номером revision. Обе minor-рекомендации устранены, нерешённых замечаний нет. Все 58 точных проверок независимо повторены Python Fraction/AST; предыдущая смысловая проверка сравнений, заимствований, округления, точности, единиц и источников остаётся применимой, поскольку эти части не менялись. RU/KK сохраняют числа, условия и ответы. Канонический файл редактор не менял. Готовность означает локальный содержательный preview.",
+  "verification": {
+    "automated": {
+      "command": "node lesson-studio/check-lessons.mjs <пакет урока>",
+      "ok": true,
+      "blocks": 56,
+      "formulasChecked": 78,
+      "arithmeticChecked": 58,
+      "report": "Проверка.json"
+    },
+    "independentExactArithmetic": {
+      "method": "Python Fraction + ast.parse; исходные десятичные литералы читаются как строки, без float",
+      "checked": 58,
+      "failed": 0
+    },
+    "additionalIndependentChecks": {
+      "comparisons": [
+        "0,6 > 0,57",
+        "2,01 > 1,999",
+        "3,09 < 3,9",
+        "2,08 < 2,8"
+      ],
+      "rounding": [
+        "34,18 ≈ 34,2 (до десятых)",
+        "0,896 ≈ 0,90 (до сотых)",
+        "7,995 ≈ 8,00 (до сотых)",
+        "1,230 → 1,23 (до сотых, значение сохранено)"
+      ],
+      "subtractionRegrouping": "10−7=3 тысячных; 10−8=2 сотых; 4−3=1 десятая; 7−4=3 целых",
+      "divisionRemainders": [
+        "41=8·5+1",
+        "15=8·1+7",
+        "76=8·9+4",
+        "40=8·5"
+      ],
+      "answersReviewed": 11
+    },
+    "wordCount": {
+      "method": "Буквенные слова в title, summary, objectives, content, answer, items, headers, rows; исключены inline-формулы и числа. Отдельные formula-блоки не увеличивают счёт объяснений.",
+      "ru": 1832,
+      "kk": 1822,
+      "withinRequested1500to2200": true
+    },
+    "sourceVerification": {
+      "pdfHashConfirmedByChecker": true,
+      "visualCache": "ocr/cache/abe288e51934060cb877c5ebb1ca93ebe0f2d2adee83c595a070c488eb8d4c49/render-visual-1800",
+      "pagesVisuallyInspected": [
+        2,
+        16,
+        17,
+        18,
+        24,
+        31,
+        32,
+        37,
+        38,
+        45,
+        46,
+        51,
+        52,
+        57,
+        58,
+        65,
+        66,
+        72,
+        73,
+        74,
+        82,
+        83,
+        84
+      ],
+      "mapping": "На просмотренных страницах печатная и PDF-нумерация совпадают. Библиография/ISBN подтверждены с. 2.",
+      "web": [
+        {
+          "id": "openstax-operations",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations",
+          "evidence": "Открыт первоисточник; раздел Divide a Decimal by Another Decimal объясняет сохранение дроби при умножении числителя и знаменателя на одну степень десяти.",
+          "derivedWordsAcrossRuKk": 85,
+          "limit": 130
+        }
+      ],
+      "authoredProvenance": "Новые сравнения, произведения, оценка и все вопросы имеют origin authored; учебниковые задачи не названы авторскими."
+    }
+  },
+  "limitations": [
+    "Независимое LLM-ревью не заменяет редактуру носителем казахского языка и апробацию с пятиклассниками; естественность и терминология оценены моделью, без утверждения о профессиональной языковой сертификации.",
+    "Формальная проверка 57 перечисленных выражений не доказывает всю математику. Редактор отдельно проверил смысл алгоритмов, сравнения, разряды, заимствования, округление, единицы и ответы, но это не формальная верификация всего текста.",
+    "Проверены выборочные страницы правил и примеров по доступным PNG PDF, а не весь учебник или сплошь страницы 16–88. OCR-текст не принимался за надёжное свидетельство вместо изображения.",
+    "Совместимость Quill и мобильного reader Дамулаб не подтверждается одним экспортом HTML; в этом содержательном ревью не проводился сквозной импорт/редактирование. ready_for_preview не означает разрешение публикации."
+  ],
+  "targetedRecheck": {
+    "previousRevision": 2,
+    "previousLessonSha256": "800da67ae58321aebac5f8c02260bd22d0e32e31c52cd5c688854fab4cf1d3da",
+    "previousBytesVerified": true,
+    "changedPaths": [
+      "/revision",
+      "/objectives/kk/0",
+      "/blocks/23/content/ru",
+      "/blocks/23/content/kk",
+      "/blocks/23/machineChecks"
+    ],
+    "changedBlockId": "decimal-multiplication-warning",
+    "allChangesExpected": true,
+    "unexpectedChanges": 0,
+    "newArithmetic": "4*2=8",
+    "unresolvedBlocker": 0,
+    "unresolvedMajor": 0,
+    "unresolvedMinor": 0,
+    "canonicallyEditedByReviewer": false
+  }
+}

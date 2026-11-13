@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-6-7435efd6a8",
+  "topicRu": "Религии древнетюркского периода",
+  "topicKk": "",
+  "gradeNo": 6,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\6 класс\\history_bakina_6grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\6 класс\\История Казахстана Бакина Н. учебник для 6 класса.pdf",
+  "textbookTopic": {
+    "id": "2091b87a25aa83e6d3f5e253",
+    "title": "Религии древнетюркского периода",
+    "titleRu": "Религии древнетюркского периода",
+    "titleKk": "",
+    "pageStart": 48,
+    "pageEnd": 50,
+    "pageEndEstimated": true,
+    "sourceId": "t_204",
+    "lessonNo": null,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-29T10:21:43.815Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 1,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/deepseek-v4.1-flash-free#high",
+    "configSource": "order",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

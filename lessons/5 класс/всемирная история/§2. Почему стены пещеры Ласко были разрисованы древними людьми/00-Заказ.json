@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-a5b5921f8a",
+  "topicRu": "§2. Почему стены пещеры Ласко были разрисованы древними людьми",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\5 класс\\world_history_bukaev_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\5 класс\\Всемирная история Букаева Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "ee29f4538018139d7caffffd",
+    "title": "§2. Почему стены пещеры Ласко были разрисованы древними людьми",
+    "titleRu": "§2. Почему стены пещеры Ласко были разрисованы древними людьми",
+    "titleKk": "",
+    "pageStart": 12,
+    "pageEnd": 15,
+    "pageEndEstimated": true,
+    "sourceId": "s02",
+    "lessonNo": 2,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 0 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-10-29T04:02:37.484Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 0,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

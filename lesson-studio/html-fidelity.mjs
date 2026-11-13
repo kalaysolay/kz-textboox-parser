@@ -8,7 +8,15 @@ const children=n=>n.childNodes??[];
 const walk=n=>[n,...children(n).flatMap(walk)];
 const nodes=(n,tag)=>walk(n).filter(v=>v.tagName===tag);
 const formula=n=>n.tagName==='span'&&attr(n,'class').split(/\s+/).includes('ql-formula');
-function text(n){return formula(n)?`⟦${attr(n,'data-value')}⟧`:n.nodeName==='#text'?n.value:children(n).map(text).join('');}
+const blockTags=new Set(['p','div','section','article','h1','h2','h3','h4','h5','h6','ul','ol','li','table','thead','tbody','tfoot','tr','td','th','blockquote','pre','br','hr']);
+function text(n){
+ if(formula(n))return `⟦${attr(n,'data-value')}⟧`;
+ if(n.nodeName==='#text')return n.value;
+ const value=children(n).map(text).join('');
+ // Quill убирает форматирующие переводы строк между блоками. Границу задаёт
+ // сам блочный элемент; внутри строки пробелы по-прежнему значимы.
+ return blockTags.has(n.tagName)?` ${value} `:value;
+}
 
 // Сравниваем смысл и порядок структур после серверной очистки, игнорируя только
 // пробелы, служебные div/thead и DOM KaTeX. Потеря ячейки, режима, alt или ответа

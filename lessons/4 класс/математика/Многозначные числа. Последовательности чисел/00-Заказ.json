@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-4-4d7228941c",
+  "topicRu": "Многозначные числа. Последовательности чисел",
+  "topicKk": "",
+  "gradeNo": 4,
+  "subjectRu": "математика",
+  "subjectKk": "Математика",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\математика\\4 класс\\math_akpaeva_4grade_part1_parsed_v2.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\4 класс\\Математика Акпаева А.Б.  4 класс 1 часть.pdf",
+  "textbookTopic": {
+    "id": "7c070b6939697a5b118a9278",
+    "title": "Многозначные числа. Последовательности чисел",
+    "titleRu": "Многозначные числа. Последовательности чисел",
+    "titleKk": "",
+    "pageStart": 14,
+    "pageEnd": null,
+    "pageEndEstimated": false,
+    "sourceId": null,
+    "lessonNo": 3,
+    "parentTitle": null,
+    "confidence": null,
+    "textAvailable": false
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-01T12:42:50.599Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 1,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "order",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

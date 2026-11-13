@@ -1,0 +1,1233 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-60d2fa3e3d",
+  "revision": 1,
+  "status": "draft",
+  "artifactType": "lesson_plan",
+  "role": "planner",
+  "createdAt": "2026-10-23T09:01:42.131Z",
+  "grade": 5,
+  "subject": {
+    "ru": "математика",
+    "kk": "Математика"
+  },
+  "title": {
+    "ru": "Обыкновенная дробь. Чтение и запись обыкновенных дробей",
+    "kk": "Жай бөлшек. Жай бөлшектерді оқу және жазу"
+  },
+  "languageMode": "BOTH",
+  "summary": {
+    "ru": "План объяснения обыкновенной дроби через равные доли, чтение и запись, деление и самопроверку.",
+    "kk": "Жай бөлшекті тең үлестер, оқу мен жазу, бөлу және өзін-өзі тексеру арқылы түсіндіру жоспары."
+  },
+  "inputsRead": [
+    "00-Заказ.json",
+    "01-Источник учебника.json",
+    "Дополнительные источники.json",
+    "D:/Projects/kz-textboox-parser/lessons/Формат урока.md",
+    "D:/Projects/kz-textboox-parser/.cursor/skills/damulab-lecture-planner/SKILL.md",
+    "D:/Projects/kz-textboox-parser/.cursor/skills/damulab-lecture-pipeline/contracts.md",
+    "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\математика\\5 класс\\math_aldamuratova_5grade_part1_parsed_v2.json",
+    ".local/pages/manifest.json",
+    ".local/boundary/manifest.json"
+  ],
+  "objectives": {
+    "ru": [
+      "Объяснять, почему доли одного целого должны быть равными.",
+      "Определять числитель и знаменатель и записывать дробь по словесному описанию.",
+      "Читать дроби и записывать их по словам с учётом языка объяснения.",
+      "Записывать деление натуральных чисел дробью и представлять натуральное число дробью с заданным натуральным знаменателем.",
+      "Находить перестановку числителя и знаменателя; объяснять запрет нулевого знаменателя."
+    ],
+    "kk": [
+      "Бір бүтіннің үлестері неліктен тең болуы керектігін түсіндіру.",
+      "Алым мен бөлімді анықтап, сөзбен берілген сипаттама бойынша бөлшек жазу.",
+      "Түсіндіру тілін ескеріп, бөлшектерді оқу және сөз бойынша жазу.",
+      "Натурал сандардың бөліндісін бөлшекпен және натурал санды берілген натурал бөлімі бар бөлшекпен жазу.",
+      "Алым мен бөлімнің орны ауысқан қатені табу; бөлімнің нөл болуына тыйым салынуын түсіндіру."
+    ]
+  },
+  "terms": [
+    {
+      "id": "plan-term-1",
+      "ru": "целое",
+      "kk": "бүтін",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    },
+    {
+      "id": "plan-term-2",
+      "ru": "единица",
+      "kk": "бірлік",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    },
+    {
+      "id": "plan-term-3",
+      "ru": "доля",
+      "kk": "үлес",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1",
+        "web-bilimland-kysabekova-fractions",
+        "web-ust-zhumakanova-reading-fractions"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    },
+    {
+      "id": "plan-term-4",
+      "ru": "обыкновенная дробь",
+      "kk": "жай бөлшек",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1",
+        "web-bilimland-kysabekova-fractions",
+        "web-ust-zhumakanova-reading-fractions"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    },
+    {
+      "id": "plan-term-5",
+      "ru": "числитель дроби",
+      "kk": "бөлшектің алымы",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1",
+        "web-bilimland-kysabekova-fractions",
+        "web-ust-zhumakanova-reading-fractions"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    },
+    {
+      "id": "plan-term-6",
+      "ru": "знаменатель дроби",
+      "kk": "бөлшектің бөлімі",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1",
+        "web-bilimland-kysabekova-fractions",
+        "web-ust-zhumakanova-reading-fractions"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    },
+    {
+      "id": "plan-term-7",
+      "ru": "дробная черта",
+      "kk": "бөлшек сызығы",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1",
+        "web-bilimland-kysabekova-fractions",
+        "web-ust-zhumakanova-reading-fractions"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    },
+    {
+      "id": "plan-term-8",
+      "ru": "частное",
+      "kk": "бөлінді",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    },
+    {
+      "id": "plan-term-9",
+      "ru": "делимое",
+      "kk": "бөлінгіш",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    },
+    {
+      "id": "plan-term-10",
+      "ru": "делитель",
+      "kk": "бөлгіш",
+      "sourceRefs": [
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "provenance": "Русский термин по учебнику; казахский — перевод planner. Основные термины сверены с дополнительными источниками. Не двуязычная цитата PDF."
+    }
+  ],
+  "estimatedMinutes": 35,
+  "volume": {
+    "wordsPerLanguage": {
+      "min": 1000,
+      "max": 1400
+    },
+    "plannedSections": 7,
+    "plannedBlocks": 30,
+    "plannedQuestions": 7,
+    "rationale": "Полноценное объяснение всех опорных идей 3.1 с разбором примеров, ошибок и заданиями с ответами. Объём каждой локализации оценивается отдельно; лимит не должен обрезать объяснение."
+  },
+  "prerequisites": {
+    "ru": [
+      "Натуральные числа и нуль.",
+      "Смысл умножения и деления; равные части целого."
+    ],
+    "kk": [
+      "Натурал сандар және нөл.",
+      "Көбейту мен бөлудің мағынасы; бүтіннің тең бөліктері."
+    ]
+  },
+  "scope": {
+    "requestedTopicId": "df297dbc0f2a698406bdcf53",
+    "requestedTopicIdFoundInParsed": false,
+    "sourceTopicId": "3.1",
+    "parsedTopicIndex": 30,
+    "lessonNo": 23,
+    "selectionEvidence": "topics_with_pages[30]: точное название, page_start=122, lesson_no=23, topic_code=3.1. Поиск ID заказа в parsed не нашёл совпадения. Соответствие выбрано по совокупности полей; тождество ID не утверждается. Заголовок 3.1 визуально подтверждён на PDF с.122.",
+    "bookPages": [
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129
+    ],
+    "pageEndEstimated": false,
+    "plannerVisualChecks": [
+      122,
+      123,
+      129,
+      130
+    ],
+    "boundaryEvidence": "На с.129 ключевые факты и ответы 3.1; внизу подготовительное задание к следующей теме, продолжающееся на с.130. На с.130 начинается заголовок 3.2. Подготовительный переход исключён.",
+    "pdfSha256Verified": "d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390",
+    "hashMethod": "Get-FileHash -Algorithm SHA256 по реальным байтам PDF; совпадение проверено planner.",
+    "coverage": "Основное объяснение с.122–123 и итог с.129; с.124–128 — упражнения и повторение. Их осмотр подтверждён артефактом parser, повторная визуальная сверка planner не заявляется. Упражнения 349–374 не копировать целиком и не объявлять решёнными.",
+    "excluded": [
+      "Основное свойство и сокращение дробей (3.2).",
+      "Смешанные числа, отрицательные дроби, координатная прямая, сравнение и действия с дробями.",
+      "Внешнее исследование задания 374 и неподтверждённые коды целей учебной программы."
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1-meaning",
+      "title": {
+        "ru": "Целое, равные части и доля",
+        "kk": "Бүтін, тең бөліктер және үлес"
+      },
+      "estimatedMinutes": 5,
+      "ideaRefs": [
+        "idea-share",
+        "idea-fraction"
+      ],
+      "sourcePages": [
+        122,
+        129
+      ],
+      "blocks": [
+        {
+          "id": "meaning-heading",
+          "type": "heading",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Ввести раздел о смысле дроби.",
+            "kk": "Бөлшектің мағынасы туралы бөлімді бастау."
+          },
+          "level": 2
+        },
+        {
+          "id": "whole-and-share",
+          "type": "paragraph",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Сначала назвать выбранное целое; определить долю через равные части одного целого.",
+            "kk": "Алдымен алынған бүтінді атау; үлесті бір бүтіннің тең бөліктері арқылы анықтау."
+          }
+        },
+        {
+          "id": "fraction-definition",
+          "type": "callout",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Сформулировать дробь как число, выражающее одну или несколько равных долей единицы; нулевой числитель разобрать отдельно.",
+            "kk": "Бөлшекті бірліктің бір немесе бірнеше тең үлесін білдіретін сан ретінде тұжырымдау; нөл алымды бөлек талдау."
+          },
+          "tone": "definition"
+        },
+        {
+          "id": "square-eight",
+          "type": "callout",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Словесно восстановить пример квадрата: 8 равных частей, 3 выделены, запись 3/8; не ссылаться на отсутствующий рисунок.",
+            "kk": "Шаршы мысалын сөзбен беру: 8 тең бөліктің 3 бөлігі белгіленген, жазылуы 3/8; жоқ суретке сілтеме жасамау."
+          },
+          "tone": "example",
+          "exampleRefs": [
+            "example-square"
+          ]
+        },
+        {
+          "id": "equal-parts-question",
+          "type": "question",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Проверить обязательность равенства долей на неравных кусках.",
+            "kk": "Тең емес бөліктер арқылы үлестердің тең болуы қажеттігін тексеру."
+          },
+          "taskRef": "task-unequal"
+        }
+      ]
+    },
+    {
+      "id": "s2-notation",
+      "title": {
+        "ru": "Что показывают числитель и знаменатель",
+        "kk": "Алым мен бөлім нені көрсетеді"
+      },
+      "estimatedMinutes": 6,
+      "ideaRefs": [
+        "idea-denominator",
+        "idea-numerator",
+        "idea-domain"
+      ],
+      "sourcePages": [
+        123,
+        129
+      ],
+      "blocks": [
+        {
+          "id": "notation-heading",
+          "type": "heading",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Назвать раздел о записи дроби.",
+            "kk": "Бөлшектің жазылуы туралы бөлімді атау."
+          },
+          "level": 2
+        },
+        {
+          "id": "numerator-denominator",
+          "type": "callout",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Разъяснить положение и смысл чисел: на сколько равных частей разделено целое — знаменатель под чертой; сколько таких частей взято — числитель над чертой.",
+            "kk": "Сандардың орны мен мағынасын түсіндіру: бүтін неше тең бөлікке бөлінгенін сызық астындағы бөлім, неше бөлік алынғанын сызық үстіндегі алым көрсетеді."
+          },
+          "tone": "definition"
+        },
+        {
+          "id": "general-fraction",
+          "type": "formula",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Показать общую запись; область a и b объяснить соседним текстом без теории множеств.",
+            "kk": "Жалпы жазылуын көрсету; a мен b мәндерін көрші мәтінде жиындар теориясынсыз түсіндіру."
+          },
+          "latex": "\\frac{a}{b}",
+          "display": true
+        },
+        {
+          "id": "domain-and-zero",
+          "type": "paragraph",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "a — натуральное число или нуль, b — натуральное число; 0/8 допустима, значение нуль; нуль в знаменателе недопустим. Не утверждать, что числитель всегда меньше знаменателя.",
+            "kk": "a — натурал сан немесе нөл, b — натурал сан; 0/8 жазуға болады, мәні нөл; бөлімге нөл жазылмайды. Алым әрқашан бөлімнен кіші деп тұжырымдамау."
+          },
+          "exampleRefs": [
+            "example-zero-numerator"
+          ],
+          "machineChecks": [
+            {
+              "expression": "0/8",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "id": "apple-worked",
+          "type": "callout",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Разобрать яблоко: 3 равные части, взяты 2; отдельно обосновать знаменатель 3 и числитель 2, получить 2/3.",
+            "kk": "Алма мысалын талдау: 3 тең бөліктің 2 бөлігі алынған; бөлімнің 3, алымның 2 болуын жеке негіздеп, 2/3 алу."
+          },
+          "tone": "example",
+          "exampleRefs": [
+            "example-apple"
+          ]
+        },
+        {
+          "id": "two-questions-method",
+          "type": "list",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1",
+            "web-openstax-prealgebra2e-4-1"
+          ],
+          "purpose": {
+            "ru": "Дать алгоритм записи по двум вопросам: сколько всего равных долей и сколько взято. Использовать приём OpenStax, без переноса его примеров.",
+            "kk": "Екі сұрақ арқылы жазу алгоритмін беру: барлығы неше тең үлес бар және нешеуі алынған. OpenStax тәсілін қолдану, мысалдарын көшірмеу."
+          },
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "s3-reading",
+      "title": {
+        "ru": "Как читать и записывать дроби словами",
+        "kk": "Бөлшектерді сөзбен оқу және жазу"
+      },
+      "estimatedMinutes": 6,
+      "ideaRefs": [
+        "idea-reading"
+      ],
+      "sourcePages": [
+        122
+      ],
+      "blocks": [
+        {
+          "id": "reading-heading",
+          "type": "heading",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1",
+            "web-ust-zhumakanova-reading-fractions"
+          ],
+          "purpose": {
+            "ru": "Назвать раздел о чтении дробей.",
+            "kk": "Бөлшектерді оқу бөлімін атау."
+          },
+          "level": 2
+        },
+        {
+          "id": "reading-rule",
+          "type": "paragraph",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1",
+            "web-ust-zhumakanova-reading-fractions"
+          ],
+          "purpose": {
+            "ru": "Русское правило: сначала числитель, затем знаменатель; показать формы одна четвертая и две пятых. Казахское правило: сначала бөлім в шығыс септік, затем алым в атау септік.",
+            "kk": "Қазақша ереже: алдымен бөлім шығыс септігінде, содан кейін алым атау септігінде оқылады. Орысша алдымен алым, одан кейін бөлім аталады; одна четвертая және две пятых үлгілерін көрсету."
+          }
+        },
+        {
+          "id": "reading-examples",
+          "type": "list",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1",
+            "web-ust-zhumakanova-reading-fractions"
+          ],
+          "purpose": {
+            "ru": "Одинаковые дроби 1/4, 2/5, 4/8 дать с чтением на языке локализации; математический смысл одинаков, порядок слов различается.",
+            "kk": "Бірдей 1/4, 2/5, 4/8 бөлшектерін әр тілдегі оқылуымен беру; математикалық мағынасы бірдей, сөздердің реті өзгеше."
+          },
+          "ordered": false,
+          "exampleRefs": [
+            "example-reading"
+          ],
+          "readingPairs": [
+            {
+              "fraction": "1/4",
+              "ru": "одна четвертая",
+              "kk": "төрттен бір"
+            },
+            {
+              "fraction": "2/5",
+              "ru": "две пятых",
+              "kk": "бестен екі"
+            },
+            {
+              "fraction": "4/8",
+              "ru": "четыре восьмых",
+              "kk": "сегізден төрт"
+            }
+          ]
+        },
+        {
+          "id": "reading-and-writing-question",
+          "type": "question",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1",
+            "web-ust-zhumakanova-reading-fractions"
+          ],
+          "purpose": {
+            "ru": "Проверить чтение и обратную запись дроби по словам.",
+            "kk": "Бөлшекті оқуды және сөзден кері жазуды тексеру."
+          },
+          "taskRef": "task-reading"
+        }
+      ]
+    },
+    {
+      "id": "s4-division",
+      "title": {
+        "ru": "Дробная черта и деление",
+        "kk": "Бөлшек сызығы және бөлу"
+      },
+      "estimatedMinutes": 6,
+      "ideaRefs": [
+        "idea-fraction-bar",
+        "idea-quotient"
+      ],
+      "sourcePages": [
+        123,
+        129
+      ],
+      "blocks": [
+        {
+          "id": "division-heading",
+          "type": "heading",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Назвать раздел о связи с делением.",
+            "kk": "Бөлумен байланыс бөлімін атау."
+          },
+          "level": 2
+        },
+        {
+          "id": "bar-meaning",
+          "type": "paragraph",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Связать делимое с числителем, делитель со знаменателем; указать деление в порядке сверху вниз.",
+            "kk": "Бөлінгішті алыммен, бөлгішті бөліммен байланыстыру; үстіндегі санды астындағы санға бөлетінін көрсету."
+          }
+        },
+        {
+          "id": "quotient-rule",
+          "type": "formula",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Показать a:b=a/b при натуральных a,b; общая формула для обеих локализаций.",
+            "kk": "Натурал a,b үшін a:b=a/b көрсету; формула екі тілге ортақ."
+          },
+          "latex": "a:b=\\frac{a}{b}",
+          "display": true,
+          "verification": "Символьное правило сверять с PDF; числовой валидатор его не доказывает."
+        },
+        {
+          "id": "division-worked",
+          "type": "callout",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Разобрать 12:4=12/4=3. Затем 6:7=6/7: дробь сохраняет точное частное без десятичного приближения.",
+            "kk": "12:4=12/4=3 мысалын талдау. Содан кейін 6:7=6/7: бөлшек ондық жуықтаусыз дәл бөліндіні береді."
+          },
+          "tone": "example",
+          "exampleRefs": [
+            "example-division",
+            "example-quotient-summary"
+          ],
+          "machineChecks": [
+            {
+              "expression": "12/4",
+              "expected": "3"
+            },
+            {
+              "expression": "(6/7)-(6/7)",
+              "expected": "0"
+            }
+          ]
+        },
+        {
+          "id": "division-question",
+          "type": "question",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Проверить перевод деления в дробь и дроби в деление.",
+            "kk": "Бөлуді бөлшекке және бөлшекті бөлуге айналдырып жазуды тексеру."
+          },
+          "taskRef": "task-division"
+        }
+      ]
+    },
+    {
+      "id": "s5-natural",
+      "title": {
+        "ru": "Как представить натуральное число дробью",
+        "kk": "Натурал санды бөлшек түрінде жазу"
+      },
+      "estimatedMinutes": 4,
+      "ideaRefs": [
+        "idea-natural-as-fraction"
+      ],
+      "sourcePages": [
+        123
+      ],
+      "blocks": [
+        {
+          "id": "natural-heading",
+          "type": "heading",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Назвать раздел о натуральном числе.",
+            "kk": "Натурал сан туралы бөлімді атау."
+          },
+          "level": 2
+        },
+        {
+          "id": "natural-worked",
+          "type": "callout",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Показать 3=3/1 и 3=12/4. Объяснить через 3 целых, каждое по 4 равные доли: 3*4=12 четвертых. Любой натуральный знаменатель задаёт число долей в каждом целом, числитель получают умножением. Не вводить смешанные числа и алгоритм сокращения.",
+            "kk": "3=3/1 және 3=12/4 көрсету. Әрқайсысы 4 тең үлеске бөлінген 3 бүтін арқылы түсіндіру: 3*4=12 ширек. Кез келген натурал бөлім әр бүтіндегі үлестер санын береді, алым көбейту арқылы табылады. Аралас сандар мен қысқарту алгоритмін енгізбеу."
+          },
+          "tone": "example",
+          "exampleRefs": [
+            "example-natural"
+          ],
+          "machineChecks": [
+            {
+              "expression": "3/1",
+              "expected": "3"
+            },
+            {
+              "expression": "3*4",
+              "expected": "12"
+            },
+            {
+              "expression": "12/4",
+              "expected": "3"
+            }
+          ]
+        },
+        {
+          "id": "natural-question",
+          "type": "question",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Перенести способ на число 2 со знаменателем 5.",
+            "kk": "Тәсілді 2 санын бөлімі 5 болатын бөлшекке айналдыруға қолдану."
+          },
+          "taskRef": "task-natural"
+        }
+      ]
+    },
+    {
+      "id": "s6-errors",
+      "title": {
+        "ru": "Найди и объясни ошибку",
+        "kk": "Қатені тауып, түсіндір"
+      },
+      "estimatedMinutes": 4,
+      "ideaRefs": [
+        "idea-share",
+        "idea-numerator",
+        "idea-denominator",
+        "idea-domain",
+        "idea-quotient"
+      ],
+      "sourcePages": [
+        122,
+        123,
+        129
+      ],
+      "blocks": [
+        {
+          "id": "errors-heading",
+          "type": "heading",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Назвать раздел диагностики ошибок.",
+            "kk": "Қателерді анықтау бөлімін атау."
+          },
+          "level": 2
+        },
+        {
+          "id": "errors-warning",
+          "type": "callout",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Разобрать подмену равных частей любыми кусками, перестановку числителя и знаменателя и понимание дробной черты как вычитания; каждую неверную запись явно пометить ошибкой.",
+            "kk": "Тең бөліктерді кез келген бөліктермен алмастыруды, алым мен бөлімнің орнын ауыстыруды, бөлшек сызығын азайту деп түсінуді талдау; әр қате жазуды анық белгілеу."
+          },
+          "tone": "warning"
+        },
+        {
+          "id": "error-question",
+          "type": "question",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Исправить запись 8/3 для трёх из восьми равных частей и объяснить.",
+            "kk": "Сегіз тең бөліктің үшеуін 8/3 деп жазуды түзетіп, себебін түсіндіру."
+          },
+          "taskRef": "task-error"
+        }
+      ]
+    },
+    {
+      "id": "s7-check",
+      "title": {
+        "ru": "Самопроверка и итог",
+        "kk": "Өзін-өзі тексеру және қорытынды"
+      },
+      "estimatedMinutes": 4,
+      "ideaRefs": [
+        "idea-share",
+        "idea-reading",
+        "idea-numerator",
+        "idea-denominator",
+        "idea-quotient"
+      ],
+      "sourcePages": [
+        122,
+        123,
+        129
+      ],
+      "blocks": [
+        {
+          "id": "check-heading",
+          "type": "heading",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Назвать итоговую самопроверку.",
+            "kk": "Қорытынды өзін-өзі тексеруді атау."
+          },
+          "level": 2
+        },
+        {
+          "id": "transfer-question",
+          "type": "question",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1",
+            "web-bilimland-kysabekova-fractions",
+            "web-ust-zhumakanova-reading-fractions"
+          ],
+          "purpose": {
+            "ru": "Проверить применение смысла дроби в новой ситуации без рисунка.",
+            "kk": "Бөлшектің мағынасын суретсіз жаңа жағдайда қолдануды тексеру."
+          },
+          "taskRef": "task-transfer"
+        },
+        {
+          "id": "exit-question",
+          "type": "question",
+          "origin": "authored",
+          "sourceRefs": [
+            "authored-planner-fractions",
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Проверить допустимость нулевого числителя и запрет нулевого знаменателя.",
+            "kk": "Нөл алымға рұқсат етілетінін және нөл бөлімге рұқсат етілмейтінін тексеру."
+          },
+          "taskRef": "task-domain"
+        },
+        {
+          "id": "lesson-summary",
+          "type": "callout",
+          "origin": "adaptation",
+          "sourceRefs": [
+            "textbook-aldamuratova-2017-part1"
+          ],
+          "purpose": {
+            "ru": "Итог: равные доли, смысл двух чисел, чтение и связь с делением; без новой темы.",
+            "kk": "Қорытынды: тең үлестер, екі санның мағынасы, оқылуы және бөлумен байланысы; жаңа тақырып қоспау."
+          },
+          "tone": "summary"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-unequal",
+      "origin": "authored",
+      "sourceRefs": [
+        "authored-planner-fractions",
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "prompt": {
+        "ru": "Лист разделили на 4 неравные части. Можно ли любую одну часть назвать четвертью листа? Объясни.",
+        "kk": "Парақты 4 тең емес бөлікке бөлді. Кез келген бір бөлігін парақтың төрттен бірі деуге бола ма? Түсіндір."
+      },
+      "expectedAnswer": {
+        "ru": "Нет: для четвертей целое должно быть разделено на 4 равные части.",
+        "kk": "Жоқ: төрттен бір үлестерді алу үшін бүтін 4 тең бөлікке бөлінуі керек."
+      },
+      "numericParity": {
+        "ru": [
+          "4"
+        ],
+        "kk": [
+          "4"
+        ]
+      },
+      "machineChecks": []
+    },
+    {
+      "id": "task-reading",
+      "origin": "authored",
+      "sourceRefs": [
+        "authored-planner-fractions",
+        "textbook-aldamuratova-2017-part1",
+        "web-ust-zhumakanova-reading-fractions"
+      ],
+      "prompt": {
+        "ru": "Прочитай 5/7. Запиши словами названную дробь «пять седьмых».",
+        "kk": "5/7 бөлшегін оқы. «Жетіден бес» деп аталған бөлшекті жаз."
+      },
+      "expectedAnswer": {
+        "ru": "Пять седьмых; запись 5/7.",
+        "kk": "Жетіден бес; жазылуы 5/7."
+      },
+      "numericParity": {
+        "ru": [
+          "5/7"
+        ],
+        "kk": [
+          "5/7"
+        ]
+      },
+      "machineChecks": []
+    },
+    {
+      "id": "task-division",
+      "origin": "authored",
+      "sourceRefs": [
+        "authored-planner-fractions",
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "prompt": {
+        "ru": "Запиши 9:4 дробью, а 7/10 — действием деления.",
+        "kk": "9:4 бөліндісін бөлшек түрінде, ал 7/10 бөлшегін бөлу амалы түрінде жаз."
+      },
+      "expectedAnswer": {
+        "ru": "9/4; 7:10. В обоих случаях порядок чисел сохраняется.",
+        "kk": "9/4; 7:10. Екі жағдайда да сандардың реті сақталады."
+      },
+      "numericParity": {
+        "ru": [
+          "9",
+          "4",
+          "7",
+          "10"
+        ],
+        "kk": [
+          "9",
+          "4",
+          "7",
+          "10"
+        ]
+      },
+      "machineChecks": []
+    },
+    {
+      "id": "task-natural",
+      "origin": "authored",
+      "sourceRefs": [
+        "authored-planner-fractions",
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "prompt": {
+        "ru": "Представь число 2 в виде дроби со знаменателем 5. Объясни числитель.",
+        "kk": "2 санын бөлімі 5 болатын бөлшек түрінде жаз. Алымды түсіндір."
+      },
+      "expectedAnswer": {
+        "ru": "2=10/5: в каждом из 2 целых по 5 пятых, всего 10 пятых.",
+        "kk": "2=10/5: 2 бүтіннің әрқайсысында 5 бестен бір үлес бар, барлығы 10 бестен бір үлес."
+      },
+      "numericParity": {
+        "ru": [
+          "2",
+          "5",
+          "10"
+        ],
+        "kk": [
+          "2",
+          "5",
+          "10"
+        ]
+      },
+      "machineChecks": [
+        {
+          "expression": "2*5",
+          "expected": "10"
+        },
+        {
+          "expression": "10/5",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "id": "task-error",
+      "origin": "authored",
+      "sourceRefs": [
+        "authored-planner-fractions",
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "prompt": {
+        "ru": "Ученик записал три из восьми равных частей одного целого как 8/3. Исправь и объясни.",
+        "kk": "Оқушы бір бүтіннің сегіз тең бөлігінің үшеуін 8/3 деп жазды. Түзетіп, түсіндір."
+      },
+      "expectedAnswer": {
+        "ru": "Нужно 3/8: 8 — общее число равных частей, 3 — число взятых частей.",
+        "kk": "3/8 болуы керек: 8 — тең бөліктердің жалпы саны, 3 — алынған бөліктердің саны."
+      },
+      "numericParity": {
+        "ru": [
+          "3",
+          "8"
+        ],
+        "kk": [
+          "3",
+          "8"
+        ]
+      },
+      "machineChecks": []
+    },
+    {
+      "id": "task-transfer",
+      "origin": "authored",
+      "sourceRefs": [
+        "authored-planner-fractions",
+        "textbook-aldamuratova-2017-part1",
+        "web-bilimland-kysabekova-fractions",
+        "web-ust-zhumakanova-reading-fractions"
+      ],
+      "prompt": {
+        "ru": "Ленту разделили на 10 равных частей и взяли 7. Какую часть ленты взяли? Назови числитель и знаменатель, прочитай дробь.",
+        "kk": "Таспаны 10 тең бөлікке бөліп, 7 бөлігін алды. Таспаның қандай бөлігін алды? Алым мен бөлімді атап, бөлшекті оқы."
+      },
+      "expectedAnswer": {
+        "ru": "7/10; числитель 7, знаменатель 10; семь десятых.",
+        "kk": "7/10; алымы 7, бөлімі 10; оннан жеті."
+      },
+      "numericParity": {
+        "ru": [
+          "10",
+          "7"
+        ],
+        "kk": [
+          "10",
+          "7"
+        ]
+      },
+      "machineChecks": []
+    },
+    {
+      "id": "task-domain",
+      "origin": "authored",
+      "sourceRefs": [
+        "authored-planner-fractions",
+        "textbook-aldamuratova-2017-part1"
+      ],
+      "prompt": {
+        "ru": "Допустима ли запись 0/8? Что она означает? Можно ли записать дробь со знаменателем 0?",
+        "kk": "0/8 жазуға бола ма? Ол нені білдіреді? Бөлімі 0 болатын бөлшек жазуға бола ма?"
+      },
+      "expectedAnswer": {
+        "ru": "0/8=0: не взято ни одной из 8 равных долей. Знаменатель 0 недопустим.",
+        "kk": "0/8=0: 8 тең үлестің бірде-біреуі алынбаған. Бөлімге 0 жазуға болмайды."
+      },
+      "numericParity": {
+        "ru": [
+          "0",
+          "8"
+        ],
+        "kk": [
+          "0",
+          "8"
+        ]
+      },
+      "machineChecks": [
+        {
+          "expression": "0/8",
+          "expected": "0"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "textbook-aldamuratova-2017-part1",
+      "type": "textbook",
+      "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы",
+      "path": "D:\\Projects\\kz-textboox-parser\\sources\\математика\\5 класс\\Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+      "sha256": "d4b8112a86c1e279f60e450c343f6920c9a6d1a5eede8f9e6f1efdf8546ca390",
+      "pages": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "bibliography": {
+        "title": "Математика. Учебник для учащихся 5 класса общеобразовательной школы",
+        "subject": "Математика",
+        "grade": 5,
+        "part": 1,
+        "authors": [
+          "Алдамуратова Т. А.",
+          "Байшоланова К. С.",
+          "Байшоланов Е. С."
+        ],
+        "publisher": "Атамура",
+        "city": "Алматы",
+        "publication_year": 2017,
+        "page_count": 224,
+        "isbn": {
+          "part_1": "978-601-306-725-4",
+          "overall": "978-601-306-724-7"
+        },
+        "languages": [
+          "ru"
+        ],
+        "udc": "373.167.1",
+        "bbc": "22.1я72"
+      },
+      "usage": {
+        "ru": "Доля, дробь, числитель, знаменатель; чтение и запись дробей, связь с делением, разобранные примеры.",
+        "kk": "Үлес, жай бөлшек, алым, бөлім; бөлшектерді оқу және жазу, бөлумен байланысы, талданған мысалдар."
+      }
+    },
+    {
+      "id": "web-openstax-prealgebra2e-4-1",
+      "type": "web",
+      "title": "Prealgebra 2e — 4.1 Visualize Fractions",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions",
+      "accessedAt": "2026-10-23",
+      "language": "en",
+      "verified": true,
+      "readMethod": "Открыта и прочитана HTML-страница; выбран подраздел Understand the Meaning of Fractions, определение Fractions и Example 4.1–4.2.",
+      "evidenceLocator": "Understand the Meaning of Fractions; Fractions; Example 4.1; Example 4.2 (строки извлечения 45–114).",
+      "evidenceNote": "Знаменатель обозначает число равных частей целого, числитель — число взятых частей. В Example 4.1 предлагается сначала посчитать все равные части, затем закрашенные; получены 5/8 и 2/9.",
+      "verifiedParaphrase": {
+        "ru": "Дробь можно распознать двумя вопросами: сколько равных частей в целом и сколько из них выбрано? Эти ответы дают знаменатель и числитель. При изображении 3/4 целое делят на 4 равные части и выделяют 3.",
+        "kk": "Бөлшекті анықтау үшін бүтінде неше тең бөлік барын және олардың нешеуі алынғанын сұрауға болады. Жауаптар бөлім мен алымды береді. 3/4 бөлшегін көрсету үшін бүтінді 4 тең бөлікке бөліп, 3 бөлігін белгілейді."
+      },
+      "usage": {
+        "ru": "Дополнительное объяснение и устная самопроверка значения числителя и знаменателя.",
+        "kk": "Алым мен бөлімнің мағынасын қосымша түсіндіру және ауызша өзін-өзі тексеру."
+      },
+      "limitations": "Источник охватывает более широкую область, включая целые числители и ненулевые целые знаменатели. В уроке сохранить область учебника: числитель — натуральное число или нуль, знаменатель — натуральное число. Последующие подразделы о смешанных числах, равных дробях и координатной прямой не использовать. Изображения не копировались."
+    },
+    {
+      "id": "web-bilimland-kysabekova-fractions",
+      "type": "web",
+      "title": "Жай бөлшек. Жай бөлшектерді оқу және жазу",
+      "author": "Кысабекова Гүлназ Бегежановна",
+      "publisher": "Bilimland, материал учителя",
+      "url": "https://bilimland.kz/kk/teacher-page/sabaqtar-zhane-synyp-sahattary/matematika-kaz/matematika-matematika-kaz/material/zhay-bolshek-zhay-bolshekterdi-oqu-zh-ne-zhazu",
+      "accessedAt": "2026-10-23",
+      "publishedAt": null,
+      "language": "kk",
+      "verified": true,
+      "readMethod": "Открыта и прочитана доступная HTML-версия плана; вложенные видео, игры и файлы не проверялись.",
+      "evidenceLocator": "Сабақ мақсаттары; Тілдік мақсаттар; Сабақтың ортасы (строки извлечения 56–71).",
+      "evidenceNote": "В плане перечислены термины үлес, жай бөлшек, бөлшектің алымы, бөлшектің бөлімі, бөлшек сызығы. Предусмотрены деление фигур на равные части, выделение указанной доли и сопоставление дробей с моделями.",
+      "verifiedParaphrase": {
+        "ru": "Для понимания дроби план связывает словесное объяснение с равными частями фигуры и обозначением выделенной части. Учащиеся должны объяснить своими словами, что показывают алым и бөлім.",
+        "kk": "Жоспарда бөлшекті сөзбен түсіндіру фигураның тең бөліктерімен және белгіленген бөлігін жазумен байланыстырылған. Оқушылар алым мен бөлім нені көрсететінін өз сөздерімен түсіндіреді."
+      },
+      "usage": {
+        "ru": "Сверка казахских терминов; идея короткого вопроса на объяснение смысла дроби.",
+        "kk": "Қазақша терминдерді тексеру; бөлшектің мағынасын түсіндіретін қысқа сұраққа негіз."
+      },
+      "limitations": "Учительский план, не нормативная программа и не замена учебника. Дата публикации в прочитанной HTML-версии не установлена. Коды целей из плана не переносить как проверенные действующие требования. Ссылки плана не считаются просмотренными источниками или проверенными видео."
+    },
+    {
+      "id": "web-ust-zhumakanova-reading-fractions",
+      "type": "web",
+      "title": "Ашық сабақ. Жәй бөлшек",
+      "author": "Жумақанова Мақпал Жүнісқызы",
+      "publisher": "Ust.kz / Ұстаз тілегі, материал учителя",
+      "url": "https://ust.kz/word/asyq_sabaq_jai_bolsek-319315.html",
+      "accessedAt": "2026-10-23",
+      "publishedAt": "2023-10-07",
+      "language": "kk",
+      "verified": true,
+      "readMethod": "Прочитана открытая HTML-версия, включая автора, дату, языковые цели и раздел II о чтении дробей; платный файл не скачивался.",
+      "evidenceLocator": "Автор и дата (строки 158–162); Тілдік мақсаттар (238–244); ІІ. Жай бөлшектерді оқу (355–359).",
+      "evidenceNote": "Правило чтения: сначала число под дробной чертой, то есть знаменатель, в шығыс септік; затем числитель в атау септік. Приведено словесное чтение «бестен екі». Также явно сопоставлены алым — числитель и бөлім — знаменатель.",
+      "verifiedParaphrase": {
+        "ru": "На казахском сначала называют знаменатель в исходном падеже, затем числитель в именительном. Это позволяет правильно локализовать порядок чтения дробей.",
+        "kk": "Жай бөлшекті оқығанда алдымен бөлім шығыс септігінде, содан кейін алым атау септігінде айтылады. Мәтіндегі мысал: «бестен екі»."
+      },
+      "usage": {
+        "ru": "Основание для казахского правила чтения и проверки пары 2/5: две пятых — бестен екі.",
+        "kk": "Қазақша оқу ережесіне және 2/5: две пятых — бестен екі жұбын тексеруге негіз."
+      },
+      "limitations": "Учительская публикация. В HTML часть формул заменена изображениями: их числители и знаменатели не восстановлены по догадке. Проверены текстовое правило и термины; прочие задания не заявлены проверенными. Числовая запись 2/5 для слов «бестен екі» — прозрачная адаптация проверенного правила, а не транскрипция невидимого изображения."
+    },
+    {
+      "id": "authored-planner-fractions",
+      "type": "authored",
+      "title": "Авторские задания и пояснения к уроку о дробях",
+      "usage": {
+        "ru": "Текстовые ситуации, диагностика ошибок и самопроверка; не публикация учебника.",
+        "kk": "Мәтіндік жағдайлар, қателерді анықтау және өзін-өзі тексеру; оқулықтағы жарияланым емес."
+      }
+    }
+  ],
+  "assets": [],
+  "localizationRules": [
+    "Полные title.ru и title.kk; казахский заголовок — перевод, не цитата русского PDF.",
+    "Каждый будущий блок содержит обе локализации в одном объекте. Общая формула хранится один раз.",
+    "Одинаковые числители, знаменатели, количества, единицы и ответы RU/KK. Числа в словах проверять по смыслу.",
+    "Порядок чтения: RU числитель, затем знаменатель; KK бөлім в шығыс септік, затем алым в атау септік.",
+    "Казахские цели, термины и задания — рабочая локализация; автор и reviewer проверяют естественность и паритет.",
+    "Подписи медиа не нужны: image/video отсутствуют; не писать «на рисунке», если изображения нет."
+  ],
+  "authorHandoff": {
+    "lessonFile": "Обыкновенная дробь. Чтение и запись обыкновенных дробей.lesson.json",
+    "id": "lesson-5-60d2fa3e3d",
+    "schemaVersion": 2,
+    "minimumRevision": 1,
+    "status": "draft",
+    "canonicalFormat": "D:/Projects/kz-textboox-parser/lessons/Формат урока.md",
+    "requirements": [
+      "Написать самостоятельную лекцию по плану; purpose и taskRef — поля плана, а не замена канонических content/answer будущего блока.",
+      "Сохранить sourceRefs и origin; при изменении происхождения актуализировать оба поля. Источники обязаны иметь usage.ru/kk и обязательные поля своего типа.",
+      "Формулы: latex без долларовых разделителей, display явно. Обычный текст без HTML; строчная математика допустима в $...$.",
+      "Использовать paragraph, list, callout, formula, question и heading уровня 2/3. Таблицы и медиа не требуются.",
+      "Все числовые равенства, в том числе в ответах, снабдить machineChecks на соответствующем блоке; ошибки в вопросах не проверять как истинные равенства.",
+      "Не приписывать авторские тексты учебнику и не превращать парафразы в прямые цитаты.",
+      "Не создавать изображения; assets=[]. Видео и внешние вложения не проверены."
+    ]
+  },
+  "verificationPlan": {
+    "machine": [
+      "Проверить JSON, уникальность block id, существование sourceRefs и обязательные поля канонического документа.",
+      "Проверить паритет RU/KK: цели, тексты, ответы, элементы списка, числовые токены и числительные словами.",
+      "Валидировать KaTeX и machineChecks точными дробями, без eval произвольного кода."
+    ],
+    "numericChecks": [
+      {
+        "expression": "0/8",
+        "expected": "0"
+      },
+      {
+        "expression": "12/4",
+        "expected": "3"
+      },
+      {
+        "expression": "3/1",
+        "expected": "3"
+      },
+      {
+        "expression": "3*4",
+        "expected": "12"
+      },
+      {
+        "expression": "2*5",
+        "expected": "10"
+      },
+      {
+        "expression": "10/5",
+        "expected": "2"
+      }
+    ],
+    "manualSourceChecks": [
+      "Правила долей, числителя/знаменателя, допустимости нуля и связи дроби с делением сверить с PDF 122,123,129.",
+      "Правило чтения по-казахски сверить с HTML Ust.kz; термины — с Bilimland.",
+      "Для записей 6:7=6/7, 9:4=9/4, 7/10=7:10 сверить порядок чисел вручную. Если автор оформляет их числовыми равенствами, добавить проверку разности сторон с expected=0. Она проверяет запись, а не доказывает символическое правило.",
+      "Проверить объяснения к ответам и ошибкам: машинная проверка вычислений не подтверждает смысл текста."
+    ],
+    "reviewerInputs": [
+      "00-Заказ.json",
+      "02-План.json",
+      "01-Источник учебника.json",
+      "Дополнительные источники.json",
+      "Главный .lesson.json",
+      "Проверка.json",
+      "При необходимости исходные страницы PDF и URL"
+    ],
+    "reviewerExclusions": [
+      "logs/Автор.md",
+      "Чужие рассуждения и скрытые цепочки рассуждений"
+    ],
+    "acceptance": "lessonSha256 вычислить по реальным байтам главного .lesson.json; сверить с хешами программной проверки и ревью. ready_for_preview разрешён только без нерешённых blocker/major; иначе needs_rework. План не подтверждает готовность урока."
+  },
+  "limitations": [
+    "ID заказа не найден в parsed; исходный раздел 3.1 сопоставлен по названию, номеру урока и страницам.",
+    "Текстовый слой PDF содержит водяные знаки; использованы локальные PNG, пригодность OCR не заявляется.",
+    "Все три внешние страницы повторно открыты planner. Использованы только смысл равных долей, метод двух вопросов, термины и правило чтения. Вложения, видео и ссылки с этих страниц не проверялись.",
+    "Главный JSON и программная проверка урока на этапе planner не создаются; lessonSha256 не присваивается."
+  ]
+}

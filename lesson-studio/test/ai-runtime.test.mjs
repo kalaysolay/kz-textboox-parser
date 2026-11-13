@@ -94,6 +94,18 @@ test('permission errors, quotas and labels do not reveal model messages',()=>{
  assert.match(aiRuntimeStatus({available:false,error:{message:'Конфиг повреждён'}}),/Конфиг повреждён/);
 });
 
+test('oversized and unsupported inputs have safe actionable errors and bounded diagnostics',()=>{
+ for(const input of [{type:'provider.invalid-request',status:413,message:'SECRET'},{data:{type:'provider.context-length',statusCode:400,message:'SECRET'}}]){
+  const error=runtimeError('opencode',input);assert.equal(error.code,'ai_input_too_large');assert.doesNotMatch(JSON.stringify(error),/SECRET/);
+  assert.ok(error.runtimeDiagnostic.httpStatus);assert.match(error.runtimeDiagnostic.errorType,/^provider\./);
+ }
+ assert.equal(runtimeError('opencode',{message:'Unsupported PDF media SECRET'}).code,'ai_input_unsupported');
+ assert.deepEqual(runtimeError('opencode',{type:'SECRET / token',message:'SECRET',response:{token:'SECRET'}}).runtimeDiagnostic,{runtime:'opencode',errorType:'unknown'});
+ const cmd=stageCommand({config:config('opencode'),repo,dir,key:'review',preparedOnly:true,env:{}}),rules=JSON.parse(cmd.env.OPENCODE_CONFIG_CONTENT).agents['lesson-studio'].permissions;
+ assert.ok(rules.some(r=>r.action==='read'&&r.resource==='**/*.pdf'&&r.effect==='deny'));
+ assert.ok(rules.some(r=>r.action==='read'&&r.resource.endsWith('/parsed_outputs/*')&&r.effect==='deny'));
+});
+
 test('stop targets the owned Windows process tree without a shell',()=>{
  const child=childProcess();let invocation;stopAIProcess(child,{platform:'win32',spawnProcess:(...args)=>{invocation=args;return new EventEmitter();}});
  assert.deepEqual(invocation[1],['/pid','1234','/t','/f']);assert.equal(invocation[2].shell,false);

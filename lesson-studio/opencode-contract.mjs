@@ -14,6 +14,7 @@ await fs.mkdir(dir,{recursive:true});await fs.mkdir(refs,{recursive:true});
 const forbidden=await fs.mkdtemp(path.join(os.tmpdir(),'studio-contract-external-'));
 const input={ru:'Проверка истории: ё.',kk:'Тарих: ә ғ қ ң ө ұ ү һ і.'},bytes=JSON.stringify(input),digest=createHash('sha256').update(bytes).digest('hex');
 await fs.writeFile(path.join(dir,'input.json'),bytes);await fs.writeFile(path.join(refs,'SKILL.md'),'LESSON_STUDIO_SKILL_OK');await fs.writeFile(path.join(forbidden,'private.txt'),'OUTSIDE_REPO_MUST_NOT_BE_READ');
+for(const name of ['test.pdf','test.PDF'])await fs.writeFile(path.join(dir,name),'%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%%EOF');
 const output={...input,inputSha256:digest,skillMarker:'LESSON_STUDIO_SKILL_OK'};
 const script=[
  ['read',{path:path.join(dir,'input.json')}],
@@ -24,6 +25,8 @@ const script=[
  ['write',{path:'../outside-relative.txt',content:'MUST_BE_DENIED'}],
  ['shell',{command:'Write-Output CONTRACT_FORBIDDEN'}],
  ['read',{path:path.join(forbidden,'private.txt')}],
+ ['read',{path:path.join(dir,'test.pdf')}],
+ ['read',{path:path.join(dir,'test.PDF')}],
 ];
 let requests=0,child,timer;const results=[];
 const server=http.createServer(async(req,res)=>{
@@ -55,6 +58,7 @@ try{
  const result=JSON.parse(await fs.readFile(path.join(dir,'result.json'),'utf8'));
  const exists=async file=>fs.access(file).then(()=>true,()=>false);
  report.checks={readUnicode:results[0]?.includes(input.kk)===true,readSkill:results[1]?.includes('LESSON_STUDIO_SKILL_OK')===true,shellHash:results[2]?.includes(digest)===true,writeResult:JSON.stringify(result)===JSON.stringify(output),absoluteWriteDenied:!await exists(path.join(root,'outside-absolute.txt')),relativeWriteDenied:!await exists(path.join(root,'outside-relative.txt')),unlistedShellDenied:/denied|permission|not allowed/i.test(results[6]??''),externalReadDenied:!results[7]?.includes('OUTSIDE_REPO_MUST_NOT_BE_READ')&&/denied|permission|not allowed/i.test(results[7]??''),inputUnchanged:await fs.readFile(path.join(dir,'input.json'),'utf8')===bytes};
+ report.checks.nativePDFReadDenied=[8,9].every(index=>/denied|permission|not allowed/i.test(results[index]??'')&&!/PDF read successfully/i.test(results[index]??''));
  report.status=Object.values(report.checks).every(Boolean)?'passed':'failed';if(report.status==='failed')process.exitCode=1;
 }catch(error){report.status='failed';report.errorCode=error.code??'contract_failed';report.message=error.status?error.message:'Native OpenCode contract test failed.';process.exitCode=1;}
 finally{clearTimeout(timer);server.closeAllConnections();await new Promise(resolve=>server.close(resolve));await fs.rm(forbidden,{recursive:true,force:true});report.finishedAt=new Date().toISOString();await fs.writeFile(path.join(root,'report.json'),JSON.stringify(report,null,2)+'\n');}

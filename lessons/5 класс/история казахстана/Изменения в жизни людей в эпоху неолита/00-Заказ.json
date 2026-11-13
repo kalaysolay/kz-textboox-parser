@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-82eb63858e",
+  "topicRu": "Изменения в жизни людей в эпоху неолита",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "история казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\история казахстана\\5 класс\\history_kumekov_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Кумеков Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "30a98aa8511f5067b2e3527e",
+    "title": "Изменения в жизни людей в эпоху неолита",
+    "titleRu": "Изменения в жизни людей в эпоху неолита",
+    "titleKk": "",
+    "pageStart": 36,
+    "pageEnd": 38,
+    "pageEndEstimated": true,
+    "sourceId": "t_09",
+    "lessonNo": 11,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-01T10:57:24.918Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 1,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "codex",
+    "model": "gpt-5.6-sol",
+    "reasoningEffort": "medium",
+    "configSource": "order",
+    "cliVersion": "codex-cli 0.165.0-alpha.1.2"
+  }
+}

@@ -103,7 +103,12 @@ export function inspectText(text, confidence = null) {
   const compact = text.replace(/\s+/g, ' ');
   const watermark = /Все\s+учебники\s+Казахстана\s+на\s+OKULYK\.KZ/gi;
   const disclaimer = /Книга\s+предоставлена\s+исключительно\s+в\s+образовательных\s+целях\s+согласно\s+Приказа\s+Министра\s+образования\s+и\s+науки\s+Республики\s+Казахстан\s+от\s+17\s+мая\s+2019\s+года\s+№\s*217/gi;
-  const cleaned = compact.replace(watermark, '').replace(disclaimer, '').replace(/^[\s*]+/, '').trim();
+  // Some scan overlays space every letter and advertise both COM and KZ.
+  // Normalize only for quality detection; retain original text and block offsets.
+  const cleaned = compact.replace(watermark, '').replace(disclaimer, '').replace(/\s/g, '')
+    .replace(/ВсеучебникиКазахстана(?:ищите)?на(?:сайтах)?OKULYK\.(?:COMиOKULYK\.)?KZ/gi, '')
+    .replace(/КнигапредоставленаисключительновобразовательныхцеляхсогласноПриказаМинистраобразованияинаукиРеспубликиКазахстанот17мая2019года№217/gi, '')
+    .replace(/^[*]+/, '').trim();
   const flags = [];
   if (cleaned.replace(/\s/g, '').length < 40) flags.push('short_or_empty_text');
   if (/okulyk\.kz/i.test(compact) && cleaned.replace(/\s/g, '').length < 40) flags.push('watermark_only');
@@ -297,9 +302,10 @@ export async function prepare(book, options = {}) {
             png = await render(book, pdfPage, dpi, stats);
             tesseract ??= await dependency('tesseract.js');
             if (!worker) {
-              fs.mkdirSync(path.join(book.dir, 'models'), { recursive: true });
+              const modelCache = path.join(book.dir, 'models', hash(JSON.stringify(profiles)).slice(0, 20));
+              fs.mkdirSync(modelCache, { recursive: true });
               worker = await tesseract.createWorker(languages.join('+'), 1, { langPath: modelDir, gzip: false,
-                cachePath: path.join(book.dir, 'models'), errorHandler() {} });
+                cachePath: modelCache, errorHandler() {} });
               await worker.setParameters({ tessedit_pageseg_mode: String(psm) });
             }
             const { data } = await worker.recognize(png, {}, { text: true, tsv: true });
