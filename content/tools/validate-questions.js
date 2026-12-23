@@ -427,8 +427,9 @@ export function validateRun(runDir, { corpus, draft = false } = {}) {
     for (const slot of readJson(matrixFile).slots ?? []) {
       if (ids.has(slot.localId) && slot.questionForm) (forms[slot.questionForm] ??= []).push(slot.localId);
     }
+    const limit = Math.max(2, Math.ceil((readJson(matrixFile).slots ?? []).length / 8));
     for (const [form, list] of Object.entries(forms)) {
-      if (list.length > 2) report('warning', '-', 'question_form_repeated', `${form}: ${list.length} вопросов (лимит 2): ${list.join(', ')}`);
+      if (list.length > limit) report('warning', '-', 'question_form_repeated', `${form}: ${list.length} вопросов (лимит ${limit}): ${list.join(', ')}`);
     }
   }
 

@@ -76,6 +76,19 @@ node content/tools/validate-questions.js content/runs/<run> --draft   # черн
 вариантах, «Вычислите: $…$», «равна N», пропуски внутри формул. Текстовые задачи, геометрия
 и вопросы «какое равенство показывает способ» на второй верный вариант не проверяются.
 
+## assemble-final.js
+
+Собирает `05-questions.final.json` из `03` (черновик) и `04` (вердикты и патчи ревьюера,
+`schemaVersion: 2`), затем запускает `validate-questions.js`. Без зависимостей.
+
+```text
+node content/tools/assemble-final.js content/runs/<run>          # собрать и проверить
+node content/tools/assemble-final.js content/runs/<run> --check  # только сравнить с имеющимся 05
+```
+
+Старые прогоны (`04` `schemaVersion: 1`, без патчей) только сравниваются, не перезаписываются.
+Тесты: `node --test content/tools/tests/assemble-final.test.js`.
+
 ## render-illustration-svg.js
 
 CLI для роли `damulab-question-illustrator`.

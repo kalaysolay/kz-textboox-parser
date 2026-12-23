@@ -21,13 +21,15 @@ description: >-
 (или будущего внешнего скрипта **вне** основного приложения). Новый Java-код в Damulab
 для этого не пишем.
 
-Формат файлов: [contracts.md](../damulab-question-pipeline/contracts.md).
+Резолв полей `meta` и payload импорта:
+[contracts/05-import.md](../damulab-question-pipeline/contracts/05-import.md); поля вопроса —
+[contracts/question.md](../damulab-question-pipeline/contracts/question.md).
 
 ## Как загрузить пачку
 
-1. Убедись, что ревьюер отдал `05-questions.final.json` с `verdict: ready_for_import`
-   (чеклист скилла [damulab-question-seed](../damulab-question-seed/SKILL.md) и
-   [damulab-question-reviewer](../damulab-question-reviewer/SKILL.md)).
+1. Убедись, что в `04-review.json` стоит `verdict: ready_for_import`, а
+   `05-questions.final.json` собран (`content/tools/assemble-final.js`; у старых прогонов с
+   `04` `schemaVersion: 1` он уже лежит в папке — не пересобирай).
 2. **Обязательно** перед импортом: `node content/tools/validate-questions.js content/runs/<прогон>`
    должен дать 0 ошибок. Пачки из [_import-index.json](../../../content/runs/_import-index.json)
    (`superseded`) не импортируй.
@@ -57,7 +59,7 @@ description: >-
 
 Этот скилл грузит **только текст** из `05`. Файлы из `06-illustrations.json` /
 `illustrations/` на сайт не заливает — для этого будет отдельный asset-import агент
-(контракт уже в [contracts.md](../damulab-question-pipeline/contracts.md)). Пока ручки
+(контракт уже в [contracts/06-illustrations.md](../damulab-question-pipeline/contracts/06-illustrations.md)). Пока ручки
 ассетов в банке нет, прогон с картинками остаётся локально в статусе
 `ready_for_asset_import`.
 

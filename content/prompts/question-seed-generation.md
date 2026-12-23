@@ -43,10 +43,8 @@ MATCHING не используется: он даёт слабую провер�
 - 5 — синтез, нестандартная формулировка, несколько идей
 В пачке держи микс: примерно 20% 1–2, 50% 3, 30% 4–5 (если источник и класс позволяют).
 
-Иллюстрации: в 03/05 поле illustration всегда null (файлы рисует illustrator в 06 после ревью).
-needsIllustration копируй из слота матрицы. Маркеры {{IMG:…}} в body запрещены. При политике
-none у всех needsIllustration=false. Не рисуй «для красоты»: чистая арифметика в картинках
-не нуждается.
+Иллюстрации: в разовой пачке illustrationPolicy=none — у всех needsIllustration=false и
+illustration=null. Маркеры {{IMG:…}} в body запрещены.
 
 Ключ ответа всегда полный и проверяемый. Для SCQ/MCQ — correct на вариантах. Для FILL_IN — answer + matchMode (EXACT | NORMALIZED | NUMERIC_TOLERANCE | REGEXP); tolerance заполняй ТОЛЬКО при NUMERIC_TOLERANCE, в остальных режимах ставь null.
 ЧИСЛОВОЙ ответ FILL_IN всегда идёт с matchMode=NUMERIC_TOLERANCE и tolerance=0: EXACT сравнивает строку посимвольно, поэтому к ключу 53,4 записи 53.4 и 53,40 не подойдут. Единицы измерения оставляй в тексте задания, в ключе только число.
@@ -90,6 +88,7 @@ none у всех needsIllustration=false. Не рисуй «для красот�
 {
   "meta": {
     "schemaVersion": 1,
+    "runId": "{{ИМЯ_ПАПКИ_ПРОГОНА}}",
     "subjectTitleRu": "...",
     "subjectTitleKk": "...",
     "gradeNo": 4,
@@ -119,7 +118,8 @@ none у всех needsIllustration=false. Не рисуй «для красот�
         {"label": "C", "textRu": "...", "textKk": "...", "correct": false},
         {"label": "D", "textRu": "...", "textKk": "...", "correct": false}
       ],
-      "fillAnswers": []
+      "fillAnswers": [],
+      "sourceRuleIds": ["SRC1"]
     }
   ]
 }
@@ -127,6 +127,7 @@ none у всех needsIllustration=false. Не рисуй «для красот�
 По типу:
 - SCQ/MCQ → options; fillAnswers=[].
 - FILL_IN → [[n]] в body + fillAnswers; options=[].
+- sourceRuleIds — непустой: id правила из источника или SRC1, SRC2… по фрагментам источника.
 
 Не ставь subjectId/topicIds/gradeIds/atomicSkillId.
 ```
@@ -141,4 +142,4 @@ none у всех needsIllustration=false. Не рисуй «для красот�
 - [ ] `illustrationPolicy` соблюдён (при `none` — ноль картинок)
 - [ ] Нет `MATCHING` и нет id БД
 - [ ] Файл: `content/runs/{{прогон}}/05-questions.final.json`
-- [ ] Чеклист скилла `damulab-question-seed` / ревьюер — без блокирующих находок (Gradle `validateSeed` в приложении нет)
+- [ ] `node content/tools/validate-questions.js content/runs/{{прогон}}` — 0 ошибок

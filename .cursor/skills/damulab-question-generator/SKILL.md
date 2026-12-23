@@ -19,38 +19,16 @@ description: >-
 |-----|-----|
 | Вход | `02-matrix.json` — слоты (`type`, `difficulty`, `skillFocus`, `stemIdea`, `trapIdeas`, `needsIllustration`, `sourceRuleIds`) |
 | Вход | `01-source-slice.json` — `rules`, примеры (`usable: true`), `textbookRef`, `generatorProfile` |
-| Вход | `00-brief.json` — `languageMode`, `illustrationPolicy`, `methodistInstruction` |
+| Вход | `00-brief.json` — `languageMode`, `illustrationPolicy`, `methodistInstruction`, предмет/класс/тема для `meta` |
 | Выход | `03-questions.draft.json`: `schemaVersion`, `runId`, `meta`, `questions[]`, `matrixDeviations[]` |
 | Выход | журнал `logs/generator.md` — на что опирался, где было тесно с материалом |
 
-Формат вопроса — `QuestionSeed` из [contracts.md](../damulab-question-pipeline/contracts.md)
-(там же таблица всех полей и блок `meta`, который дублируется в `05`). Стилевые правила
-формулировок и возрастная лексика — [damulab-question-seed](../damulab-question-seed/SKILL.md)
-и [schema.md](../damulab-question-seed/schema.md); текст промпта —
-[content/prompts/question-seed-generation.md](../../../content/prompts/question-seed-generation.md).
+Формат вопроса, блок `meta`, поля и режимы `matchMode` —
+[contracts/question.md](../damulab-question-pipeline/contracts/question.md) (плюс общее ядро
+[contracts.md](../damulab-question-pipeline/contracts.md)). Других контрактов и промптов
+читать не нужно.
 
-## Компактные примеры
-
-SCQ:
-
-```json
-{
-  "localId": "q01", "type": "SCQ", "difficulty": 2,
-  "bodyRu": "На координатном луче единичный отрезок — 1 клетка. Какое число соответствует точке B, если она правее начала O на 7 клеток?",
-  "bodyKk": "Координаталық сәуледе бірлік кесінді — 1 торкөз. Егер B нүктесі O бас нүктесінен оңға 7 торкөз қашықтықта болса, оған қандай сан сәйкес келеді?",
-  "explanationRu": "Координата точки — число единичных отрезков от начала O.",
-  "explanationKk": "Нүктенің координатасы — O бас нүктесінен санағандағы бірлік кесінділер саны.",
-  "source": "Алдамуратова, 5 кл, ч.1, стр. 9-13",
-  "needsIllustration": false, "illustration": null,
-  "options": [
-    { "label": "A", "textRu": "6", "textKk": "6", "correct": false },
-    { "label": "B", "textRu": "7", "textKk": "7", "correct": true },
-    { "label": "C", "textRu": "8", "textKk": "8", "correct": false },
-    { "label": "D", "textRu": "0", "textKk": "0", "correct": false }
-  ],
-  "fillAnswers": [], "sourceRuleIds": ["R004"]
-}
-```
+## Компактный пример
 
 FILL_IN:
 
@@ -70,6 +48,9 @@ FILL_IN:
 ```
 
 ## Работа по слотам
+
+Повторный заход после ревью: переписываешь только отклонённые слоты, остальные вопросы `03`
+не трогаешь.
 
 Идёшь по `slots[]` **в порядке `localId`**; `localId`, `type`, `difficulty` и
 `sourceRuleIds` берутся из слота как есть. Любое отклонение — запись в `matrixDeviations`:
@@ -107,6 +88,16 @@ FILL_IN:
 полезны при бедном срезе: они делаются из тех же чисел, что и `compute`, но проверяют
 понимание правила, а не навык счёта.
 
+## Возраст
+
+Формулировки подстраиваются под `gradeNo`:
+
+- **1–4**: короткие предложения, бытовые примеры, без лишней абстракции;
+- **5–7**: можно 2–3 шага рассуждения, аккуратные термины из источника;
+- **8–11**: более плотные формулировки и символика, всё ещё школьный тон.
+
+`difficulty` оценивается по конкретному заданию для этого класса, не копируется на всю пачку.
+
 ## Двуязычность RU/KK
 
 - полная пара у `bodyRu`/`bodyKk`, `explanationRu`/`explanationKk` (оба заполнены либо оба `null`),
@@ -139,15 +130,8 @@ FILL_IN:
   и ровно то же в `fillAnswers[].placeholder`;
 ### `matchMode`: числа проверяются по значению, а не по строке
 
-Режим выбирается **не по вкусу**, а по тому, как реально сравнивает ответ
-`kz.damulab.testing.AnswerChecker`:
-
-| `matchMode` | Как сравнивает | Ключ `53,4` примет |
-|-------------|----------------|--------------------|
-| `EXACT` | `trim()` и посимвольное равенство | только `53,4` |
-| `NORMALIZED` | `trim`, запятая → точка, схлопывание пробелов, нижний регистр | `53,4`, `53.4`, но **не** `53,40` |
-| `NUMERIC_TOLERANCE` | `BigDecimal` по значению: `|ответ − ключ| ≤ tolerance` | `53,4`, `53.4`, `53,40`, `+53.4` |
-| `REGEXP` | регулярное выражение по всей строке, регистр не важен | что описано в шаблоне |
+Режим выбирается **не по вкусу**, а по тому, как реально сравнивает ответ проверка на сайте
+(таблица сравнения — в [question.md](../damulab-question-pipeline/contracts/question.md)).
 
 Отсюда правила выбора:
 
@@ -182,6 +166,8 @@ FILL_IN:
 
 - Не копировать длинные абзацы учебника дословно — переформулировать в задание.
 - Не подсказывать ответ в теле задания (ни числом, ни «как известно, получится …»).
+- Не включать персональные данные, имена реальных учеников, телефоны, email.
+- Опираться только на факты из slice, не выдумывать факты вне источника.
 - Не выходить за `generatorProfile.safetyAndScope` из slice (например десятичные дроби
   и проценты — часть 2, их в 5 классе части 1 нет).
 - Не писать SVG/PNG и не заполнять `illustration` объектом — это роль illustrator.
@@ -190,7 +176,7 @@ FILL_IN:
 
 ## Чеклист перед сдачей `03-questions.draft.json`
 
-- [ ] `schemaVersion: 1`, `runId`, блок `meta` как в `05` (см. contracts.md)
+- [ ] `schemaVersion: 1`, `runId`, блок `meta` как в `05` (см. question.md)
 - [ ] число вопросов = число слотов; `localId` совпадают со слотами один в один
 - [ ] распределение `type` и `difficulty` совпало с матрицей (иначе — `matrixDeviations`)
 - [ ] у всех непустые `bodyRu`, `bodyKk`, `source`, непустой `sourceRuleIds`
@@ -199,7 +185,7 @@ FILL_IN:
 - [ ] FILL_IN: у каждого числового ключа `NUMERIC_TOLERANCE`; при точном равенстве `tolerance: 0`;
       единиц в ключе нет
 - [ ] `tolerance` заполнен только при `NUMERIC_TOLERANCE`; иначе `null`
-- [ ] `questionForm` слота соблюдён; одинаковых форм в пачке не больше двух
+- [ ] `questionForm` слота соблюдён; одинаковых форм в пачке не больше `max(2, ceil(count / 8))`
 - [ ] в KK-полях нет слов со смешением кириллицы и латиницы
 - [ ] `meta.sourceReliability` = `unverified_reconstruction`, если матрица прислала
       непустой `sourceQuality.unverifiedRuleIds`; иначе `verbatim`

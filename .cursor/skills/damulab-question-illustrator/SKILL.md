@@ -12,8 +12,8 @@ description: >-
 
 Роль 5 пайплайна [damulab-question-pipeline](../damulab-question-pipeline/SKILL.md).
 Работаешь **только после** принятого `05`: текст вопросов не трогаешь, картинки кладёшь
-рядом. Формат — [contracts.md](../damulab-question-pipeline/contracts.md), раздел
-`06-illustrations.json`. Промпт: [illustration-generation.md](../../../content/prompts/illustration-generation.md).
+рядом. Формат — [contracts/06-illustrations.md](../damulab-question-pipeline/contracts/06-illustrations.md)
+(плюс общее ядро [contracts.md](../damulab-question-pipeline/contracts.md)).
 
 | Что | Где |
 |-----|-----|
@@ -73,14 +73,14 @@ node content/tools/render-illustration-svg.js --scene scene.json --out .../q01.s
 - текст на рисунке — только `O` / `A`/`B`/`C` / `AB` / `∠ABC`, числа шкалы, градусы `°`;
 - никаких предложений RU/KK на SVG (один ассет на оба языка body).
 
-Антипаттерн: старый `Математика/Задачи 5/generate_illustrations.mjs` (домики, собаки, glyph-font).
+Антипаттерн: «милые» генераторы картинок (домики, собаки, glyph-font).
 
 ## role и sceneKind
 
 - `role` в v1 — только `"stem"`.
 - Лекционные типы (смысловая / памятка / инфографика / декоративная) — **вне** этого
   пайплайна (будущие лекции).
-- `sceneKind` — из списка в contracts (`coordinate_ray`, `angle`, `set_venn`, …).
+- `sceneKind` — из списка в 06-illustrations.md (`coordinate_ray`, `angle`, `set_venn`, …).
   Первая волна рендерера: `coordinate_ray`, `number_line_decimals`, `angle`, `set_venn`,
   `set_euler`, `bar_chart`, `polygon`. Нет kind в туле — `status: blocked` + запись в
   `content/pipeline-gaps.md`, не «нарисуй что-нибудь».

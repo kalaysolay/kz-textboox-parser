@@ -15,7 +15,8 @@ description: >-
 Ты находишь единицу содержания (урок / раздел) и **читаешь её страницы в PDF учебника**,
 вынося правила и примеры **дословно**. Parsed v2 JSON — навигация и перекрёстная проверка,
 не первоисточник формулировок. Формат артефакта —
-[contracts.md](../damulab-question-pipeline/contracts.md), раздел `01-source-slice.json`.
+[contracts/01-source-slice.md](../damulab-question-pipeline/contracts/01-source-slice.md)
+(плюс общее ядро [contracts.md](../damulab-question-pipeline/contracts.md)).
 
 | Что | Где |
 |-----|-----|

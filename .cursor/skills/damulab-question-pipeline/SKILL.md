@@ -19,11 +19,13 @@ description: >-
 
 **Импорт в БД сюда не входит.** Текст вопросов — отдельно через админку,
 см. [damulab-question-loader](../damulab-question-loader/SKILL.md). Картинки — будущий
-asset-import агент по `05`+`06` (скилл пока не реализован; контракт в contracts.md).
+asset-import агент по `05`+`06` (скилл пока не реализован; контракт в [contracts/06-illustrations.md](contracts/06-illustrations.md)).
 В приложении Damulab нет Gradle-задач `validateSeed` / `seedImport` и пакета `kz.damulab.seed`.
 
-Форматы всех артефактов: [contracts.md](contracts.md). Это единственный источник истины —
-не выдумывай поля и не переименовывай существующие.
+Общее ядро контрактов: [contracts.md](contracts.md), формат заказа —
+[contracts/00-brief.md](contracts/00-brief.md). Остальные файлы `contracts/` читают роли —
+тебе они не нужны. Это единственный источник истины — не выдумывай поля и не переименовывай
+существующие.
 
 Типы вопросов v1: **SCQ, MCQ, FILL_IN**. `MATCHING` не используем.
 
@@ -32,7 +34,7 @@ asset-import агент по `05`+`06` (скилл пока не реализо�
 **Одна тема:**
 
 > Сгенерируй 12 вопросов по теме «Координатный луч» для 5 класса математики.
-> Учебник: `Математика/parsed/math_aldamuratova_5grade_part1_parsed_v2.json`
+> Учебник: `parsed_outputs/математика/5 класс/math_aldamuratova_5grade_part1_parsed_v2.json`
 > (путь относительно корня этого репо — kz-textboox-parser)
 
 > Прогони тему 1.2 из учебника Алдамуратовой, 5 класс, часть 1. Микс: 7 SCQ, 3 MCQ, 2 FILL_IN.
@@ -49,8 +51,8 @@ asset-import агент по `05`+`06` (скилл пока не реализо�
 Пачка — это N последовательных прогонов, **не** один общий. У каждой темы своя папка,
 свой brief и свой `05`. После каждой темы обновляй `content/runs/_coverage.md`.
 
-**Проверка контракта** — роль reviewer + чеклист [damulab-question-seed](../damulab-question-seed/SKILL.md)
-+ обязательный скрипт `content/tools/validate-questions.js` (не часть Spring-приложения).
+**Проверка контракта** — чеклист роли reviewer + обязательный скрипт
+`content/tools/validate-questions.js` (не часть Spring-приложения; его запускает сборка `05`).
 
 **Загрузка в БД** (отдельный шаг, по явной просьбе): админ-импорт текста —
 см. [damulab-question-loader](../damulab-question-loader/SKILL.md). Ассеты из `06` —
@@ -94,6 +96,8 @@ content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
 ## Шаг 3. Гонять роли по порядку
 
 Каждая роль — отдельный `Task` с узким промптом «прочитай скилл X, входной файл A, запиши B».
+Роль читает только свой скилл и те файлы `contracts/`, что в нём названы, — не добавляй в
+промпт чужие контракты.
 Ревьюер **обязательно** отдельным Task: он не должен видеть рассуждения генератора.
 Иллюстратор — после `05`, отдельным Task; `05` не трогает.
 
@@ -102,14 +106,15 @@ content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
 | 1 | [analyst](../damulab-textbook-analyst/SKILL.md)                  | `00` + parsed v2 + **PDF страниц** | `01-source-slice.json`             |
 | 2 | [matrix](../damulab-question-matrix/SKILL.md)                    | `00` + `01`       | `02-matrix.json`                   |
 | 3 | [generator](../damulab-question-generator/SKILL.md)              | `01` + `02`       | `03-questions.draft.json`          |
-| 4 | [reviewer](../damulab-question-reviewer/SKILL.md)                | `01` + `02` + `03`| `04-review.json` + `05-…final.json` |
+| 4 | [reviewer](../damulab-question-reviewer/SKILL.md)                | `01` + `02` + `03`| `04-review.json` → сборка `05`     |
 | 5 | [illustrator](../damulab-question-illustrator/SKILL.md)          | `02` + `04` + `05`| `06-illustrations.json` + `illustrations/*` |
 
 Роль 5 вызывай только если `illustrationPolicy` ≠ `none` и в матрице есть
 `needsIllustration: true`. Иначе пропусти.
 
-Формат экспорта `05` описан в [damulab-question-seed](../damulab-question-seed/SKILL.md) —
-он остаётся финальным текстовым контрактом; картинки — в `06`.
+`05` никто не набирает руками: ревьюер пишет в `04` вердикты и патчи, а
+`node content/tools/assemble-final.js <runDir>` собирает `05` из `03` + `04` и гоняет
+валидатор. Картинки — в `06`.
 
 Роль пишет свой журнал в `logs/{роль}.md`: что взяла, что отбросила и почему. Журнал — короткий,
 на несколько абзацев; подробности живут в JSON.
@@ -125,8 +130,8 @@ content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
 | Аналитик не нашёл PDF / `read-textbook-pages` вернул unreadable    | Остановиться: без страниц формулировки не добываем                 |
 | Матрица не выдерживает `typeMix`                                   | Вернуть матрице один раз с явным указанием; второй раз — остановиться |
 | Ревьюер отклонил > 30 % слотов                                     | `verdict: needs_rework`. Один повтор генератора по отклонённым слотам, потом стоп |
-| Остался хотя бы один issue уровня `blocker`                        | Не писать `05`, вернуть генератору                                |
-| Ревьюер / чеклист seed нашёл блокирующие проблемы контракта        | Чинить `05` до чистого чеклиста; не звать загрузчик               |
+| Остался нерешённый `blocker` (`verdict: needs_rework`)             | `05` не собирается (скрипт откажет), вернуть генератору. Повтор переписывает в `03` только отклонённые слоты, затем новое ревью |
+| Сборка или валидатор нашли ошибки                                  | Ревьюер правит патчи в `04` и пересобирает; `05` руками не править; не звать загрузчик |
 | `illustrationPolicy` ≠ `none`                                      | После `05` вызвать illustrator → `06`. Импорт **текста** в банк v1 без ассетов возможен; импорт картинок — позже (asset-import). Итог: `ready_for_asset_import`, если в `06` есть `ready` items |
 | Иллюстратор: `blocked` item / нет kind в рендерере                 | Один повтор с другим sceneKind или упрощением; второй раз — `pipeline-gaps.md` и стоп по картинкам (текст `05` остаётся валидным) |
 
@@ -141,7 +146,7 @@ content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
 
 ## Шаг 5. Финал прогона
 
-1. Убедиться, что ревьюер прошёл чеклист контракта (скиллы reviewer + seed) и `05` без id БД.
+1. Убедиться, что ревьюер прошёл свой чеклист, а `05` собран `assemble-final.js` и без id БД.
    **Обязательно** запустить `node content/tools/validate-questions.js <runDir>`: статус
    `ready_for_import` ставится только при **0 ошибок** (код выхода 0). Предупреждения
    просмотреть и перечислить в отчёте. Ошибка → вернуть вопрос ревьюеру/генератору.
