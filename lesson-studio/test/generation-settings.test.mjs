@@ -25,7 +25,7 @@ test('visible title, summary and objectives count toward the budget, bibliograph
 });
 
 test('external search default depends on the subject and an explicit choice wins',()=>{
- assert.equal(defaultExternalSources('история казахстана'),1);assert.equal(defaultExternalSources('математика'),0);assert.equal(defaultExternalSources(undefined),0);
+ assert.equal(defaultExternalSources('история казахстана'),1);assert.equal(defaultExternalSources('всемирная история'),1);assert.equal(defaultExternalSources('математика'),0);assert.equal(defaultExternalSources(undefined),0);
  assert.equal(generationSettings({},1).externalSources,1);assert.equal(generationSettings({externalSources:'0'},1).externalSources,0);
  const book={subjectRu:'история казахстана',externalSourcesDefault:1};
  assert.equal(sourceChoice(book),'1');assert.equal(sourceChoice(book,{sourcesBySubject:{'история казахстана':'0'}}),'0');
