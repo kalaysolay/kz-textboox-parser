@@ -110,3 +110,11 @@ test('stop targets the owned Windows process tree without a shell',()=>{
  const child=childProcess();let invocation;stopAIProcess(child,{platform:'win32',spawnProcess:(...args)=>{invocation=args;return new EventEmitter();}});
  assert.deepEqual(invocation[1],['/pid','1234','/t','/f']);assert.equal(invocation[2].shell,false);
 });
+
+test('actual streamed usage reaches the accounting callback for every model answer',async()=>{
+ const child=childProcess(),usage=[];
+ const completed=runAIStage({config:config('codex'),repo,dir,key:'author',prompt:'test',spawnProcess:()=>child,onUsage:u=>usage.push(u)});
+ for(const input of [100,200])child.stdout.write(JSON.stringify({type:'turn.completed',usage:{input_tokens:input,output_tokens:10,cached_input_tokens:20}})+'\n');
+ child.stdout.end();child.exitCode=0;child.emit('close',0);await completed;
+ assert.equal(usage.length,2);assert.equal(usage[1].input,200);assert.equal(usage[1].cached,20);
+});

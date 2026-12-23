@@ -1,0 +1,42 @@
+{
+  "presets": [
+    {
+      "id": "glm-high",
+      "label": "GLM Flash Free · High",
+      "runtime": "opencode",
+      "model": "opencode/glm-5.3-flash-free#high"
+    },
+    {
+      "id": "deepseek-high",
+      "label": "DeepSeek Flash Free · High",
+      "runtime": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free#high"
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek Flash Free",
+      "runtime": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    {
+      "id": "flint-high",
+      "label": "Flint 40B Free · High",
+      "runtime": "opencode",
+      "model": "opencode/flint-40b-free#high"
+    },
+    {
+      "id": "gpt-medium",
+      "label": "GPT · Medium",
+      "runtime": "codex",
+      "model": "gpt-5.6-sol",
+      "reasoningEffort": "medium"
+    },
+    {
+      "id": "gpt-high",
+      "label": "GPT · High",
+      "runtime": "codex",
+      "model": "gpt-5.6-sol",
+      "reasoningEffort": "high"
+    }
+  ]
+}

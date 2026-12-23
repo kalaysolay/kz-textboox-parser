@@ -1,10 +1,10 @@
-import {aiSelectionFields,generationRequest} from './generation-ai-ui.js';
+import {aiSelectionFields,aiPresetControls,bindAIPresets,generationRequest} from './generation-ai-ui.js';
 import {aiSelectionLabel} from './ai-runtime-ui.js';
 
-export function openResumeAI({api,escape:e,job,options=[],onResumed}){
+export function openResumeAI({api,escape:e,job,options=[],presets=[],onResumed}){
  const dialog=document.createElement('dialog');dialog.className='generation-dialog';dialog.setAttribute('aria-label','Настройки ИИ для продолжения');
  const base=job.ai??{runtime:'codex'},running=job.status==='running';
- dialog.innerHTML=`<h2>Продолжить с другими настройками ИИ</h2><p>${e(job.title)}</p><p>Сейчас: ${e(aiSelectionLabel(base))}</p><p>Готовые этапы сохранятся. ${running?'Текущий процесс будет остановлен, незавершённый этап начнётся заново.':'Продолжение начнётся с незавершённого этапа.'} Новый выбор действует на оставшиеся этапы этого заказа. Файл ai.config.json не меняется.</p><form><fieldset>${aiSelectionFields(base,e,'resume-ai')}</fieldset><p class="generation-order-error" role="alert" hidden></p><button type="submit" class="primary-button">${running?'Остановить и продолжить с выбранным ИИ':'Продолжить с выбранным ИИ'}</button><button type="button" class="secondary-button" data-cancel>Отмена</button></form>`;
+ dialog.innerHTML=`<h2>Продолжить с другими настройками ИИ</h2><p>${e(job.title)}</p><p>Сейчас: ${e(aiSelectionLabel(base))}</p><p>Готовые этапы сохранятся. ${running?'Текущий процесс будет остановлен, незавершённый этап начнётся заново.':'Продолжение начнётся с незавершённого этапа.'} Новый выбор действует на оставшиеся этапы этого заказа. Файл ai.config.json не меняется.</p><form><fieldset>${aiPresetControls(presets,base,e)}${aiSelectionFields(base,e,'resume-ai')}</fieldset><p class="generation-order-error" role="alert" hidden></p><button type="submit" class="primary-button">${running?'Остановить и продолжить с выбранным ИИ':'Продолжить с выбранным ИИ'}</button><button type="button" class="secondary-button" data-cancel>Отмена</button></form>`;
  document.body.append(dialog);dialog.showModal();
  const form=dialog.querySelector('form'),submit=form.querySelector('[type="submit"]'),cancel=form.querySelector('[data-cancel]'),errorBox=form.querySelector('[role="alert"]');
  let busy=false,runtime=form.elements.aiRuntime.value;
@@ -33,5 +33,6 @@ export function openResumeAI({api,escape:e,job,options=[],onResumed}){
   catch(error){errorBox.textContent=error.message;errorBox.hidden=false;errorBox.scrollIntoView({block:'nearest'});}
   finally{busy=false;form.querySelector('fieldset').disabled=false;cancel.disabled=false;sync();}
  });
+ bindAIPresets({form,presets,onChange:sync});
  sync();return dialog;
 }

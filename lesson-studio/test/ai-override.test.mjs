@@ -148,3 +148,8 @@ test('changed completed artifacts and completed orders reject a model replacemen
  await fs.appendFile(file,' ');await assert.rejects(f.pipeline.resume(started.id,{aiOverride:{model:'provider/backup'}}),e=>e.code==='stage_changed');assert.deepEqual(state.aiConfig,saved);
  await fs.writeFile(file,bytes);await f.pipeline.resume(started.id);await f.settled();await assert.rejects(f.pipeline.resume(started.id,{aiOverride:{model:'provider/backup'}}),e=>e.code==='job_completed');assert.deepEqual(state.aiConfig,saved);
 });
+
+test('preset selection sends only explicit model fields, never the presentation ID',()=>{
+ const request=generationRequest({bookId:'book',aiPreset:'deepseek',aiOverrideEnabled:'on',aiRuntime:'opencode',aiModel:'opencode/deepseek-v4.1-flash-free#high',aiReasoningEffort:'high'});
+ assert.equal(request.aiPreset,undefined);assert.deepEqual(request.aiOverride,{runtime:'opencode',model:'opencode/deepseek-v4.1-flash-free#high'});assert.equal(request.bookId,'book');
+});

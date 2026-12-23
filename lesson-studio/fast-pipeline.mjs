@@ -44,7 +44,7 @@ async function prompt(job,key,brief,pack,reviewInputSha){
  if(key==='research')return common+'Найди и реально прочитай максимум один полезный дополнительный источник по теме '+job.title+'. Если он не нужен, запиши []. Выход: Дополнительные источники.json, массив {id,type:"web",title,url,accessedAt,evidenceNote,usage:{ru,kk}}. Не выдумывай источники. Краткие фактические действия запиши в logs/research.md.';
  const role=await fs.readFile(path.join(here,'prompts',key==='author'?'fast-author.md':'fast-review.md'),'utf8');
  const settings=brief.agentSettings;
- return common+role+'\nПолный текст выбранного раздела читай из 01-Текст учебника.txt: это представление поля text из 01-Источник учебника.json без длинных строк JSON. Метаданные и исходные задания читай из JSON. Если инструмент обрезал ответ, дочитай TXT через offset/limit. Не открывай исходный PDF через read: он прикрепляет весь файл, а не выбранные страницы. Не перечитывай весь parsed JSON и не обходи отказ инструмента через shell. Если подготовленного материала недостаточно, укажи конкретное ограничение в ревью.'+'\nГлавный файл: '+job.title+'.lesson.json. ID: '+job.lessonId+'. Объём: ориентир '+settings.targetWords+', максимум '+settings.maxWords+' слов на каждом языке, включая название, цели и ответы. Дополнительных источников разрешено '+settings.externalSources+'. '+(job.attempt?'Исправь адресные замечания из 04-Ревью.json, затем будет отдельное независимое ревью. ':'')+(key==='author'?'\nШаблон структуры (замени учебный текст, сохрани источник): '+JSON.stringify(template(job,brief,pack)):'\nСервер зафиксировал входной файл: '+reviewInputSha+'. Поле lessonSha256 не заполняй и команды вычисления хеша не запускай: после твоих правок сервер сам привяжет отчёт к окончательным байтам.');
+ return common+role+'\nПолный текст выбранного раздела читай из 01-Текст учебника.txt: это представление поля text из 01-Источник учебника.json без длинных строк JSON. Метаданные и исходные задания читай из 01-Метаданные учебника.json; полный JSON источника повторно не читай. Если инструмент обрезал ответ, дочитай TXT через offset/limit. Не открывай исходный PDF через read: он прикрепляет весь файл, а не выбранные страницы. Не перечитывай весь parsed JSON и не обходи отказ инструмента через shell. Если подготовленного материала недостаточно, укажи конкретное ограничение в ревью.'+'\nГлавный файл: '+job.title+'.lesson.json. ID: '+job.lessonId+'. Объём: ориентир '+settings.targetWords+', максимум '+settings.maxWords+' слов на каждом языке, включая название, цели и ответы. Дополнительных источников разрешено '+settings.externalSources+'. '+(job.attempt?'Исправь адресные замечания из 04-Ревью.json, затем будет отдельное независимое ревью. ':'')+(key==='author'?'\nШаблон структуры (замени учебный текст, сохрани источник): '+JSON.stringify(template(job,brief,pack)):'\nСервер зафиксировал входной файл: '+reviewInputSha+'. Поле lessonSha256 не заполняй и команды вычисления хеша не запускай: после твоих правок сервер сам привяжет отчёт к окончательным байтам.');
 }
 
 async function validation(job,brief){
@@ -75,7 +75,13 @@ export async function runFastPipeline(pipeline,job){
     pipeline.activity(job,'Использует сохранённые дополнительные источники');
     await pipeline.event(job,{event:'research_reused',stage:key,reason:'format_rechecked'});
    }else {
-    if(['author','review'].includes(key))await fs.writeFile(path.join(job.dir,'01-Текст учебника.txt'),sourceTextView(pack));
+    if(key==='review')await validation(job,brief);
+    if(['author','review'].includes(key)){
+     await fs.writeFile(path.join(job.dir,'01-Текст учебника.txt'),sourceTextView(pack));
+     // Текст раздела уже вынесен в TXT: не передаём его модели второй раз с метаданными.
+     const {text,...metadata}=pack;
+     await fs.writeFile(path.join(job.dir,'01-Метаданные учебника.json'),JSON.stringify(metadata,null,2));
+    }
     await pipeline.execute({job,key,prompt:await prompt(job,key,brief,pack,reviewInputSha),dir:job.dir,externalSources:brief.agentSettings.externalSources});
    }
    if(job.cancelled)break;

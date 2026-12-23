@@ -112,3 +112,50 @@ test('minor reviewer edits are bound to the final file while keeping the reviewe
  const state=f.pipeline.jobs.get(j.id),report=JSON.parse(await fs.readFile(path.join(state.dir,'04-Ревью.json'),'utf8'));
  assert.notEqual(report.reviewInputSha256,report.lessonSha256);assert.equal(report.lessonSha256,sha(await fs.readFile(path.join(state.dir,state.title+'.lesson.json'))));assert.deepEqual(f.calls,['author','review']);
 });
+
+test('review interrupted after editing resumes with a fresh review of the changed bytes',async t=>{
+ const f=await fixture(t,{interruptReview:true,minorEdit:true});await f.start();let j=await f.settled();
+ const state=f.pipeline.jobs.get(j.id),file=path.join(state.dir,state.title+'.lesson.json');
+ assert.equal(j.status,'needs_attention');assert.notEqual(state.completed.find(s=>s.stage==='author').sha256,sha(await fs.readFile(file)));
+ const execute=f.pipeline.execute;
+ f.pipeline.execute=async args=>{
+  if(args.key==='review'){
+   assert.equal(args.job.completed.some(s=>s.stage==='author'),false);
+   const check=JSON.parse(await fs.readFile(path.join(args.dir,'Проверка.json'),'utf8'));
+   assert.equal(check.lessonSha256,sha(await fs.readFile(file)));
+  }
+  return execute(args);
+ };
+ await f.pipeline.resume(j.id,{aiOverride:{model:'fixture-model'}});j=await f.settled();
+ assert.equal(j.status,'completed');assert.deepEqual(f.calls,['author','review','review']);
+ assert.match(await fs.readFile(path.join(state.dir,'Журнал.jsonl'),'utf8'),/stage_invalidated/);
+});
+
+test('rejected review with edits can be retried without accepting its contradictory ready verdict',async t=>{
+ const f=await fixture(t,{minorEdit:true}),execute=f.pipeline.execute;let reject=true;
+ f.pipeline.execute=async args=>{
+  await execute(args);
+  if(args.key==='review'&&reject){
+   const file=path.join(args.dir,'04-Ревью.json'),report=JSON.parse(await fs.readFile(file,'utf8'));
+   report.factChecks=[{supported:false,notes:'Утверждение уже удалено'}];await fs.writeFile(file,JSON.stringify(report));
+  }
+ };
+ await f.start();let j=await f.settled();assert.equal(j.errorCode,'review_rejected');assert.equal(j.status,'needs_attention');
+ reject=false;await f.pipeline.resume(j.id);j=await f.settled();assert.equal(j.status,'completed');
+ assert.deepEqual(f.calls,['author','review','author','review','review']);
+});
+
+test('changed review candidate never bypasses changed source protection or missing lesson protection',async t=>{
+ const f=await fixture(t,{interruptReview:true,minorEdit:true});await f.start();const j=await f.settled(),state=f.pipeline.jobs.get(j.id);
+ const source=path.join(state.dir,'01-Источник учебника.json'),bytes=await fs.readFile(source);
+ await fs.appendFile(source,' ');
+ await assert.rejects(f.pipeline.resume(j.id),e=>e.code==='stage_changed');
+ assert.equal(state.completed.some(s=>s.stage==='author'),true);
+ await fs.writeFile(source,bytes);await fs.unlink(path.join(state.dir,state.title+'.lesson.json'));
+ await assert.rejects(f.pipeline.resume(j.id),e=>e.code==='stage_changed');assert.deepEqual(f.calls,['author','review']);
+});
+
+test('fixed checks can be closed explicitly but explanatory notes alone never close a failed check',()=>{
+ for(const status of ['fixed','closed','accepted'])assert.equal(hasOpenReviewIssues({factChecks:[{supported:false,status}],questionChecks:[{answerSupported:false,status}]}),false);
+ assert.equal(hasOpenReviewIssues({factChecks:[{supported:false,notes:'Удалено из урока'}]}),true);
+});

@@ -1,3 +1,4 @@
+import {bookOverview,archivedVersion} from './book-overview.mjs';
 import http from 'node:http';
 import {hasOpenReviewIssues} from './review.mjs';
 import { promises as fs } from 'node:fs';
@@ -145,8 +146,18 @@ export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:provided
         const page=pipeline.list({summary:true,limit:limit+1,before}),jobs=page.slice(0,limit);
         return send(res,200,{jobs,nextCursor:page.length>limit?jobs.at(-1).id:null});
       }
+      if(req.method==='GET'&&url.pathname==='/api/generation/version'){
+        const doc=await archivedVersion(pipeline,url.searchParams.get('id')??'');
+        if(!doc)throw new ApiError(404,'version_missing','Версия не найдена.');
+        return send(res,200,{doc});
+      }
+      if(req.method==='GET'&&url.pathname==='/api/generation/book'){
+        const book=(await pipeline.books()).find(b=>b.id===url.searchParams.get('id'));
+        if(!book)throw new ApiError(404,'book_missing','Учебник не найден.');
+        return send(res,200,await bookOverview(pipeline,book,await inventory()));
+      }
       if(req.method==='GET'&&url.pathname==='/api/generation/catalog'){
-        const [runtime,books,aiOptions]=await Promise.all([pipeline.available().catch(error=>{if(error.code==='ai_config_invalid')return {available:false,error:{code:error.code,message:error.message}};throw error;}),pipeline.books(),pipeline.runtimeOptions?.().catch(()=>[])??[]]);return send(res,200,{runtime,books,aiOptions});
+        const [runtime,books,aiOptions,aiPresets]=await Promise.all([pipeline.available().catch(error=>{if(error.code==='ai_config_invalid')return {available:false,error:{code:error.code,message:error.message}};throw error;}),pipeline.books(),pipeline.runtimeOptions?.().catch(()=>[])??[],pipeline.presets?.().catch(error=>{if(error.code==='ai_config_invalid')return [];throw error;})??[]]);return send(res,200,{runtime,books,aiOptions,aiPresets});
       }
       if(req.method==='POST'&&url.pathname==='/api/generation')return send(res,202,await pipeline.start(await jsonBody(req)));
       const jobRoute=url.pathname.match(/^\/api\/generation\/([a-f0-9]{24})\/(resume|stop|discard)$/);

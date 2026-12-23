@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {loadAIConfig,parseAIConfig,publicAISelection} from '../ai-config.mjs';
+import {loadAIConfig,loadAIPresets,parseAIConfig,publicAISelection} from '../ai-config.mjs';
 
 test('config reloads from its fixed location and missing file preserves Codex defaults',async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'studio-config-')),configFile=path.join(dir,'ai.config.json');t.after(()=>fs.rm(dir,{recursive:true,force:true}));
@@ -27,4 +27,20 @@ test('malformed JSON is not silently treated as absent config',async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'studio-config-bad-')),configFile=path.join(dir,'ai.config.json');t.after(()=>fs.rm(dir,{recursive:true,force:true}));
  await fs.writeFile(configFile,'{"apiKey":"SECRET",}');
  await assert.rejects(loadAIConfig({configFile}),error=>error.code==='ai_config_invalid'&&!error.message.includes('SECRET'));
+});
+
+test('configured presets validate IDs and models without exposing executable or credentials',()=>{
+ const preset={id:'deepseek',label:'DeepSeek',runtime:'opencode',model:'opencode/deepseek-v4.1-flash-free#high'};
+ const base={runtime:'codex',model:'gpt-5.6-sol',presets:[preset]};
+ const parsed=parseAIConfig(base);assert.deepEqual(parsed.presets,[preset]);assert.equal(parsed.presets[0].executable,undefined);assert.equal(publicAISelection(parsed).presets,undefined);
+ for(const presets of [[preset,preset],[{...preset,executable:'other'}],[{...preset,apiKey:'SECRET'}],[{...preset,model:'invalid'}],[{...preset,id:'../bad'}],[{...preset,reasoningEffort:'high'}],{},Array(51).fill(preset)])assert.throws(()=>parseAIConfig({...base,presets}),e=>e.code==='ai_config_invalid'&&!e.message.includes('SECRET'));
+});
+
+test('separate preset catalog reloads without changing CLI defaults and inline config takes precedence',async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'studio-presets-')),configFile=path.join(dir,'ai.config.json');t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+ const base={runtime:'codex',model:'gpt-5.6-sol'};await fs.writeFile(configFile,JSON.stringify(base));assert.deepEqual(await loadAIPresets({configFile}),[]);
+ const preset={id:'deepseek',label:'DeepSeek',runtime:'opencode',model:'opencode/deepseek-v4.1-flash-free#high'};
+ await fs.writeFile(path.join(dir,'ai.presets.json'),JSON.stringify({presets:[preset]}));assert.deepEqual(await loadAIPresets({configFile}),[preset]);assert.equal((await loadAIConfig({configFile})).presets,undefined);
+ await fs.writeFile(configFile,JSON.stringify({...base,presets:[]}));assert.deepEqual(await loadAIPresets({configFile}),[]);
+ await fs.writeFile(configFile,JSON.stringify(base));await fs.writeFile(path.join(dir,'ai.presets.json'),'broken');await assert.rejects(loadAIPresets({configFile}),e=>e.code==='ai_config_invalid');
 });

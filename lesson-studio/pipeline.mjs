@@ -8,7 +8,7 @@ import {researchSources,canReuseResearch} from './research-artifact.mjs';
 import {textbookCatalog} from './book-catalog.mjs';
 import {generationSettings,settingsPrompt,lessonBudget} from './generation-settings.mjs';
 import {progressSnapshot} from './generation-progress.mjs';
-import {loadAIConfig,legacyAIConfig,publicAISelection,orderAIConfig,runtimeExecutable} from './ai-config.mjs';
+import {loadAIConfig,loadAIPresets,legacyAIConfig,publicAISelection,orderAIConfig,runtimeExecutable} from './ai-config.mjs';
 import {probeAI,runAIStage,stopAIProcess} from './ai-runtime.mjs';
 import {prepareSourceInput,sourceArtifactErrors,sourceArtifactReview,sourceStageContract} from './source-input.mjs';
 import {fastStagePlan,runFastPipeline} from './fast-pipeline.mjs';
@@ -33,6 +33,7 @@ export class LessonPipeline {
   const base=await this.config();
   return Promise.all(['codex','opencode'].map(async runtime=>this.available({runtime,model:runtime===base.runtime?base.model:null,executable:await runtimeExecutable(runtime,base),configSource:'installation'})));
  }
+ async presets(){return loadAIPresets({configFile:this.configFile});}
  async books(){
   return textbookCatalog({repo:this.repo,lessonsRoot:this.root});
  }
@@ -42,7 +43,7 @@ export class LessonPipeline {
   if(limit!==undefined)selected=selected.slice(0,limit);
   return selected.map(j=>{
   const job=this.publicJob(j);if(!summary)return job;
-  const fields=['id','createdAt','lessonId','title','status','stage','stagePlan','message','errorCode','ai','aiHistory','currentAction','lastActivityAt','totalDurationMs','stageDurationMs','idleMs','quiet','processAlive'];
+  const fields=['id','bookId','topicId','usage','createdAt','lessonId','title','status','stage','stagePlan','message','errorCode','ai','aiHistory','currentAction','lastActivityAt','totalDurationMs','stageDurationMs','idleMs','quiet','processAlive'];
   return Object.fromEntries(fields.filter(key=>job[key]!==undefined).map(key=>[key,job[key]]));
  });}
  async persist(job){
@@ -84,7 +85,7 @@ export class LessonPipeline {
   brief.targetLength=`Ориентир ${agentSettings.targetWords}, максимум ${agentSettings.maxWords} слов на каждом языке`;
   brief.enrichmentPolicy=`Учебник и максимум ${agentSettings.externalSources} дополнительный источник. Без воды и повторов.`;
   await fs.writeFile(path.join(dir,'00-Заказ.json'),JSON.stringify(brief,null,2));
-  const job={id,lessonId,dir,title,createdAt,status:'queued',stage:0,completed:[],attempt:0,message:'Заказ создан',runtime:runtime.version,aiConfig,...(replacement?{replaces:replacement}:{}),...(selectedTopic?{pipelineVersion:2,stagePlan:fastStagePlan(agentSettings.externalSources)}:{})};this.jobs.set(id,job);await this.persist(job);void this.run(job);return this.publicJob(job);
+  const job={id,bookId:book.id,topicId:selectedTopic?.id,lessonId,dir,title,createdAt,status:'queued',stage:0,completed:[],attempt:0,message:'Заказ создан',runtime:runtime.version,aiConfig,...(replacement?{replaces:replacement}:{}),...(selectedTopic?{pipelineVersion:2,stagePlan:fastStagePlan(agentSettings.externalSources)}:{})};this.jobs.set(id,job);await this.persist(job);void this.run(job);return this.publicJob(job);
   }finally{this.starting=false;}
  }
  async resume(id,input={}){const job=this.jobs.get(id);if(!job)throw fail(404,'job_missing','Запуск не найден.');
@@ -109,8 +110,21 @@ export class LessonPipeline {
    const deadline=Date.now()+15000;
    while(this.running?.job===job){if(Date.now()>deadline)throw fail(409,'ai_stop_pending','Процесс ещё останавливается. Дождитесь остановки и повторите продолжение.');await new Promise(resolve=>setTimeout(resolve,50));}
   }
-  // Подтверждённый этап используется повторно только при точном совпадении байтов.
-  for(const done of job.completed){const data=await fs.readFile(path.join(job.dir,done.file)).catch(()=>null);if(!data||sha(data)!==done.sha256)throw fail(409,'stage_changed','Артефакт завершённого этапа изменён. Нужна новая проверка перед продолжением.');}
+  // Редактор v2 может править урок, даже если затем прервётся или отклонит его.
+  // Такой результат нельзя считать проверенным: снимаем авторский checkpoint
+  // и заново выполняем независимое ревью. Остальные входы остаются неизменными.
+  let changedAuthor=false;
+  for(const done of job.completed){
+   const data=await fs.readFile(path.join(job.dir,done.file)).catch(()=>null);
+   if(data&&sha(data)===done.sha256)continue;
+   if(data&&job.pipelineVersion===2&&job.stagePlan?.[job.stage]?.key==='review'&&done.stage==='author'&&done.file===job.title+'.lesson.json'){changedAuthor=true;continue;}
+   throw fail(409,'stage_changed','Артефакт завершённого этапа изменён. Нужна новая проверка перед продолжением.');
+  }
+  if(changedAuthor){
+   job.completed=job.completed.filter(done=>!['author','review'].includes(done.stage));
+   await this.event(job,{event:'stage_invalidated',stage:'author',reason:'lesson_changed_before_review_retry',nextStage:'review'});
+   await this.persist(job);
+  }
   job.aiConfig={...config,cliVersion:runtime.version};
   job.runtime=runtime.version;
   if(changing){
@@ -150,7 +164,7 @@ export class LessonPipeline {
     job.message=job.repairStage===key?`Исправление результата по технической проверке: ${role}`:`Выполняется: ${role}`;job.currentStage=key;job.stageStartedAt=new Date().toISOString();delete job.stageFinishedAt;delete job.finishedAt;job.lastActivityAt=job.stageStartedAt;job.currentAction='Запускает агента этапа';job.activityCount=0;
     await this.persist(job);await this.event(job,{event:'stage_started',role,stage:key,ai:publicAISelection(job.aiConfig)});
     let sourceInput=null;
-    if(key==='source'){this.activity(job,'Подготавливает выбранные страницы учебника');sourceInput=await this.prepareSource({repo:this.repo,dir:job.dir,brief,onSpawn:child=>{this.running.child=child;},onActivity:action=>this.activity(job,action),isCancelled:()=>job.cancelled});}
+    if(key==='source'){this.activity(job,'Подготавливает выбранные страницы учебника');sourceInput=await this.prepareSource({repo:this.repo,dir:job.dir,brief,onSpawn:child=>{this.running.child=child;},onUsage:usage=>{(job.usage??=[]).push({...usage,stage:key,model:job.aiConfig?.model??null,runtime:job.aiConfig?.runtime??'codex',at:new Date().toISOString()});void this.persist(job).catch(()=>{});},onActivity:action=>this.activity(job,action),isCancelled:()=>job.cancelled});}
     let reuseSource=false;
     if(key==='source'&&['source_quote','source_ocr_correction','source_visual_required','source_method','source_visual_claim','source_ocr_languages','source_bibliography'].includes(previousError)){
      try{const saved=JSON.parse(await fs.readFile(path.join(job.dir,file),'utf8'));reuseSource=['ready','ready_unverified'].includes(saved.sourceStatus)&&!sourceArtifactErrors(saved,sourceInput,brief).length;}catch{}
