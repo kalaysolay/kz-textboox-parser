@@ -10,6 +10,10 @@ import {progressSnapshot} from '../generation-progress.mjs';
 import {renderProgress} from '../public/generation-progress-ui.js';
 import {hasOpenReviewIssues} from '../review.mjs';
 import {sourceTextView} from '../fast-pipeline.mjs';
+import {applyRevision} from '../lesson-revision.mjs';
+import {validateLesson} from '../core.mjs';
+import {EventEmitter} from 'node:events';
+import {PassThrough} from 'node:stream';
 
 const pair=x=>({ru:x,kk:x}),sha=b=>createHash('sha256').update(b).digest('hex');
 async function fixture(t,{externalSources=0,rejectFirst=false,interruptReview=false,missingText=false,omitReviewHash=false,minorEdit=false}={}){
@@ -21,7 +25,8 @@ async function fixture(t,{externalSources=0,rejectFirst=false,interruptReview=fa
   if(key==='author'||key==='review')assert.match(prompt,/каждый абзац — отдельный block/iu);
   const pack=JSON.parse(await fs.readFile(path.join(dir,'01-Источник учебника.json'),'utf8'));let data,file;
   if(key==='research'){data=[];file='Дополнительные источники.json';}
-  if(key==='author'){file=job.title+'.lesson.json';data={schemaVersion:2,id:job.lessonId,revision:job.attempt+1,status:'draft',grade:5,subject:pair('История'),title:pair(job.title),summary:pair('Описание'),objectives:pair(['Цель']),estimatedMinutes:5,sources:[pack.source],assets:[],blocks:[{id:'q',type:'question',origin:'adaptation',sourceRefs:['textbook'],sourceTaskId:pack.textbookTasks[0]?.id??null,sourcePages:[36],answerBasis:'Колесницы использовали для передвижения',content:pair('Для чего использовали колесницы?'),answer:pair('Для передвижения и военных действий.')}]};}
+  if(key==='author'&&job.attempt){assert.match(prompt,/адресную доработку/);assert.doesNotMatch(prompt,/Шаблон структуры/);file='Правки.json';data={replace:[{id:'q',type:'question',origin:'adaptation',sourceRefs:['textbook'],sourceTaskId:'T42',sourcePages:[36],answerBasis:'Колесницы использовали для передвижения',content:pair('Для чего использовали колесницы?'),answer:pair('Колесницы служили для передвижения и военных действий.')}]};}
+  else if(key==='author'){file=job.title+'.lesson.json';data={schemaVersion:2,id:job.lessonId,revision:job.attempt+1,status:'draft',grade:5,subject:pair('История'),title:pair(job.title),summary:pair('Описание'),objectives:pair(['Цель']),estimatedMinutes:5,sources:[pack.source],assets:[],blocks:[{id:'q',type:'question',origin:'adaptation',sourceRefs:['textbook'],sourceTaskId:pack.textbookTasks[0]?.id??null,sourcePages:[36],answerBasis:'Колесницы использовали для передвижения',content:pair('Для чего использовали колесницы?'),answer:pair('Для передвижения и военных действий.')}]};}
   if(key==='review'){reviews++;const before=await fs.readFile(path.join(dir,job.title+'.lesson.json'));if(minorEdit){const edited=JSON.parse(before);edited.summary=pair('Уточнённое описание');await fs.writeFile(path.join(dir,job.title+'.lesson.json'),JSON.stringify(edited));}if(interruptReview&&reviews===1)throw Object.assign(Error('temporary'),{status:503,code:'ai_limit'});file='04-Ревью.json';data={lessonSha256:sha(await fs.readFile(path.join(dir,job.title+'.lesson.json'))),verdict:rejectFirst&&reviews===1?'needs_rework':'ready_for_preview',issues:rejectFirst&&reviews===1?[{severity:'major',status:'open',blockId:'q',message:'Ответ не подтверждён учебником'}]:[],questionChecks:[{blockId:'q',sourceTaskId:'T42',answerSupported:true}],factChecks:[{supported:true}]};}
   if(key==='review'&&omitReviewHash)delete data.lessonSha256;
   if(key==='review'&&minorEdit)data.lessonSha256=prompt.match(/[a-f0-9]{64}/)[0];
@@ -158,4 +163,80 @@ test('changed review candidate never bypasses changed source protection or missi
 test('fixed checks can be closed explicitly but explanatory notes alone never close a failed check',()=>{
  for(const status of ['fixed','closed','accepted'])assert.equal(hasOpenReviewIssues({factChecks:[{supported:false,status}],questionChecks:[{answerSupported:false,status}]}),false);
  assert.equal(hasOpenReviewIssues({factChecks:[{supported:false,notes:'Удалено из урока'}]}),true);
+});
+
+const callout=text=>({id:'note',type:'callout',tone:'summary',origin:'adaptation',sourceRefs:['textbook'],content:pair(text)});
+
+test('revision changes only the patched blocks, keeps the rest identical and re-reviews the whole lesson',async t=>{
+ const f=await fixture(t,{rejectFirst:true}),execute=f.pipeline.execute,prompts=[];let before;
+ f.pipeline.execute=async args=>{
+  prompts.push([args.key,args.prompt]);await execute(args);
+  const file=path.join(args.dir,args.job.title+'.lesson.json');
+  if(args.key==='author'&&!args.job.attempt){const doc=JSON.parse(await fs.readFile(file,'utf8'));doc.blocks.unshift(callout('Вывод'));await fs.writeFile(file,JSON.stringify(doc));before=doc;}
+  // Прямую правку урока автором сервер не принимает: источник истины — Правки.json.
+  if(args.key==='author'&&args.job.attempt)await fs.writeFile(file,'{}');
+ };
+ await f.start();const j=await f.settled();assert.equal(j.status,'completed');
+ const state=f.pipeline.jobs.get(j.id),doc=JSON.parse(await fs.readFile(path.join(state.dir,state.title+'.lesson.json'),'utf8'));
+ assert.equal(doc.revision,2);assert.deepEqual(doc.blocks[0],before.blocks[0]);assert.notDeepEqual(doc.blocks[1],before.blocks[1]);
+ assert.deepEqual(doc.title,before.title);assert.deepEqual(doc.sources,before.sources);
+ assert.deepEqual(f.calls,['author','review','author','review']);assert.match(prompts.at(-1)[1],/изменённые или новые блоки: q\./);assert.doesNotMatch(prompts.at(-1)[1],/Исправь адресные замечания/);
+ assert.match(await fs.readFile(path.join(state.dir,'Журнал.jsonl'),'utf8'),/revision_applied/);
+});
+
+test('an invalid patch leaves the reviewed lesson untouched and asks to fix only the patch',async t=>{
+ const f=await fixture(t,{rejectFirst:true}),execute=f.pipeline.execute,seen=[];let reviewed;
+ f.pipeline.execute=async args=>{
+  await execute(args);
+  if(args.key!=='author'||!args.job.attempt)return;
+  const file=path.join(args.dir,args.job.title+'.lesson.json'),patch=path.join(args.dir,'Правки.json');seen.push(args.prompt);
+  if(seen.length===1){reviewed=JSON.parse(await fs.readFile(file,'utf8'));await fs.writeFile(patch,JSON.stringify({replace:[{...callout('Текст'),id:'q',tone:'note'}]}));}
+  else assert.deepEqual(JSON.parse(await fs.readFile(file,'utf8')),reviewed);
+ };
+ await f.start();const j=await f.settled();assert.equal(j.status,'completed');assert.equal(seen.length,2);
+ assert.doesNotMatch(seen[0],/не прошёл техническую проверку/);assert.match(seen[1],/Техническая проверка\.json[^]*Правки\.json/);
+});
+
+test('a technical retry of the first draft tells the author what to fix',async t=>{
+ const f=await fixture(t),execute=f.pipeline.execute,prompts=[];
+ f.pipeline.execute=async args=>{await execute(args);if(args.key==='author'){prompts.push(args.prompt);if(prompts.length===1)await fs.writeFile(path.join(args.dir,args.job.title+'.lesson.json'),'broken');}};
+ await f.start();assert.equal((await f.settled()).status,'completed');assert.match(prompts[1],/Техническая проверка\.json/);
+});
+
+test('patch operations keep order, protect the textbook and reject unknown targets',()=>{
+ const block=id=>({id}),base={revision:1,status:'draft',title:pair('Т'),sources:[{id:'textbook',type:'textbook'},{id:'web',type:'web'}],blocks:[block('a'),block('b'),block('c')]};
+ const ok=applyRevision(base,{insert:[{after:'a',block:block('x')},{after:'a',block:block('y')},{after:null,block:block('z')}],remove:['c'],metadata:{title:pair('Новое')},removeSources:['web']});
+ assert.deepEqual(ok.doc.blocks.map(b=>b.id),['z','a','x','y','b']);assert.equal(ok.doc.revision,2);assert.deepEqual(ok.doc.sources.map(s=>s.id),['textbook']);assert.equal(base.blocks.length,3);
+ assert.deepEqual(applyRevision(base,{}).doc.blocks,base.blocks);
+ for(const patch of [[],{blocks:[]},{replace:[block('q')]},{remove:['q']},{insert:[{after:'q',block:block('n')}]},{insert:[{block:block('a')}]},{metadata:{id:'other'}},{removeSources:['textbook']}])assert.ok(applyRevision(base,patch).errors.length,JSON.stringify(patch));
+});
+
+test('the documented block format is accepted by the validator it describes',async()=>{
+ const format=await fs.readFile(new URL('../prompts/lesson-format.md',import.meta.url),'utf8');
+ const blocks=JSON.parse(format.match(/```json\r?\n([^]*?)```/)[1]);
+ const doc={schemaVersion:2,id:'example',revision:1,status:'draft',grade:5,title:pair('Т'),subject:pair('История'),summary:pair('О'),objectives:pair(['Ц']),estimatedMinutes:5,sources:[{id:'textbook',type:'textbook',title:'У',path:'book.json',sha256:'a'.repeat(64),pages:[1],usage:pair('М')}],assets:[],blocks};
+ assert.deepEqual(validateLesson(doc).errors,[]);
+});
+
+for(const runtime of ['codex','opencode'])test(`${runtime}: token usage of every fast stage is stored, including a failed one and its resume`,async t=>{
+ const f=await fixture(t),execute=f.pipeline.execute;let fail=true;
+ f.pipeline.config=async()=>({runtime,model:'fixture-model',executable:runtime,configSource:'file'});
+ f.pipeline.spawnRuntime=()=>{
+  const child=Object.assign(new EventEmitter(),{stdin:new PassThrough(),stdout:new PassThrough(),stderr:new PassThrough(),exitCode:null,killed:false,kill(){}});
+  const emit=event=>child.stdout.write(JSON.stringify(event)+'\n');
+  child.stdin.on('finish',()=>{void(async()=>{
+   const job=f.pipeline.running.job,key=job.currentStage;
+   emit(runtime==='codex'?{type:'turn.completed',usage:{input_tokens:100,cached_input_tokens:40,output_tokens:7}}:{type:'step_finish',part:{tokens:{input:60,output:5,reasoning:2,cache:{read:40,write:0}}}});
+   if(key==='review'&&fail){fail=false;emit({type:'error',error:{status:429}});}else await execute({job,key,dir:job.dir,prompt:'Дополнительные внешние источники — только казахстанские ресурсы evidenceNote зарубежный или непроверенный источник — major каждый абзац — отдельный block'});
+   child.stdout.end();child.exitCode=0;child.emit('close',0);
+  })().catch(error=>child.emit('error',error));});
+  return child;
+ };
+ f.pipeline.execute=f.pipeline.runStage.bind(f.pipeline);
+ await f.start();let j=await f.settled();assert.equal(j.errorCode,'ai_limit');assert.deepEqual(j.usage.map(u=>u.stage),['author','review']);
+ await f.pipeline.resume(j.id);j=await f.settled();assert.equal(j.status,'completed');
+ assert.deepEqual(j.usage.map(u=>u.stage),['author','review','review']);
+ assert.ok(j.usage.every(u=>u.input===100&&u.output===7&&u.cached===40&&u.runtime===runtime&&u.model==='fixture-model'));
+ await Promise.allSettled([...f.pipeline.writes.values()]);
+ assert.equal(JSON.parse(await fs.readFile(path.join(f.pipeline.jobsDir,j.id+'.json'),'utf8')).usage.length,3);
 });

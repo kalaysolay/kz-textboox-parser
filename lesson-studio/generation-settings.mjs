@@ -4,8 +4,14 @@ export const LENGTHS = {
  detailed: {label:'Подробная', targetWords:1000, maxWords:1300},
 };
 
-export function generationSettings(input={}) {
- const length=input.length??'compact', externalSources=Number(input.externalSources??1);
+// Поиск внешнего источника занимает отдельный запуск модели. По умолчанию он
+// включён только там, где казахстанские ресурсы дополняют учебник по существу;
+// в заказе выбор всегда можно изменить. Правила источников — prompts/external-sources.md.
+const SEARCH_BY_DEFAULT=new Set(['история казахстана','всемирная история']);
+export const defaultExternalSources=subjectRu=>SEARCH_BY_DEFAULT.has(String(subjectRu??'').normalize('NFC').trim().toLowerCase())?1:0;
+
+export function generationSettings(input={},externalDefault=0) {
+ const length=input.length??'compact', externalSources=Number(input.externalSources??externalDefault);
  if(!Object.hasOwn(LENGTHS,length)||![0,1].includes(externalSources)) {
   throw Object.assign(new Error('Выберите объём лекции и 0 или 1 дополнительный источник.'),{status:422,code:'generation_settings'});
  }

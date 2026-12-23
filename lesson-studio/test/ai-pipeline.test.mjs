@@ -31,7 +31,7 @@ async function fixture(t,runtime,{failResearch=false,changeAfterSource=false}={}
    if(role==='generator'){file=`${order.topicRu}.lesson.json`;data={schemaVersion:2,id:order.id,revision:1,status:'draft',grade:5,title:pair(order.topicRu),subject:pair('История'),summary:pair('Описание'),estimatedMinutes:5,objectives:pair(['Цель']),sources:[{id:'author',type:'authored',title:'Автор',usage:pair('Пример')}],assets:[],blocks:[{id:'intro',type:'paragraph',origin:'authored',sourceRefs:['author'],content:pair('Проверенный пример')} ]};}
    if(role==='reviewer'){file='04-Ревью.json';data={lessonSha256:digest(await fs.readFile(path.join(options.cwd,`${order.topicRu}.lesson.json`))),verdict:'ready_for_preview',issues:[]};}
    await fs.writeFile(path.join(options.cwd,file),JSON.stringify(data));
-   finish(0,{type:args[0]==='run'?'step_finish':'turn.completed'});
+   finish(0,args[0]==='run'?{type:'step_finish',part:{tokens:{input:10,output:2}}}:{type:'turn.completed',usage:{input_tokens:10,output_tokens:2}});
   })().catch(error=>child.emit('error',error));});
   return child;
  };
@@ -46,6 +46,7 @@ async function fixture(t,runtime,{failResearch=false,changeAfterSource=false}={}
 for(const runtime of ['codex','opencode'])test(`${runtime}: all five stages use the pinned model despite changes to the config`,async t=>{
  const f=await fixture(t,runtime,{changeAfterSource:true}),started=await f.start(),done=await f.settled();
  assert.equal(done.status,'completed');assert.equal(done.ai.runtime,runtime);assert.equal(done.ai.model,f.selection.model);
+ assert.deepEqual(done.usage.map(u=>[u.stage,u.input,u.output]),['source','research','plan','author','review'].map(stage=>[stage,10,2]));
  assert.deepEqual(f.calls.map(c=>c.role),['parser','researcher','planner','generator','reviewer']);
  for(const call of f.calls){assert.equal(call.executable,f.selection.executable);assert.equal(call.args[call.args.indexOf('--model')+1],f.selection.model);}
  const job=f.pipeline.jobs.get(started.id),order=JSON.parse(await fs.readFile(path.join(job.dir,'00-Заказ.json'),'utf8'));

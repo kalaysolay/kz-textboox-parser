@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {defaultExternalSources} from './generation-settings.mjs';
 
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const clean=s=>typeof s==='string'?s.trim():'';
@@ -58,7 +59,7 @@ export async function textbookCatalog({repo,lessonsRoot}){
   const topics=textbookTopics(doc),version=Number(String(doc.source.version??file.match(/_v(\d+)\.json$/i)?.[1]??0).replace(/^v/i,''))||0;
   const title=clean(doc.metadata.title)||clean(doc.source.file_name)||path.basename(file,'.json');
   const parsedAvailable=topics.some(t=>t.textAvailable);
-  books.push({id:digest(file).slice(0,24),title,part:doc.metadata.part??null,authors:Array.isArray(doc.metadata.authors)?doc.metadata.authors:[],subjectRu,subjectKk:subjectNames[subjectRu]??'',grade,parsedTextbookPath:file,pdfTextbookPath:pdf,sourceFileName:pdf?path.basename(pdf):clean(doc.source.file_name),status:pdf?'available':parsedAvailable?'parsed_available':'source_missing',topics,version,qualityNote:clean(doc.source.quality_report?.note),warnings:pdf?[]:[parsedAvailable?'PDF не найден; доступны темы с готовым текстом JSON.':'Исходный PDF и готовый текст разделов не найдены.']});
+  books.push({id:digest(file).slice(0,24),title,part:doc.metadata.part??null,authors:Array.isArray(doc.metadata.authors)?doc.metadata.authors:[],subjectRu,subjectKk:subjectNames[subjectRu]??'',externalSourcesDefault:defaultExternalSources(subjectRu),grade,parsedTextbookPath:file,pdfTextbookPath:pdf,sourceFileName:pdf?path.basename(pdf):clean(doc.source.file_name),status:pdf?'available':parsedAvailable?'parsed_available':'source_missing',topics,version,qualityNote:clean(doc.source.quality_report?.note),warnings:pdf?[]:[parsedAvailable?'PDF не найден; доступны темы с готовым текстом JSON.':'Исходный PDF и готовый текст разделов не найдены.']});
  }
  // Выбираем актуальную версию одного PDF, но разные части/учебники не объединяем.
  const latest=new Map();

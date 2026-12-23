@@ -6,7 +6,7 @@ import {validateLesson} from './core.mjs';
 import {hasOpenReviewIssues} from './review.mjs';
 import {researchSources,canReuseResearch} from './research-artifact.mjs';
 import {textbookCatalog} from './book-catalog.mjs';
-import {generationSettings,settingsPrompt,lessonBudget} from './generation-settings.mjs';
+import {generationSettings,defaultExternalSources,settingsPrompt,lessonBudget} from './generation-settings.mjs';
 import {progressSnapshot} from './generation-progress.mjs';
 import {loadAIConfig,loadAIPresets,legacyAIConfig,publicAISelection,orderAIConfig,runtimeExecutable} from './ai-config.mjs';
 import {probeAI,runAIStage,stopAIProcess} from './ai-runtime.mjs';
@@ -61,11 +61,11 @@ export class LessonPipeline {
  async start(input){
   if(this.running||this.starting)throw fail(409,'pipeline_busy','Уже выполняется генерация. Дождитесь завершения или остановите её.');
   this.starting=true;try{
-  const agentSettings=generationSettings(input);
   const book=(await this.books()).find(b=>b.id===input.bookId),name=s=>String(s??'').normalize('NFC').trim().toLocaleLowerCase('ru');
   const matches=(book?.topics??[]).filter(t=>[t.title,t.titleRu,t.titleKk].some(title=>title&&name(title)===name(input.topicRu)));
   const selectedTopic=input.topicId?book?.topics?.find(t=>t.id===input.topicId):matches.length===1?matches[0]:null;
   if(input.topicId&&!selectedTopic)throw fail(422,'topic_missing','Тема больше не найдена в выбранном учебнике. Обновите список.');
+  const agentSettings=generationSettings(input,defaultExternalSources(book?.subjectRu));
   const title=safeName(input.topicRu||selectedTopic?.title),subjectKk=String(book?.subjectKk||input.subjectKk||'').trim();
   if(!book||title.length<3||title.length>130||!subjectKk)throw fail(422,'generation_order','Выберите учебник и тему. Для неизвестного предмета укажите название на казахском.');
   if(!book.pdfTextbookPath&&!selectedTopic?.textAvailable)throw fail(422,'source_missing','Нет готового текста раздела и исходного PDF. Выберите подготовленную тему или привяжите PDF.');
@@ -164,7 +164,7 @@ export class LessonPipeline {
     job.message=job.repairStage===key?`Исправление результата по технической проверке: ${role}`:`Выполняется: ${role}`;job.currentStage=key;job.stageStartedAt=new Date().toISOString();delete job.stageFinishedAt;delete job.finishedAt;job.lastActivityAt=job.stageStartedAt;job.currentAction='Запускает агента этапа';job.activityCount=0;
     await this.persist(job);await this.event(job,{event:'stage_started',role,stage:key,ai:publicAISelection(job.aiConfig)});
     let sourceInput=null;
-    if(key==='source'){this.activity(job,'Подготавливает выбранные страницы учебника');sourceInput=await this.prepareSource({repo:this.repo,dir:job.dir,brief,onSpawn:child=>{this.running.child=child;},onUsage:usage=>{(job.usage??=[]).push({...usage,stage:key,model:job.aiConfig?.model??null,runtime:job.aiConfig?.runtime??'codex',at:new Date().toISOString()});void this.persist(job).catch(()=>{});},onActivity:action=>this.activity(job,action),isCancelled:()=>job.cancelled});}
+    if(key==='source'){this.activity(job,'Подготавливает выбранные страницы учебника');sourceInput=await this.prepareSource({repo:this.repo,dir:job.dir,brief,onSpawn:child=>{this.running.child=child;},onActivity:action=>this.activity(job,action),isCancelled:()=>job.cancelled});}
     let reuseSource=false;
     if(key==='source'&&['source_quote','source_ocr_correction','source_visual_required','source_method','source_visual_claim','source_ocr_languages','source_bibliography'].includes(previousError)){
      try{const saved=JSON.parse(await fs.readFile(path.join(job.dir,file),'utf8'));reuseSource=['ready','ready_unverified'].includes(saved.sourceStatus)&&!sourceArtifactErrors(saved,sourceInput,brief).length;}catch{}
@@ -214,5 +214,7 @@ export class LessonPipeline {
  }
  async event(job,entry){const data=JSON.stringify({timestamp:new Date().toISOString(),actor:'lesson-studio-pipeline',...entry})+'\n';const queued=(this.events.get(job.id)??Promise.resolve()).catch(()=>{}).then(()=>fs.appendFile(path.join(job.dir,'Журнал.jsonl'),data));this.events.set(job.id,queued);try{await queued;}finally{if(this.events.get(job.id)===queued)this.events.delete(job.id);}}
  async close(){if(this.running)await this.stop(this.running.job.id);}
- runStage({job,key,prompt,dir,externalSources}){return runAIStage({config:job.aiConfig??legacyAIConfig(),repo:this.repo,key,prompt,dir,externalSources,preparedOnly:job.pipelineVersion===2&&['author','review'].includes(key),spawnProcess:this.spawnRuntime,onSpawn:child=>{this.running.child=child;},onActivity:action=>this.activity(job,action)});}
+ runStage({job,key,prompt,dir,externalSources}){return runAIStage({config:job.aiConfig??legacyAIConfig(),repo:this.repo,key,prompt,dir,externalSources,preparedOnly:job.pipelineVersion===2&&['author','review'].includes(key),spawnProcess:this.spawnRuntime,onSpawn:child=>{this.running.child=child;},onActivity:action=>this.activity(job,action),onUsage:usage=>this.recordUsage(job,key,usage)});}
+ // Расход пишется по каждому ответу модели, в том числе перед сбоем этапа.
+ recordUsage(job,stage,usage){(job.usage??=[]).push({...usage,stage,model:job.aiConfig?.model??null,runtime:job.aiConfig?.runtime??'codex',at:new Date().toISOString()});void this.persist(job).catch(()=>{});}
 }

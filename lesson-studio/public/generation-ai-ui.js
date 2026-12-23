@@ -44,3 +44,8 @@ export function bindAIPresets({form,presets,onChange=()=>{}}){
  });
  for(const name of ['aiRuntime','aiModel','aiReasoningEffort'])for(const event of ['input','change'])form.elements[name].addEventListener(event,sync);
 }
+// Личный выбор по предмету важнее умолчания каталога.
+export function sourceChoice(book,saved={}){
+ const own=String(saved.sourcesBySubject?.[book?.subjectRu]??'');
+ return ['0','1'].includes(own)?own:String(book?.externalSourcesDefault??0);
+}
