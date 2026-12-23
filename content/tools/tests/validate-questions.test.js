@@ -88,3 +88,14 @@ test('CLI exit code reflects errors', (t) => {
   assert.equal(spawnSync(process.execPath, [cli, run('ok-20260101-0000')]).status, 0);
   assert.equal(spawnSync(process.execPath, [cli, run('bad-20260102-0000')]).status, 1);
 });
+
+test('слово «ошибка» во вводной не переворачивает смысл вопроса', (t) => {
+  const run = makeRuns(t, {
+    a: [question({ bodyRu: 'Айгуль допустила ошибку: $2+2=5$. Какое равенство верно?', options: [option('A', '2+2=4', true), option('B', '2+2=6')] })],
+    b: [question({ bodyRu: 'В каком равенстве допущена ошибка?', options: [option('A', '2+2=5', true), option('B', '2+2=4')] })],
+  });
+  for (const name of ['a', 'b']) {
+    const found = codes(validateRun(run(name)).issues ?? validateRun(run(name)));
+    assert.ok(!found.includes('answer_key_wrong') && !found.includes('second_correct_option'), `${name}: ${found}`);
+  }
+});

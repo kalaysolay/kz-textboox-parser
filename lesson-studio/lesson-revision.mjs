@@ -24,6 +24,7 @@ export function applyRevision(base,patch){
  for(const item of patch.insert??[]){
   const block=item?.block,after=item?.after??null;
   if(!object(block)||typeof block.id!=='string'||index(block.id)>=0){add('insert требует новый блок с уникальным id.',block?.id);continue;}
+  if(item.after===undefined){add('insert требует поле after: id блока или null для начала урока.',block.id);continue;}
   const anchor=tail.get(after)??after,at=anchor===null?-1:index(anchor);
   if(anchor!==null&&at<0){add('insert.after ссылается на отсутствующий блок.',block.id);continue;}
   doc.blocks.splice(at+1,0,block);tail.set(after,block.id);inserted.push(block.id);

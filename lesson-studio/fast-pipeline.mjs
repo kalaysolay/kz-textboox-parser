@@ -114,6 +114,9 @@ export async function runFastPipeline(pipeline,job){
     pipeline.activity(job,'Использует сохранённые дополнительные источники');
     await pipeline.event(job,{event:'research_reused',stage:key,reason:'format_rechecked'});
    }else {
+    // Копия проверенного урока переживает принудительное завершение сервера посреди правки.
+    const backup=path.join(job.dir,'.урок-до-правки.bak'),saved=await fs.readFile(backup).catch(()=>null);
+    if(saved){await fs.writeFile(path.join(job.dir,job.title+'.lesson.json'),saved);await fs.rm(backup);}
     base=key==='author'?await revisionBase(job):null;
     if(base&&job.repairStage!=='revision')await fs.rm(path.join(job.dir,patchFile),{force:true});
     if(key==='review')await validation(job,brief);
@@ -125,8 +128,9 @@ export async function runFastPipeline(pipeline,job){
     }
     const lessonFile=path.join(job.dir,job.title+'.lesson.json'),reviewed=base?await fs.readFile(lessonFile):null;
     // Прямые правки автора не принимаются, даже если этап прервался.
+    if(reviewed)await fs.writeFile(backup,reviewed);
     try{await pipeline.execute({job,key,prompt:await prompt(job,key,brief,pack,reviewInputSha,!!base),dir:job.dir,externalSources:brief.agentSettings.externalSources});}
-    finally{if(reviewed)await fs.writeFile(lessonFile,reviewed);}
+    finally{if(reviewed){await fs.writeFile(lessonFile,reviewed);await fs.rm(backup,{force:true});}}
    }
    if(job.cancelled)break;
    if(base){

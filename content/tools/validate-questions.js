@@ -285,7 +285,7 @@ function checkExplanation(q, name, text, report) {
   }
 }
 
-const NEGATIVE_STEM = /неверн|не является верн|не верн|ошибочн|ошибк|ложн|неправильн(о|ое|ые|ая) (равенств|неравенств|запис|утвержд)/i;
+const NEGATIVE_STEM = /неверн|не является верн|не верн|ошибочн|(содерж[а-яё]*|допущен[а-яё]*|есть|где|найд[а-яё]*|(?<![а-яё])с) ошибк|ошибк[а-яё]* (допущен[а-яё]*|есть)(?![а-яё])|ложн|неправильн(о|ое|ые|ая) (равенств|неравенств|запис|утвержд)/i;
 const POSITIVE_STEM = /верн|истинн|правильн/i;
 // Здесь критерий не «запись истинна», а «запись отвечает на вопрос»: верное, но постороннее равенство — законный дистрактор
 const PURPOSE_STEM = /показыва|наход|свойств|способ|несократим|перев[оеё]д|соответств|по правилу|(?<![а-яё])для(?![а-яё])/i;
@@ -299,8 +299,10 @@ function checkMath(q, report) {
 
   // 1. Варианты-(не)равенства
   const truths = options.map((o) => relationTruth(o.textRu));
-  const negative = NEGATIVE_STEM.test(body);
-  const positive = !negative && POSITIVE_STEM.test(body);
+  // Полярность задаёт сам вопрос, а не вводная («Айгуль допустила ошибку… Какое равенство верно?»)
+  const asked = body.replace(/\$[^$]*\$/g, ' ').split(/[.?!:]+/).filter((s) => NEGATIVE_STEM.test(s) || POSITIVE_STEM.test(s)).pop() ?? '';
+  const negative = NEGATIVE_STEM.test(asked);
+  const positive = !negative && POSITIVE_STEM.test(asked);
   options.forEach((o, i) => {
     if (truths[i] === null) return;
     if (positive || negative) {
