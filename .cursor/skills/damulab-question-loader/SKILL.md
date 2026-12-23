@@ -28,17 +28,20 @@ description: >-
 1. Убедись, что ревьюер отдал `05-questions.final.json` с `verdict: ready_for_import`
    (чеклист скилла [damulab-question-seed](../damulab-question-seed/SKILL.md) и
    [damulab-question-reviewer](../damulab-question-reviewer/SKILL.md)).
-2. В админке найди `subjectId`, `gradeId` и `topicId` для `meta.subjectTitleRu` /
+2. **Обязательно** перед импортом: `node content/tools/validate-questions.js content/runs/<прогон>`
+   должен дать 0 ошибок. Пачки из [_import-index.json](../../../content/runs/_import-index.json)
+   (`superseded`) не импортируй.
+3. В админке найди `subjectId`, `gradeId` и `topicId` для `meta.subjectTitleRu` /
    `meta.gradeNo` / `meta.topicCode` (или `topicTitleRu`). Тему **не создавай** из пачки —
    если темы нет, сначала оглавление (`POST /api/admin/topics/import` или ручное заведение).
-3. Собери payload `QuestionImportRequest`: у каждой строки — `subjectId`, `topicIds`,
+4. Собери payload `QuestionImportRequest`: у каждой строки — `subjectId`, `topicIds`,
    `gradeIds` плюс поля вопроса из `05` (`type`, `difficulty`, `bodyRu`/`bodyKk`, `source`,
    `options` / `fillAnswers`, …). Статус строк обычно `NEEDS_REVIEW`.
-4. Импорт через существующий UI или API:
+5. Импорт через существующий UI или API:
    - страница `/admin/questions/import` (вставить JSON payload);
    - либо `POST /api/admin/question-imports` (роль ADMIN, с CSRF как у остальной админки);
    - Excel: `/admin/questions/import/excel` или `POST /api/admin/question-imports/excel`.
-5. Проверь в банке, что вопросы пришли в `needs_review` и выглядят корректно.
+6. Проверь в банке, что вопросы пришли в `needs_review` и выглядят корректно.
 
 Опционально сохрани машинозависимый payload в
 `content/runs/<прогон>/.local/06-import-payload.json` (папка в `.gitignore`) — это удобная
@@ -47,9 +50,8 @@ description: >-
 ## Что остаётся без DB id
 
 `05-questions.final.json` коммитится как есть: только названия и коды в `meta`.
-Резолв id — на стороне человека/админки при импорте. Детерминированный валидатор контракта
-и авто-резолв **не** живут в Spring; при необходимости их можно позже вынести в отдельный
-репозиторий или скрипт вне приложения.
+Резолв id — на стороне человека/админки при импорте. Валидатор контракта — скрипт
+`content/tools/validate-questions.js` этого репо; он и авто-резолв id **не** живут в Spring.
 
 ## Картинки (`06`)
 

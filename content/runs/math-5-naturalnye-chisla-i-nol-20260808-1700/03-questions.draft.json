@@ -213,7 +213,7 @@
         { "label": "A", "textRu": "$43060$", "textKk": "$43060$", "correct": false },
         { "label": "B", "textRu": "$430\\,060$", "textKk": "$430\\,060$", "correct": true },
         { "label": "C", "textRu": "$430\\,600$", "textKk": "$430\\,600$", "correct": false },
-        { "label": "D", "textRu": "$43\\,060$", "textKk": "$43\\,060$", "correct": false }
+        { "label": "D", "textRu": "$403\\,060$", "textKk": "$403\\,060$", "correct": false }
       ],
       "fillAnswers": [],
       "sourceRuleIds": ["PDF_p6_1"]

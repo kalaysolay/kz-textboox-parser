@@ -1,0 +1,8 @@
+{
+  "comment": "Пачки, заменённые более новым прогоном той же темы. Не импортировать. Файлы не удаляются. Читает content/tools/validate-questions.js.",
+  "superseded": {
+    "math-5-perevod-des-i-obykn-drobi-20260804-1752": "math-5-perevod-des-i-obykn-drobi-20260808-0230",
+    "math-5-umnozhenie-des-drobi-na-nat-chislo-20260804-1400": "math-5-umnozhenie-des-drobi-na-nat-chislo-20260808-0400",
+    "math-5-ugol-gradusnaya-mera-20260805-0019": "math-5-ugol-gradusnaya-mera-20260808-1230"
+  }
+}

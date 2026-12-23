@@ -254,8 +254,8 @@
         },
         {
           "label": "D",
-          "textRu": "5,73 < 5,790",
-          "textKk": "5,73 < 5,790",
+          "textRu": "5,73 < 5,690",
+          "textKk": "5,73 < 5,690",
           "correct": false
         }
       ],
@@ -576,8 +576,8 @@
         },
         {
           "label": "D",
-          "textRu": "5,200",
-          "textKk": "5,200",
+          "textRu": "0,52",
+          "textKk": "0,52",
           "correct": false
         }
       ],

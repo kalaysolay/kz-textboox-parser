@@ -4,8 +4,8 @@
   "reviewedAt": "2026-08-08T18:10:00+05:00",
   "summary": {
     "total": 30,
-    "accepted": 30,
-    "fixed": 0,
+    "accepted": 29,
+    "fixed": 1,
     "rejected": 0,
     "rejectRate": 0
   },
@@ -93,12 +93,12 @@
     },
     {
       "localId": "q10",
-      "status": "accepted",
+      "status": "fixed",
       "solvedAnswer": "B — 430060",
       "keyAnswer": "B — $430\\,060$",
       "matchesKey": true,
       "issues": [],
-      "fixApplied": null
+      "fixApplied": "Правка после ревью по валидатору: вариант D совпадал с A → 403 060"
     },
     {
       "localId": "q11",

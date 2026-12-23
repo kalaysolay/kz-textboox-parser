@@ -57,6 +57,25 @@ node content/tools/read-textbook-pages.js --parsed ... --detect-offset --out tmp
 Автотесты: `node --test content/tools/tests/textbook.test.js`.
 Менеджер зависимостей — pnpm, lockfile — `pnpm-lock.yaml`.
 
+## validate-questions.js
+
+Детерминированная проверка пачки вопросов (без зависимостей). Обязательна перед `ready_for_import`.
+
+```text
+node content/tools/validate-questions.js content/runs/<run>   # одна пачка (05)
+node content/tools/validate-questions.js --all                # все пачки
+node content/tools/validate-questions.js content/runs/<run> --draft   # черновик 03
+```
+
+**Ошибки** (код выхода 1): схема и ключи SCQ/MCQ/FILL_IN, id БД, паритет RU/KK, потерянные числа
+и битый LaTeX, смешение алфавитов, дословные дубли, ложный ключ или второй верный вариант там,
+где это вычислимо. **Предупреждения**: повтор условия, лимит `questionForm`, ложные записи в
+объяснениях. Заменённые пачки перечислены в `content/runs/_import-index.json`.
+
+Арифметика точная (BigInt-дроби), но проверяется только машиночитаемое: (не)равенства в
+вариантах, «Вычислите: $…$», «равна N», пропуски внутри формул. Текстовые задачи, геометрия
+и вопросы «какое равенство показывает способ» на второй верный вариант не проверяются.
+
 ## render-illustration-svg.js
 
 CLI для роли `damulab-question-illustrator`.
