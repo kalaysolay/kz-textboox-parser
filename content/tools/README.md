@@ -96,8 +96,28 @@ CLI для роли `damulab-question-illustrator`.
 Читает scene-spec JSON (`kind` + параметры) и пишет SVG; с `--png` дополнительно PNG
 через `@resvg/resvg-js` (зависимости устанавливаются командой выше).
 
-Первая волна `kind`: `coordinate_ray`, `number_line_decimals`, `angle`, `set_venn`,
-`set_euler`, `bar_chart`, `polygon`.
+`kind`: `coordinate_ray`, `number_line_decimals`, `angle`, `set_venn`, `set_euler`,
+`bar_chart`, `polygon`, `parallelepiped`, `net_parallelepiped`, `circle`, `sector`,
+`pie_chart`, `table`, `line_chart`, `protractor`.
+
+### `circle`, `sector`, `pie_chart`, `table`, `line_chart`, `protractor`
+
+Проверка строгая: неизвестное поле, невозможная геометрия, подпись без свободного места или
+выход за холст — ошибка, файл не пишется. Углы в градусах против часовой стрелки от оси x
+(как в `angle`). Подписи до 24 символов. Общие поля: `width`, `height`, `caption`.
+`labelDx`/`labelDy` у подписываемого объекта — ручное смещение (без проверки наложений).
+
+| kind | Поля (`?` — необязательное) |
+|------|------|
+| `circle` | `cx? cy? radius? disk?`, `centerLabel?` (`O`), `showCenter?`; `points?: [{id, deg, t?, dot?, showLabel?}]` — `t` доля радиуса: `1` на окружности, `≤0.9` внутри, `≥1.1` снаружи; `segments?: [{from, to, label?, dashed?}]` — id точек или центра (радиус, диаметр, отрезок); `arcs?: [{from, to, label?}]` — против часовой |
+| `sector` | `sectors: [{fromDeg, toDeg, shade?, label?}]` — без пересечений, `toDeg > fromDeg`; `points?: [{id, deg}]`; `centerLabel?`, `showCircle?`, `cx? cy? radius?` |
+| `pie_chart` | `slices: [{label?, value}]` (2–6, по часовой от 12 ч); `total?` — сверка суммы; `showPercent?` (по умолчанию нет); `cx? cy? radius?` |
+| `table` | `rows: [[строка \| число \| null]]`; `headerRow? headerCol? cellWidth? cellHeight?`, `highlight?: [{row, col}]` |
+| `line_chart` | `categories: []`, `series: [{id?, values: []}]` (до 3, при нескольких `id` обязателен); `yMin? yMax? yStep? minorStep?`, `xLabel? yLabel?`, `showValues?` (без него значение обязано лежать на линии сетки) |
+| `protractor` | `rays?: [{deg, label?}]` (`deg` 0…180), `vertexLabel?`, `scales?: both\|inner\|outer`, `radius?` (≥180). Градусную меру вывести нельзя |
+
+Утечку ответа рендерер не распознаёт: `label`, `showValues`, `showPercent`, `highlight`,
+`shade` — на совести автора сцены.
 
 Для `angle` кроме простого режима (`degrees` + `armALabel`/`armCLabel`) поддержаны
 `rays[{label,deg}]`, `arcs[{fromDeg,toDeg,label?,radius?}]` и `points[{id,deg,t}]`.

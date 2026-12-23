@@ -81,9 +81,11 @@ node content/tools/render-illustration-svg.js --scene scene.json --out .../q01.s
 - Лекционные типы (смысловая / памятка / инфографика / декоративная) — **вне** этого
   пайплайна (будущие лекции).
 - `sceneKind` — из списка в 06-illustrations.md (`coordinate_ray`, `angle`, `set_venn`, …).
-  Первая волна рендерера: `coordinate_ray`, `number_line_decimals`, `angle`, `set_venn`,
-  `set_euler`, `bar_chart`, `polygon`. Нет kind в туле — `status: blocked` + запись в
-  `content/pipeline-gaps.md`, не «нарисуй что-нибудь».
+  Рендерер умеет всё из этого списка. Поля `circle`, `sector`, `pie_chart`, `table`,
+  `line_chart`, `protractor` — в [content/tools/README.md](../../../content/tools/README.md)
+  (читай только для этих kind). Ошибка рендера — исправь `scene`, не обходи другим kind.
+  Нет kind в туле — `status: blocked` + запись в `content/pipeline-gaps.md`,
+  не «нарисуй что-нибудь».
 
 ## Форматы файлов
 

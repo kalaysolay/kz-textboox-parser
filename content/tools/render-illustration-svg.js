@@ -10,11 +10,13 @@
  * Supported scene.kind:
  *   coordinate_ray | number_line_decimals | angle | set_venn | set_euler | bar_chart | polygon
  *   parallelepiped | net_parallelepiped
+ *   circle | sector | pie_chart | table | line_chart | protractor  (lib/illustration-shapes.js)
  */
 
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { createShapeRenderers } from "./lib/illustration-shapes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -1208,6 +1210,7 @@ const RENDERERS = {
   polygon: renderPolygon,
   parallelepiped: renderParallelepiped,
   net_parallelepiped: renderNetParallelepiped,
+  ...createShapeRenderers({ STYLE, text }),
 };
 
 async function maybeWritePng(svgPath, svgText) {

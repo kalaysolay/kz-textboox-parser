@@ -75,9 +75,9 @@
 | `width` / `height` | number | viewBox / пиксельный размер кадра |
 | `raster` | object \| null | `{ "path": "illustrations/q01.png", "format": "png" }` или `null` |
 
-Допустимые `sceneKind` (первая волна + запас под темы):
+Допустимые `sceneKind`:
 `coordinate_ray`, `number_line_decimals`, `set_euler`, `set_venn`, `angle`,
-`protractor`, `polygon`, `bar_chart`, `line_chart`, `pie_chart`, `table`,
+`protractor`, `polygon`, `bar_chart`, `line_chart`, `pie_chart`, `table`, `circle`, `sector`,
 `parallelepiped`, `net_parallelepiped`.
 
 Правила отбора слотов:
