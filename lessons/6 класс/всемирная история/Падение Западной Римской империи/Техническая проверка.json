@@ -1,0 +1,45 @@
+{
+  "stage": "author",
+  "errors": [
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "crisis-head"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "fall-head"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "def-callout"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "migration-head"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "huns-head"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "franks-head"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "example-callout"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "takeaway-callout"
+    }
+  ]
+}

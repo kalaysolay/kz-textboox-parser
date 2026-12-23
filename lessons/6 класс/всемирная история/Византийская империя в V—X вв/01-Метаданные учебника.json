@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "lessonId": "lesson-6-510b061eea",
+  "sourceStatus": "ready",
+  "inputMode": "parsed_json",
+  "source": {
+    "id": "textbook",
+    "type": "textbook",
+    "title": "Всемирная история (Средние века)",
+    "path": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\6 класс\\world_history_kokebayeva_parsed_v3.json",
+    "sha256": "d69aa6075f32121aba5071477980cac14fd5f091dd30ca3fe45a26703652b716",
+    "pages": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "bibliography": {
+      "title": "Всемирная история (Средние века)",
+      "subject": "Всемирная история",
+      "grade": 6,
+      "authors": [
+        "Г. К. Кокебаева",
+        "Р. С. Мырзабекова",
+        "Е. Т. Картабаева"
+      ],
+      "publisher": "Мектеп",
+      "publication_year": 2018,
+      "languages": [
+        "ru"
+      ],
+      "isbn": {
+        "print": "978-601-07-0955-3"
+      }
+    },
+    "usage": {
+      "ru": "Материал и задания выбранного раздела учебника",
+      "kk": "Оқулықтың таңдалған бөліміндегі материал мен тапсырмалар"
+    }
+  },
+  "topic": {
+    "id": "paragraph_3",
+    "title": "Византийская империя в V—X вв.",
+    "pageStart": 17,
+    "pageEnd": 20,
+    "pageEndEstimated": true
+  },
+  "textbookTasks": [
+    {
+      "id": "T_018",
+      "question": "Почему Восточная Римская империя смогла просуществовать до\nXV в.?",
+      "answerIfGiven": null,
+      "page": 17,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_019",
+      "question": "Почему большая часть школ в Византии принадлежала\nчастным лицам, а в Западной Европе церквям\nи монастырям?",
+      "answerIfGiven": null,
+      "page": 18,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_020",
+      "question": "Используя источники из хрестоматии, назовите причины восстания “Ника”.",
+      "answerIfGiven": null,
+      "page": 19,
+      "type": "written",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_021",
+      "question": "В чем суть реформы Юстиниана?",
+      "answerIfGiven": null,
+      "page": 20,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_022",
+      "question": "Используя дополнительные источники, выясните, было ли Византией направлено\nответное посольство тюркскому кагану Истеми.",
+      "answerIfGiven": null,
+      "page": 20,
+      "type": "written",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_023",
+      "question": "1. Как образовалась Восточная Римская империя?",
+      "answerIfGiven": null,
+      "page": 20,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_024",
+      "question": "2. Опишите Византийское общество и структуру ее государственной власти.",
+      "answerIfGiven": null,
+      "page": 20,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_025",
+      "question": "3. Какова была внешняя политическая ситуация Византийской империи?",
+      "answerIfGiven": null,
+      "page": 20,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_026",
+      "question": "4. В чем заключалась цель прибытия Тюркского посольства в Константинополь?",
+      "answerIfGiven": null,
+      "page": 20,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_027",
+      "question": "5. Охарактеризуйте значение реформ Юстиниана I.",
+      "answerIfGiven": null,
+      "page": 20,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "R_003",
+      "name": "Геральдика",
+      "formula": null,
+      "topic_ref": "paragraph_3",
+      "statement": "Историческая дисциплина, занимающаяся изучением гербов, называется\nгеральдикой.",
+      "source_page": 18,
+      "source_pages": [
+        18
+      ],
+      "source_block_refs": [
+        {
+          "pdf_page": 18,
+          "block_id": "p18.b13"
+        },
+        {
+          "pdf_page": 18,
+          "block_id": "p18.b14"
+        }
+      ],
+      "confidence": "high",
+      "needs_manual_check": false
+    },
+    {
+      "rule_id": "R_004",
+      "name": "Василевс",
+      "formula": null,
+      "topic_ref": "paragraph_3",
+      "statement": "Василевс — титул византийских императоров.",
+      "source_page": 18,
+      "source_pages": [
+        18
+      ],
+      "source_block_refs": [
+        {
+          "pdf_page": 18,
+          "block_id": "p18.b37"
+        }
+      ],
+      "confidence": "high",
+      "needs_manual_check": false
+    }
+  ],
+  "qualityNotes": [
+    {
+      "pdf_page": 17,
+      "note": "Таблица причин усиления Византии: OCR перемешивает четыре столбца; нужны PNG и реконструкция ячеек. Цветные блоки целей и ключевых слов распознаны неполно.",
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_17.png"
+    }
+  ],
+  "textStatus": {
+    "available": true,
+    "truncated": false,
+    "chars": 6385,
+    "source_pages": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "verified": false,
+    "reason": "",
+    "next_step": "Review source PNG for uncertain or critical content."
+  },
+  "visualSourceRefs": [
+    {
+      "pdf_page": 17,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_17.png",
+      "role": "source_page"
+    },
+    {
+      "pdf_page": 18,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_18.png",
+      "role": "source_page"
+    },
+    {
+      "pdf_page": 19,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_19.png",
+      "role": "source_page"
+    },
+    {
+      "pdf_page": 20,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_20.png",
+      "role": "source_page"
+    }
+  ],
+  "originalPdf": {
+    "path": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\6 класс\\Всемирная история Кокебаева Г. учебник для 6 класса.pdf",
+    "sha256FromMetadata": "115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e"
+  },
+  "limitations": [
+    "Текст взят из готового разбора без повторного OCR. Оцените замечания к качеству; не додумывайте неясные факты."
+  ]
+}

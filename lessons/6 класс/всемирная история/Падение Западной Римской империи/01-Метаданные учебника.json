@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "lessonId": "lesson-6-6ce906b77b",
+  "sourceStatus": "ready",
+  "inputMode": "parsed_json",
+  "source": {
+    "id": "textbook",
+    "type": "textbook",
+    "title": "Всемирная история (Средние века)",
+    "path": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\6 класс\\world_history_kokebayeva_parsed_v3.json",
+    "sha256": "d69aa6075f32121aba5071477980cac14fd5f091dd30ca3fe45a26703652b716",
+    "pages": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "bibliography": {
+      "title": "Всемирная история (Средние века)",
+      "subject": "Всемирная история",
+      "grade": 6,
+      "authors": [
+        "Г. К. Кокебаева",
+        "Р. С. Мырзабекова",
+        "Е. Т. Картабаева"
+      ],
+      "publisher": "Мектеп",
+      "publication_year": 2018,
+      "languages": [
+        "ru"
+      ],
+      "isbn": {
+        "print": "978-601-07-0955-3"
+      }
+    },
+    "usage": {
+      "ru": "Материал и задания выбранного раздела учебника",
+      "kk": "Оқулықтың таңдалған бөліміндегі материал мен тапсырмалар"
+    }
+  },
+  "topic": {
+    "id": "paragraph_2",
+    "title": "Падение Западной Римской империи",
+    "pageStart": 12,
+    "pageEnd": 16,
+    "pageEndEstimated": true
+  },
+  "textbookTasks": [
+    {
+      "id": "T_009",
+      "question": "Почему Римская империя пала на Западе?",
+      "answerIfGiven": null,
+      "page": 13,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_010",
+      "question": "Покажите на карте территорию Франкского\nгосударства.",
+      "answerIfGiven": null,
+      "page": 15,
+      "type": "map",
+      "notes": [],
+      "needsManualCheck": true
+    },
+    {
+      "id": "T_011",
+      "question": "Прочитав в хрестоматии информацию о падении Западной Римской\nимперии и об образовании варварских королевств, покажите на\nкарте районы расположения племен кельтов и германцев.",
+      "answerIfGiven": null,
+      "page": 16,
+      "type": "map",
+      "notes": [],
+      "needsManualCheck": true
+    },
+    {
+      "id": "T_012",
+      "question": "1. Расскажите о падении Римской империи.",
+      "answerIfGiven": null,
+      "page": 16,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_013",
+      "question": "2. Как Великое переселение изменило жизнь германских племен?",
+      "answerIfGiven": null,
+      "page": 16,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_014",
+      "question": "3. Кто заложил основы Франкского государства?",
+      "answerIfGiven": null,
+      "page": 16,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_015",
+      "question": "4. Почему во Франкском государстве к власти пришла новая династия?",
+      "answerIfGiven": null,
+      "page": 16,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_016",
+      "question": "5. От имени германца кратко опишите типичного римлянина, от имени\nримлянина — типичного варвара.",
+      "answerIfGiven": null,
+      "page": 16,
+      "type": "written",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_017",
+      "question": "6. Что вы знаете о гуннах?",
+      "answerIfGiven": null,
+      "page": 16,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "R_002",
+      "name": "Великое переселение народов",
+      "formula": null,
+      "topic_ref": "paragraph_2",
+      "statement": "Процесс миграции, вызванный вторжением гуннов с востока\nмежду IV—VII вв., называют Великим переселением народов.",
+      "source_page": 13,
+      "source_pages": [
+        13
+      ],
+      "source_block_refs": [
+        {
+          "pdf_page": 13,
+          "block_id": "p13.b18"
+        },
+        {
+          "pdf_page": 13,
+          "block_id": "p13.b19"
+        }
+      ],
+      "confidence": "high",
+      "needs_manual_check": false
+    }
+  ],
+  "qualityNotes": [
+    {
+      "pdf_page": 15,
+      "note": "Карта варварских государств, 526 г.: топонимы почти не распознаны. Условие задания сохранено, PNG карты обязателен.",
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_15.png"
+    }
+  ],
+  "textStatus": {
+    "available": true,
+    "truncated": false,
+    "chars": 8327,
+    "source_pages": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "verified": false,
+    "reason": "",
+    "next_step": "Review source PNG for uncertain or critical content."
+  },
+  "visualSourceRefs": [
+    {
+      "pdf_page": 12,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_12.png",
+      "role": "source_page"
+    },
+    {
+      "pdf_page": 13,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_13.png",
+      "role": "source_page"
+    },
+    {
+      "pdf_page": 14,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_14.png",
+      "role": "source_page"
+    },
+    {
+      "pdf_page": 15,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_15.png",
+      "role": "source_page"
+    },
+    {
+      "pdf_page": 16,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_16.png",
+      "role": "source_page"
+    }
+  ],
+  "originalPdf": {
+    "path": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\6 класс\\Всемирная история Кокебаева Г. учебник для 6 класса.pdf",
+    "sha256FromMetadata": "115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e"
+  },
+  "limitations": [
+    "Текст взят из готового разбора без повторного OCR. Оцените замечания к качеству; не додумывайте неясные факты."
+  ]
+}

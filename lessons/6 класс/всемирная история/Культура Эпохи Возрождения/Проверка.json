@@ -1,0 +1,30 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "code": "web_source",
+      "message": "У веб-источника нужны URL, дата обращения и свидетельство проверки: текст или пара ru/kk"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "semantic_review",
+      "message": "Автоматическая проверка не подтверждает факты, педагогическое качество и естественность казахского языка."
+    }
+  ],
+  "stats": {
+    "blocks": 23,
+    "formulasChecked": 0,
+    "arithmeticChecked": 0
+  },
+  "budget": {
+    "words": {
+      "ru": 893,
+      "kk": 838
+    },
+    "externalSources": 1,
+    "errors": []
+  },
+  "lessonSha256": "835a23a4995f2f98d4ddd72ba669f6a87f90aa7a0f821dbf3aa65fd54ae75e64",
+  "checkedAt": "2026-11-13T05:56:34.880Z"
+}

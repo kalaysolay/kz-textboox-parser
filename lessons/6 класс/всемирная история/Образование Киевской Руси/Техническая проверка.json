@@ -1,0 +1,40 @@
+{
+  "stage": "author",
+  "errors": [
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-formation"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "callout-def"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-neighbors"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-christianity"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "callout-olga-example"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-yaroslav"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "callout-summary"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-bb3d4546ca",
+  "topicRu": "§32. Как изменилась Римская империя в IV–V вв",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\5 класс\\world_history_bukaev_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\5 класс\\Всемирная история Букаева Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "c1ba625856913f1bd4a4254e",
+    "title": "§32. Как изменилась Римская империя в IV–V вв.",
+    "titleRu": "§32. Как изменилась Римская империя в IV–V вв.",
+    "titleKk": "",
+    "pageStart": 100,
+    "pageEnd": 101,
+    "pageEndEstimated": true,
+    "sourceId": "s32",
+    "lessonNo": 32,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-13T04:53:10.662Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 1,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

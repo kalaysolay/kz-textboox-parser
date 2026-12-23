@@ -1,0 +1,40 @@
+{
+  "stage": "author",
+  "errors": [
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-1"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "def-feodalism"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-2"
+    },
+    {
+      "code": "heading",
+      "message": "Уровень заголовка должен быть 2 или 3",
+      "blockId": "h-3"
+    },
+    {
+      "code": "list",
+      "message": "Проверьте обе версии списка и ordered",
+      "blockId": "list-votchina-parts"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "def-feud"
+    },
+    {
+      "code": "callout",
+      "message": "Неизвестный вид выделенного блока",
+      "blockId": "conclusion"
+    }
+  ]
+}

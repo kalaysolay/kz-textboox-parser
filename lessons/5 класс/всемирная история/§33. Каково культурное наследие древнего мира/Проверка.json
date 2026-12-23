@@ -1,0 +1,31 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "code": "list",
+      "message": "Проверьте обе версии списка и ordered",
+      "blockId": "writing-dates"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "semantic_review",
+      "message": "Автоматическая проверка не подтверждает факты, педагогическое качество и естественность казахского языка."
+    }
+  ],
+  "stats": {
+    "blocks": 18,
+    "formulasChecked": 0,
+    "arithmeticChecked": 0
+  },
+  "budget": {
+    "words": {
+      "ru": 560,
+      "kk": 523
+    },
+    "externalSources": 1,
+    "errors": []
+  },
+  "lessonSha256": "dd0e2be607e14e9eb98d5b77b706d6ffead8034c4a4a5c29a3ca1a60cbb0744d",
+  "checkedAt": "2026-11-13T05:13:50.267Z"
+}

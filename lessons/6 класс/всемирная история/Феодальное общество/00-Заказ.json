@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-6-661ae71c36",
+  "topicRu": "Феодальное общество",
+  "topicKk": "",
+  "gradeNo": 6,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\6 класс\\world_history_kokebayeva_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\6 класс\\Всемирная история Кокебаева Г. учебник для 6 класса.pdf",
+  "textbookTopic": {
+    "id": "151489846c2efd47b824e9c8",
+    "title": "Феодальное общество",
+    "titleRu": "Феодальное общество",
+    "titleKk": "",
+    "pageStart": 26,
+    "pageEnd": 27,
+    "pageEndEstimated": true,
+    "sourceId": "paragraph_6",
+    "lessonNo": 6,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-25T20:04:57.491Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 1,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

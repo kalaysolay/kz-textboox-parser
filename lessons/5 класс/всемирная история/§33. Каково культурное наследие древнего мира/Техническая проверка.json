@@ -1,0 +1,10 @@
+{
+  "stage": "author",
+  "errors": [
+    {
+      "code": "list",
+      "message": "Проверьте обе версии списка и ordered",
+      "blockId": "writing-dates"
+    }
+  ]
+}

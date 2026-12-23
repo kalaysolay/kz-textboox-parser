@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-6-eda3ab10b7",
+  "topicRu": "Образование Киевской Руси",
+  "topicKk": "",
+  "gradeNo": 6,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\6 класс\\world_history_kokebayeva_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\6 класс\\Всемирная история Кокебаева Г. учебник для 6 класса.pdf",
+  "textbookTopic": {
+    "id": "de871672012fc6dc3fb2a577",
+    "title": "Образование Киевской Руси",
+    "titleRu": "Образование Киевской Руси",
+    "titleKk": "",
+    "pageStart": 21,
+    "pageEnd": 23,
+    "pageEndEstimated": true,
+    "sourceId": "paragraph_4",
+    "lessonNo": 4,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-13T08:46:08.171Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 1,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

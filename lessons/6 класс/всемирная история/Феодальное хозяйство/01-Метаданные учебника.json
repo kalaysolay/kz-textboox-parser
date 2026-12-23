@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "lessonId": "lesson-6-c1ba71a0fa",
+  "sourceStatus": "ready",
+  "inputMode": "parsed_json",
+  "source": {
+    "id": "textbook",
+    "type": "textbook",
+    "title": "Всемирная история (Средние века)",
+    "path": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\6 класс\\world_history_kokebayeva_parsed_v3.json",
+    "sha256": "d69aa6075f32121aba5071477980cac14fd5f091dd30ca3fe45a26703652b716",
+    "pages": [
+      24,
+      25
+    ],
+    "bibliography": {
+      "title": "Всемирная история (Средние века)",
+      "subject": "Всемирная история",
+      "grade": 6,
+      "authors": [
+        "Г. К. Кокебаева",
+        "Р. С. Мырзабекова",
+        "Е. Т. Картабаева"
+      ],
+      "publisher": "Мектеп",
+      "publication_year": 2018,
+      "languages": [
+        "ru"
+      ],
+      "isbn": {
+        "print": "978-601-07-0955-3"
+      }
+    },
+    "usage": {
+      "ru": "Материал и задания выбранного раздела учебника",
+      "kk": "Оқулықтың таңдалған бөліміндегі материал мен тапсырмалар"
+    }
+  },
+  "topic": {
+    "id": "paragraph_5",
+    "title": "Феодальное хозяйство",
+    "pageStart": 24,
+    "pageEnd": 25,
+    "pageEndEstimated": true
+  },
+  "textbookTasks": [
+    {
+      "id": "T_036",
+      "question": "Что из себя представлял феодальный замок?",
+      "answerIfGiven": null,
+      "page": 25,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_037",
+      "question": "1. Раскройте значение термина феод?",
+      "answerIfGiven": null,
+      "page": 25,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_038",
+      "question": "2. Почему в Европе в X—XI вв. увеличилось строительство замков?",
+      "answerIfGiven": null,
+      "page": 25,
+      "type": "oral",
+      "notes": [],
+      "needsManualCheck": false
+    },
+    {
+      "id": "T_039",
+      "question": "3. Напишите краткое эссе о хозяйственной жизни в феодальной вотчине.",
+      "answerIfGiven": null,
+      "page": 25,
+      "type": "written",
+      "notes": [],
+      "needsManualCheck": false
+    }
+  ],
+  "rules": [],
+  "qualityNotes": [],
+  "textStatus": {
+    "available": true,
+    "truncated": false,
+    "chars": 2622,
+    "source_pages": [
+      24,
+      25
+    ],
+    "verified": false,
+    "reason": "",
+    "next_step": "Review source PNG for uncertain or critical content."
+  },
+  "visualSourceRefs": [
+    {
+      "pdf_page": 24,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_24.png",
+      "role": "source_page"
+    },
+    {
+      "pdf_page": 25,
+      "png_path": "D:\\Projects\\kz-textboox-parser\\ocr\\cache\\115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e\\render-300-1.0.0\\page_25.png",
+      "role": "source_page"
+    }
+  ],
+  "originalPdf": {
+    "path": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\6 класс\\Всемирная история Кокебаева Г. учебник для 6 класса.pdf",
+    "sha256FromMetadata": "115dc299dd5c1bf3ac9673f62c06f0534345f52182159eb8904190760f93015e"
+  },
+  "limitations": [
+    "Текст взят из готового разбора без повторного OCR. Оцените замечания к качеству; не додумывайте неясные факты."
+  ]
+}

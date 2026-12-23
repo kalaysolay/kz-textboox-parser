@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-6-b3e58f74d1",
+  "topicRu": "Основатели современной научной картины мира и их последователи",
+  "topicKk": "",
+  "gradeNo": 6,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\6 класс\\world_history_kokebayeva_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\6 класс\\Всемирная история Кокебаева Г. учебник для 6 класса.pdf",
+  "textbookTopic": {
+    "id": "c2dd37dcf43a372d2fd2eba5",
+    "title": "Основатели современной научной картины мира и их последователи",
+    "titleRu": "Основатели современной научной картины мира и их последователи",
+    "titleKk": "",
+    "pageStart": 115,
+    "pageEnd": 117,
+    "pageEndEstimated": true,
+    "sourceId": "paragraph_30",
+    "lessonNo": 30,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 700, максимум 950 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-11-13T06:49:25.336Z",
+  "agentSettings": {
+    "length": "standard",
+    "externalSources": 1,
+    "label": "Обычная",
+    "targetWords": 700,
+    "maxWords": 950
+  },
+  "ai": {
+    "runtime": "codex",
+    "model": "gpt-5.6-sol",
+    "reasoningEffort": "high",
+    "configSource": "order",
+    "cliVersion": "codex-cli 0.166.0-alpha.6"
+  }
+}

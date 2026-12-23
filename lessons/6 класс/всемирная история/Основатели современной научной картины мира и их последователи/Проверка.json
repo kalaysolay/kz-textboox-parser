@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "semantic_review",
+      "message": "Автоматическая проверка не подтверждает факты, педагогическое качество и естественность казахского языка."
+    }
+  ],
+  "stats": {
+    "blocks": 21,
+    "formulasChecked": 0,
+    "arithmeticChecked": 0
+  },
+  "budget": {
+    "words": {
+      "ru": 711,
+      "kk": 674
+    },
+    "externalSources": 1,
+    "errors": []
+  },
+  "lessonSha256": "a6d1278fc48dc2bd929bfb250caa0bf46f6ed4e1e4127310d7e1ff5de2cee131",
+  "checkedAt": "2026-11-13T07:02:06.408Z"
+}
