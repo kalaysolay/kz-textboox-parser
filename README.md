@@ -1,12 +1,14 @@
 # kz-textboox-parser
 
-Репозиторий школьных учебников Казахстана: PDF, parsed JSON и (опционально) OCR-кэш.
+Школьные учебники Казахстана (PDF и parsed JSON), генерация вопросов и уроков для
+Damulab и локальная Мастерская уроков. Карта репозитория и правила — [AGENTS.md](AGENTS.md).
 
 ## Парсинг учебников
 
 Запуск, схема работы и журнал версий: [PARSER_GUIDE.md](PARSER_GUIDE.md).
 Скилл Cursor: [`.cursor/skills/kz-textbook-parser/SKILL.md`](.cursor/skills/kz-textbook-parser/SKILL.md).
-Для Codex тот же скилл зеркалируется в `.agents/skills/kz-textbook-parser/`.
+Это канон; копия для Codex лежит в `.agents/skills/kz-textbook-parser/`
+(совпадение проверяет `node scripts/check-skill-mirror.mjs`).
 
 Типичная раскладка:
 
@@ -28,7 +30,8 @@
 > Сгенерируй 12 вопросов по теме «…» для 5 класса математики.
 > Учебник: `parsed_outputs/математика/5 класс/math_aldamuratova_5grade_part1_parsed_v2.json`
 
-Роли по порядку: analyst → matrix → generator → reviewer.
+Роли по порядку: analyst → matrix → generator → reviewer → illustrator (если нужны картинки).
+Проверка пачки: `node content/tools/validate-questions.js <папка прогона>`.
 Импорт в БД — отдельный шаг (`damulab-question-loader`), только по явной просьбе.
 
 ### Где что лежит
@@ -40,9 +43,10 @@
 | `.cursor/skills/damulab-question-matrix/` | матрица слотов |
 | `.cursor/skills/damulab-question-generator/` | черновик вопросов |
 | `.cursor/skills/damulab-question-reviewer/` | ревью + финал |
+| `.cursor/skills/damulab-question-illustrator/` | иллюстрации (`06-illustrations.json`) |
 | `.cursor/skills/damulab-question-seed/` | контракт `05-questions.final.json` |
 | `.cursor/skills/damulab-question-loader/` | импорт через админку Damulab |
-| `content/runs/` | прогоны (`00-brief` … `05-questions.final`) |
+| `content/runs/` | прогоны (`00-brief` … `06-illustrations`); рендеры страниц не коммитятся |
 | `content/tools/read-textbook-pages.js` | чтение страниц PDF/OCR |
 | `content/prompts/` | промпты генерации |
 | `content/pipeline-gaps.md` | системные дыры пайплайна |
@@ -53,6 +57,8 @@
 ## Локальная мастерская уроков
 
 Пакеты v2 и исходники: `lessons/<класс>/<предмет>/<название>/`.
-Запуск приложения, агентский процесс и ограничения: [LECTURE_PIPELINE.md](LECTURE_PIPELINE.md).
-Приложение находится в `lesson-studio/`; генерация выполняется отдельными агентными
-ролями, источники и ревью сохраняются рядом с уроком.
+Приложение находится в `lesson-studio/`: [описание](lesson-studio/README.md),
+[этапы генерации](lesson-studio/GENERATION.md). Запуск — `start-workshop.bat` или
+`pnpm --dir lesson-studio start`. Для выбранного раздела учебника работает быстрый пайплайн
+(автор и независимый редактор, исследователь — только при включённом поиске источника).
+Источники и ревью сохраняются рядом с уроком. История пилота: [LECTURE_PIPELINE.md](LECTURE_PIPELINE.md).

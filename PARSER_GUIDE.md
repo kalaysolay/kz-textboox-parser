@@ -301,7 +301,9 @@ quality-report.md, validation.json, content-audit.json и nav/toc.md с граф
 
 На этой машине bundled runtime уже найден, подготовка проверена.
 На другой нужны Node >=22.13, pnpm, Poppler/pdftoppm и локальные языковые
-rus.traineddata/kaz.traineddata (в репозитории сейчас есть обе).
+rus.traineddata/kaz.traineddata в корне репозитория. В git они не хранятся
+(`*.traineddata` в `.gitignore`): на новой машине возьмите их из tesseract-ocr/tessdata
+или из истории репозитория (`git cat-file blob 5ef455b:rus.traineddata`, аналогично kaz).
 Не выполняется скрытая загрузка OCR-моделей по сети.
 
 Команды из корня репозитория:
