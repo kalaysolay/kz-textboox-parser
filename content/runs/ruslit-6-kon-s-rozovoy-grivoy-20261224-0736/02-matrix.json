@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0736",
+  "typeMixPlanned": {
+    "SCQ": 7,
+    "MCQ": 3,
+    "FILL_IN": 2
+  },
+  "difficultyMixPlanned": {
+    "1": 1,
+    "2": 2,
+    "3": 6,
+    "4": 3,
+    "5": 0
+  },
+  "slots": [
+    {
+      "localId": "q01",
+      "type": "FILL_IN",
+      "difficulty": 1,
+      "skillFocus": "Место действия",
+      "stemIdea": "Река, за которой стоит известковый завод",
+      "trapIdeas": [],
+      "answerFact": "река Енисей",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p158_2",
+        "PDF_p163_1"
+      ],
+      "questionForm": "recall"
+    },
+    {
+      "localId": "q02",
+      "type": "FILL_IN",
+      "difficulty": 2,
+      "skillFocus": "Кто подсказал обман",
+      "stemIdea": "Кто посоветовал набить туес травой",
+      "trapIdeas": [],
+      "answerFact": "Санька",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p161_2"
+      ],
+      "questionForm": "recall"
+    },
+    {
+      "localId": "q03",
+      "type": "SCQ",
+      "difficulty": 2,
+      "skillFocus": "Ценность пряника для ребёнка",
+      "stemIdea": "Почему пряник конём был мечтой",
+      "trapIdeas": [
+        "приписал праздничный обычай",
+        "спутал с продажей ягод",
+        "спутал с получкой Левонтия"
+      ],
+      "answerFact": "с ним почёт и внимание ребят",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p158_1"
+      ],
+      "questionForm": "verify"
+    },
+    {
+      "localId": "q04",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Мотив поступка на увале",
+      "stemIdea": "Почему высыпал ягоды",
+      "trapIdeas": [
+        "мотив из жалости",
+        "расчёт набрать снова",
+        "обида на бабушку"
+      ],
+      "answerFact": "боялся показаться трусом и жадным",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p160_2",
+        "PDF_p161_1"
+      ],
+      "questionForm": "explain"
+    },
+    {
+      "localId": "q05",
+      "type": "SCQ",
+      "difficulty": 4,
+      "skillFocus": "Ночные сомнения",
+      "stemIdea": "Почему не признался ночью",
+      "trapIdeas": [
+        "слово ребятам",
+        "надежда остаться незамеченным",
+        "страх изгнания"
+      ],
+      "answerFact": "пожалел будить бабушку",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p162_2"
+      ],
+      "questionForm": "explain"
+    },
+    {
+      "localId": "q06",
+      "type": "SCQ",
+      "difficulty": 4,
+      "skillFocus": "Роль пейзажа",
+      "stemIdea": "Летний день перед приплытием бабушки",
+      "trapIdeas": [
+        "пейзаж = радость героя",
+        "пейзаж объясняет поступок",
+        "пейзаж как угроза реки"
+      ],
+      "answerFact": "контраст с тревогой героя",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p163_1"
+      ],
+      "questionForm": "compare"
+    },
+    {
+      "localId": "q07",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Бабушка и Васеня",
+      "stemIdea": "Почему герою не ждать пощады в отличие от соседских",
+      "trapIdeas": [
+        "перенос детали о вестях от соседей",
+        "перенос детали о сборе ягод",
+        "придуманное наказание"
+      ],
+      "answerFact": "не отделаешься враньём и слезами",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p158_2"
+      ],
+      "questionForm": "compare"
+    },
+    {
+      "localId": "q08",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Чувства сироты",
+      "stemIdea": "Почему отверг мысль о перевернувшейся лодке",
+      "trapIdeas": [
+        "жалость к гребцам",
+        "ожидание подарка",
+        "надежда на деда"
+      ],
+      "answerFact": "память об утонувшей матери",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p163_2"
+      ],
+      "questionForm": "apply"
+    },
+    {
+      "localId": "q09",
+      "type": "SCQ",
+      "difficulty": 4,
+      "skillFocus": "Смысл финала",
+      "stemIdea": "Почему подарок помнится всю жизнь",
+      "trapIdeas": [
+        "заслуженная награда",
+        "прощальный подарок",
+        "признание ребят"
+      ],
+      "answerFact": "подарен несмотря на обман",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p167_1",
+        "PDF_p167_2"
+      ],
+      "questionForm": "explain"
+    },
+    {
+      "localId": "q10",
+      "type": "MCQ",
+      "difficulty": 3,
+      "skillFocus": "Поддержка деда",
+      "stemIdea": "Как дед поддержал внука",
+      "trapIdeas": [
+        "приписал заступничество перед соседями",
+        "приписал взятие вины"
+      ],
+      "answerFact": "подмигнул-ободрил; не оставлял одного с бабушкой",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p165_1",
+        "PDF_p166_1"
+      ],
+      "questionForm": "apply"
+    },
+    {
+      "localId": "q11",
+      "type": "MCQ",
+      "difficulty": 3,
+      "skillFocus": "Быт семьи Левонтия",
+      "stemIdea": "Что сказано о доме и жизни соседей",
+      "trapIdeas": [
+        "перенос привычки бабушки",
+        "перенос поездки в город"
+      ],
+      "answerFact": "нет забора и ставен; нет бани",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p159_1"
+      ],
+      "questionForm": "verify"
+    },
+    {
+      "localId": "q12",
+      "type": "MCQ",
+      "difficulty": 3,
+      "skillFocus": "Перемена в бабушке",
+      "stemIdea": "Признаки того, что гнев стихает",
+      "trapIdeas": [
+        "пересуды соседям",
+        "угрозы про будущее"
+      ],
+      "answerFact": "приглашение есть; поняла, что перегнула",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p166_2"
+      ],
+      "questionForm": "apply"
+    },
+    {
+      "localId": "q13",
+      "type": "SCQ",
+      "difficulty": 4,
+      "skillFocus": "Смысл финала",
+      "stemIdea": "Стол как огромная земля, по которой скачет пряничный конь",
+      "trapIdeas": [
+        "буквальная мечта о крестьянском труде",
+        "мечта об уходе из дома",
+        "праздничное застолье"
+      ],
+      "answerFact": "сравнение передаёт, каким огромным чудом показался пряник",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p167_1",
+        "PDF_p167_2"
+      ],
+      "questionForm": "explain",
+      "replaces": "q09",
+      "topUpRound": 1
+    }
+  ],
+  "sourceQuality": {
+    "sliceStatus": "ready",
+    "unverifiedRuleIds": []
+  },
+  "notes": "Уровня 5 нет: сокращённый текст не даёт честного синтеза, взят 4. FILL_IN только на имя и название, общие для RU/KK."
+}

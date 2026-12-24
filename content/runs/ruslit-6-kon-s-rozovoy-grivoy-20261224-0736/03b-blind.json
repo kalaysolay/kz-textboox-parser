@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0736",
+  "items": [
+    {
+      "localId": "q01",
+      "hash": "5c30510eaf11729e",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q02",
+      "hash": "a50609cd4c84e8fb",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q03",
+      "hash": "f76e48747b754c2b",
+      "correct": true,
+      "basis": "elimination",
+      "note": "B, C, D не объясняют личной желанности для мальчика: C абсурдно, D про детей Левонтия"
+    },
+    {
+      "localId": "q04",
+      "hash": "ab6d42956f21d67e",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q05",
+      "hash": "d56595e89b7e4a22",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q06",
+      "hash": "23d4bdc403a7332e",
+      "correct": true,
+      "basis": "elimination",
+      "note": "B и C нелепы; A противоречит вине из q05 и ссоре из q10/q12"
+    },
+    {
+      "localId": "q07",
+      "hash": "4a297912401622dd",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q08",
+      "hash": "360b68bbee51350d",
+      "correct": true,
+      "basis": "clue",
+      "note": "«утонет» в условии повторяется в «утонула» только в B"
+    },
+    {
+      "localId": "q09",
+      "hash": "4dfd4f2ae7b0e7e4",
+      "correct": true,
+      "basis": "clue",
+      "note": "обман бабушки назван в q05, q10, q12; A («честно набранный туесок») им противоречит"
+    },
+    {
+      "localId": "q10",
+      "hash": "afe54f31c187384d",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q11",
+      "hash": "f23bc1b6c2c66833",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q12",
+      "hash": "20ad1a70e647499d",
+      "correct": true,
+      "basis": "clue",
+      "note": "B («Ладно уж… садись») и D («умолкает») прямо означают, что гнев стихает; A и C — продолжение брани"
+    },
+    {
+      "localId": "q09",
+      "hash": "9f26fa4bf0df7d51",
+      "correct": true,
+      "basis": "clue",
+      "note": "только C — нравственный смысл; обман и наказание раскрыты в q05, q10, q12"
+    },
+    {
+      "localId": "q12",
+      "hash": "b5b789af9a30f30a",
+      "correct": true,
+      "basis": "clue",
+      "note": "«Ладно уж» в B и «умолкает» в D прямо говорят о спаде гнева; C не связано с гневом. A тоже можно счесть признаком смягчения (дала молока) — возможна двусмысленность"
+    },
+    {
+      "localId": "q13",
+      "hash": "9975b831885d6178",
+      "correct": true,
+      "basis": "elimination",
+      "note": "чудесный образ скачущего коня не вяжется с тоской, трудной жизнью и обидой в A, B, D"
+    }
+  ]
+}

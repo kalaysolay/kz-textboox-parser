@@ -34,7 +34,8 @@ export function view(dir, draftOnly = false, newOnly = false) {
   const data = { runId, questions: questions.map((q) => ({ ...blindItem(q), hash: blindHash(q) })) };
   fs.writeFileSync(path.join(dir, '.local', 'blind.json'), `${JSON.stringify(data, null, 1)}\n`);
   // Ответы на прежнюю редакцию нельзя зачесть новой
-  fs.rmSync(path.join(dir, '.local', 'blind-answers.json'), { force: true });
+  const answers = path.join(dir, '.local', 'blind-answers.json');
+  if (fs.existsSync(answers)) fs.writeFileSync(answers, '{ "items": [] }\n');
   return data;
 }
 

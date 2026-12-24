@@ -1,0 +1,245 @@
+{
+ "schemaVersion": 1,
+ "runId": "kzhist-5-remesla-i-torgovlya-stepnyh-plemen-20261224-0736",
+ "textbook": {
+  "path": "parsed_outputs/история казахстана/5 класс/history_kumekov_5grade_parsed_v3.json",
+  "pdfPath": "sources/история казахстана/5 класс/История Казахстана Кумеков Б. учебник для 5 класса.pdf",
+  "titleRu": "История Казахстана: Учебник для 5 класса",
+  "authorsShort": "Кумеков",
+  "grade": 5,
+  "part": null,
+  "publisher": "Атамура",
+  "year": 2017
+ },
+ "unit": {
+  "topicCode": "§ 33",
+  "topicTitle": "Ремесла и торговля степных скотоводческих племен",
+  "pageStart": 90,
+  "pageEnd": 93,
+  "supplementary": false
+ },
+ "textbookRef": "Кумеков, 5 кл, стр. 90-93",
+ "rules": [
+  {
+   "ruleId": "PDF_p90_1",
+   "name": "Месторождения",
+   "statement": "Как и в эпоху бронзы, продолжали разрабатываться уже известные месторождения железа, меди, олова, свинца, серебра и золота в Восточном и Центральном Казахстане.",
+   "formula": null,
+   "sourcePages": [
+    90
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 90"
+  },
+  {
+   "ruleId": "PDF_p90_2",
+   "name": "Изделия из бронзы",
+   "statement": "Из бронзы сакские мастера отливали короткие мечи-акинаки, наконечники стрел и копий, предметы конской упряжи, украшения, зеркала, а также котлы и жертвенники.",
+   "formula": null,
+   "sourcePages": [
+    90
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 90"
+  },
+  {
+   "ruleId": "PDF_p90_3",
+   "name": "Формы для литья",
+   "statement": "Для отливки изделий использовались формы, сделанные из камня и глины.",
+   "formula": null,
+   "sourcePages": [
+    90
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 90"
+  },
+  {
+   "ruleId": "PDF_p90_4",
+   "name": "Переносные жертвенники",
+   "statement": "Такие жертвенники возили с собой и отправляли обряды на месте, в том числе на сезонных пастбищах.",
+   "formula": null,
+   "sourcePages": [
+    90
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 90"
+  },
+  {
+   "ruleId": "PDF_p91_1",
+   "name": "Семиреченский алтарь",
+   "statement": "Так называемый «семиреченский алтарь» имеет прямоугольную форму с бортиком и ручками для переноски. Поднос поставлен на четыре короткие ножки в виде ног копытного животного. По краю стола «идут» фигурки крылатых хищников.",
+   "formula": null,
+   "sourcePages": [
+    91
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 91"
+  },
+  {
+   "ruleId": "PDF_p91_2",
+   "name": "Праздники",
+   "statement": "Они проводились по случаю начала перехода на сезонное пастбище или окончания летнего сезона.",
+   "formula": null,
+   "sourcePages": [
+    91
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 91"
+  },
+  {
+   "ruleId": "PDF_p91_3",
+   "name": "Искусство тасмолинцев",
+   "statement": "Для прикладного искусства тасмолинцев типичны золотые фигурки тигров, бронзовые скульптуры горных козлов, выгравированные на бронзовых зеркалах фигуры кабана и лося, роговые пряжки в виде свернутых в спираль кабанов.",
+   "formula": null,
+   "sourcePages": [
+    91
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 91"
+  },
+  {
+   "ruleId": "PDF_p91_4",
+   "name": "Поздний этап",
+   "statement": "На позднем этапе у тасмолинцев приходит стандартная форма бронзовых трехгранных втульчатых наконечников стрел, зеркала становятся миниатюрнее, гораздо шире используется железо.",
+   "formula": null,
+   "sourcePages": [
+    91
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 91"
+  },
+  {
+   "ruleId": "PDF_p92_1",
+   "name": "Обкладка золотом",
+   "statement": "В ювелирном ремесле широко использовали способ обкладки листовым золотом фигурок и украшений, вырезанных из дерева.",
+   "formula": null,
+   "sourcePages": [
+    92
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 92"
+  },
+  {
+   "ruleId": "PDF_p92_2",
+   "name": "Обмен",
+   "statement": "В степной зоне Центральной Азии господство имели скотоводческие племена. В бассейнах рек Зеравшан, Тарим, Сырдарьи и Амударьи развитие получили земледельческие культуры. Таким образом, между скотоводческими и земледельческими общинами стал осуществляться обмен продуктами труда.",
+   "formula": null,
+   "sourcePages": [
+    92
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 92"
+  },
+  {
+   "ruleId": "PDF_p92_3",
+   "name": "Путь по Геродоту",
+   "statement": "По описаниям Геродота, степной путь шел из Причерноморья к берегам Дона, затем — в земли савроматов в степное Приуралье, к р. Иртыш и далее на Алтай в страну аргиппеев, а оттуда — в Монголию и Китай.",
+   "formula": null,
+   "sourcePages": [
+    92
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 92"
+  },
+  {
+   "ruleId": "PDF_p93_1",
+   "name": "Шелковый путь",
+   "statement": "С формированием во II в. до н.э. основных направлений Великого Шелкового пути скотоводческие и земледельческие народы Центральной Азии окончательно включились в мировую сеть обмена.",
+   "formula": null,
+   "sourcePages": [
+    93
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png page 93"
+  }
+ ],
+ "verbatimExamples": [
+  {
+   "exactPage": 93,
+   "text": "Какие виды ремесел были развиты у населения Казахстана в эпоху железного века?",
+   "taskType": "oral",
+   "confidence": "high_verbatim",
+   "usable": true,
+   "note": null
+  },
+  {
+   "exactPage": 93,
+   "text": "Что характерно для прикладного искусства?",
+   "taskType": "oral",
+   "confidence": "high_verbatim",
+   "usable": true,
+   "note": null
+  },
+  {
+   "exactPage": 93,
+   "text": "Какие изменения произошли в материальной культуре?",
+   "taskType": "oral",
+   "confidence": "high_verbatim",
+   "usable": true,
+   "note": null
+  }
+ ],
+ "structuralExamples": [],
+ "generatorProfile": {
+  "audience": "Учащиеся 5 класса",
+  "formatRules": [],
+  "safetyAndScope": [
+   "Только § 33"
+  ]
+ },
+ "blockStructureNotes": "Связный текст стр. 90-93, две врезки, вопросы на стр. 93.",
+ "sliceStatus": "ready",
+ "recommendedMaxCount": null,
+ "gaps": [
+  "Стр. 92: «зародилась зачатки» — опечатка учебника"
+ ],
+ "ocrConfidence": "high"
+}

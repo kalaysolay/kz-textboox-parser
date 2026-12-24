@@ -1,0 +1,231 @@
+{
+ "schemaVersion": 1,
+ "runId": "kzhist-5-remesla-i-torgovlya-stepnyh-plemen-20261224-0736",
+ "typeMixPlanned": {
+  "SCQ": 7,
+  "MCQ": 3,
+  "FILL_IN": 2
+ },
+ "difficultyMixPlanned": {
+  "1": 1,
+  "2": 2,
+  "3": 6,
+  "4": 2,
+  "5": 1
+ },
+ "slots": [
+  {
+   "localId": "q01",
+   "type": "SCQ",
+   "difficulty": 1,
+   "skillFocus": "Материал литейных форм",
+   "stemIdea": "Из чего делали формы",
+   "trapIdeas": [
+    "Путает материал изделия с материалом формы",
+    "Называет материалы других ремесел"
+   ],
+   "answerFact": "камень и глина",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p90_3"
+   ],
+   "questionForm": "recall"
+  },
+  {
+   "localId": "q02",
+   "type": "SCQ",
+   "difficulty": 2,
+   "skillFocus": "Где добывали металл",
+   "stemIdea": "Регионы месторождений",
+   "trapIdeas": [
+    "Называет другие части Казахстана"
+   ],
+   "answerFact": "Восточный и Центральный Казахстан",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p90_1"
+   ],
+   "questionForm": "recall"
+  },
+  {
+   "localId": "q03",
+   "type": "SCQ",
+   "difficulty": 3,
+   "skillFocus": "Назначение переносных жертвенников",
+   "stemIdea": "Почему возили с собой",
+   "trapIdeas": [
+    "Приписывает бытовое назначение",
+    "Приписывает торговое назначение"
+   ],
+   "answerFact": "обряды на месте",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p90_4"
+   ],
+   "questionForm": "explain"
+  },
+  {
+   "localId": "q04",
+   "type": "MCQ",
+   "difficulty": 3,
+   "skillFocus": "Поводы сезонных праздников",
+   "stemIdea": "По каким случаям проводили праздники",
+   "trapIdeas": [
+    "Связывает с земледельческим календарем",
+    "Связывает с торговлей"
+   ],
+   "answerFact": "начало перехода на сезонное пастбище и конец лета",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p91_2"
+   ],
+   "questionForm": "explain"
+  },
+  {
+   "localId": "q05",
+   "type": "SCQ",
+   "difficulty": 3,
+   "skillFocus": "Узнавание находки по описанию",
+   "stemIdea": "Описание подноса",
+   "trapIdeas": [
+    "Путает с другим жертвенником параграфа",
+    "Путает с котлом"
+   ],
+   "answerFact": "семиреченский алтарь",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p91_1"
+   ],
+   "questionForm": "apply"
+  },
+  {
+   "localId": "q06",
+   "type": "SCQ",
+   "difficulty": 4,
+   "skillFocus": "Причина обмена",
+   "stemIdea": "Почему скотоводы и земледельцы обменивались",
+   "trapIdeas": [
+    "Называет следствие вместо причины",
+    "Верный факт не о причине"
+   ],
+   "answerFact": "разные продукты труда",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p92_2"
+   ],
+   "questionForm": "explain"
+  },
+  {
+   "localId": "q07",
+   "type": "MCQ",
+   "difficulty": 3,
+   "skillFocus": "Изделия тасмолинцев",
+   "stemIdea": "Находки, типичные для тасмолинцев",
+   "trapIdeas": [
+    "Берет изделие другого племени",
+    "Берет привозную вещь"
+   ],
+   "answerFact": "фигурки тигров и пряжки-кабаны",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p91_3"
+   ],
+   "questionForm": "apply"
+  },
+  {
+   "localId": "q08",
+   "type": "SCQ",
+   "difficulty": 2,
+   "skillFocus": "Способ украшения дерева",
+   "stemIdea": "Как сделать деревянную фигурку золотой",
+   "trapIdeas": [
+    "Путает с другими приемами ювелиров"
+   ],
+   "answerFact": "обкладка листовым золотом",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p92_1"
+   ],
+   "questionForm": "apply"
+  },
+  {
+   "localId": "q09",
+   "type": "SCQ",
+   "difficulty": 5,
+   "skillFocus": "Порядок участков степного пути",
+   "stemIdea": "Маршрут с запада на восток",
+   "trapIdeas": [
+    "Меняет местами Дон и Приуралье",
+    "Ставит Алтай раньше Иртыша"
+   ],
+   "answerFact": "Дон — Приуралье — Иртыш — Алтай",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p92_3"
+   ],
+   "questionForm": "verify"
+  },
+  {
+   "localId": "q10",
+   "type": "MCQ",
+   "difficulty": 4,
+   "skillFocus": "Изменения позднего этапа",
+   "stemIdea": "Что изменилось у тасмолинцев",
+   "trapIdeas": [
+    "Путает материал изделия",
+    "Приписывает изменения других вещей"
+   ],
+   "answerFact": "стандартные трехгранные наконечники и маленькие зеркала",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p91_4"
+   ],
+   "questionForm": "compare"
+  },
+  {
+   "localId": "q11",
+   "type": "FILL_IN",
+   "difficulty": 3,
+   "skillFocus": "Время формирования Шелкового пути",
+   "stemIdea": "Век формирования основных направлений",
+   "trapIdeas": [],
+   "answerFact": "II век до н.э.",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p93_1"
+   ],
+   "questionForm": "restore"
+  },
+  {
+   "localId": "q12",
+   "type": "FILL_IN",
+   "difficulty": 3,
+   "skillFocus": "Автор описания пути",
+   "stemIdea": "Кто описал путь",
+   "trapIdeas": [],
+   "answerFact": "Геродот",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p92_3"
+   ],
+   "questionForm": "restore"
+  }
+ ],
+ "sourceQuality": {
+  "sliceStatus": "ready",
+  "unverifiedRuleIds": []
+ },
+ "notes": "Факты слотов разные; покрыты ремесла, обряды, искусство, торговля."
+}

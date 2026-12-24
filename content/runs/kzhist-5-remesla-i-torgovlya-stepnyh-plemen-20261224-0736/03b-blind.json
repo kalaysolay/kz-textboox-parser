@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "runId": "kzhist-5-remesla-i-torgovlya-stepnyh-plemen-20261224-0736",
+  "items": [
+    {
+      "localId": "q01",
+      "hash": "f03185fa86a3268a",
+      "correct": true,
+      "basis": "elimination",
+      "note": "дерево/кость не держат расплав; формы из золота, серебра, железа абсурдны"
+    },
+    {
+      "localId": "q02",
+      "hash": "c5a7dcd6d9012fd2",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q03",
+      "hash": "74a21cb5c5ded3bb",
+      "correct": true,
+      "basis": "clue",
+      "note": "«жертвенники / құрбандық ыдыстары» в условии прямо ведут к «обрядам / ғұрып»; остальные варианты не про жертвоприношение"
+    },
+    {
+      "localId": "q04",
+      "hash": "17daa0a8252d6b01",
+      "correct": true,
+      "basis": "elimination",
+      "note": "урожай зерна не для скотоводов; караван с шелком выпадает из ряда сезонных событий"
+    },
+    {
+      "localId": "q05",
+      "hash": "0adba31e5fc90926",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q06",
+      "hash": "dbe459f225399747",
+      "correct": true,
+      "basis": "elimination",
+      "note": "только A объясняет обмен (разные продукты); в B–D одинаковые занятия или не про обмен"
+    },
+    {
+      "localId": "q07",
+      "hash": "9e2d4f768b3c1c95",
+      "correct": true,
+      "basis": "unsure",
+      "note": "A и C — блюда-жертвенники, похожи на вещи из q05 (семиреченский алтарь, блюдо савроматов); выбор B и D отчасти по этому"
+    },
+    {
+      "localId": "q08",
+      "hash": "6206d7f1b951f90c",
+      "correct": true,
+      "basis": "elimination",
+      "note": "фигурка уже деревянная: отливка и штамповка создают другую вещь, зернь не делает ее золотой целиком"
+    },
+    {
+      "localId": "q09",
+      "hash": "723edc4183e7917d",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q10",
+      "hash": "c5a79e6e9db24dba",
+      "correct": false,
+      "basis": "clue",
+      "note": "в D абсолют «только»; сферический поддон котла назван в варианте q05 (C)"
+    },
+    {
+      "localId": "q11",
+      "hash": "7f66be443d974b65",
+      "correct": true,
+      "basis": "unsure",
+      "note": null
+    },
+    {
+      "localId": "q12",
+      "hash": "f5ea3a6c1e3eba37",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q03",
+      "hash": "0728dd05961f913c",
+      "correct": true,
+      "basis": "elimination",
+      "note": "только D объясняет, зачем возить с собой и пользоваться на месте; в A и B жертвенник оставляют или увозят в другое место, C неправдоподобен"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0736",
+  "createdAt": "2026-12-24T07:36:00+05:00",
+  "subjectRu": "Русская литература",
+  "subjectKk": "Орыс әдебиеті",
+  "gradeNo": 6,
+  "topicRu": "В. П. Астафьев. Конь с розовой гривой",
+  "topicKk": "В. П. Астафьев. «Конь с розовой гривой»",
+  "topicSlug": "kon-s-rozovoy-grivoy",
+  "topicCode": null,
+  "atomicSkillRu": null,
+  "atomicSkillKk": null,
+  "count": 12,
+  "typeMix": { "SCQ": 7, "MCQ": 3, "FILL_IN": 2 },
+  "difficultyMix": null,
+  "illustrationPolicy": "none",
+  "illustrationFor": [],
+  "parsedTextbookPath": "parsed_outputs/русская литература/6 класс/russian_literature_rygalova_6grade_parsed_v3.json",
+  "methodistInstruction": null,
+  "languageMode": "BOTH"
+}
