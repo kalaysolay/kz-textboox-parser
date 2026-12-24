@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "runId": "math-5-obyknovennaya-drob-20261224-0900",
+  "typeMixPlanned": {
+    "SCQ": 7,
+    "MCQ": 3,
+    "FILL_IN": 2
+  },
+  "difficultyMixPlanned": {
+    "1": 1,
+    "2": 2,
+    "3": 6,
+    "4": 2,
+    "5": 1
+  },
+  "slots": [
+    {
+      "localId": "q01",
+      "type": "SCQ",
+      "difficulty": 1,
+      "skillFocus": "Смысл знаменателя",
+      "stemIdea": "Что показывает знаменатель дроби в сюжете о разрезанном целом",
+      "trapIdeas": [
+        "ученик спутал знаменатель с числителем",
+        "ученик считает знаменателем число оставшихся частей",
+        "ученик считает знаменателем число всех целых"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ],
+      "questionForm": "recall",
+      "sourceExampleRefs": [
+        "p124#349"
+      ]
+    },
+    {
+      "localId": "q02",
+      "type": "SCQ",
+      "difficulty": 2,
+      "skillFocus": "Запись закрашенной части круга",
+      "stemIdea": "Круг из равных секторов, часть закрашена",
+      "trapIdeas": [
+        "ученик записал незакрашенную часть",
+        "ученик поделил закрашенные на незакрашенные",
+        "ученик перевернул дробь"
+      ],
+      "needsIllustration": true,
+      "illustrationReason": "Дробь определяется только по рисунку круга",
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ],
+      "questionForm": "compute",
+      "sourceExampleRefs": [
+        "p124#350"
+      ]
+    },
+    {
+      "localId": "q03",
+      "type": "SCQ",
+      "difficulty": 2,
+      "skillFocus": "Запись дроби по её прочтению",
+      "stemIdea": "Дано название дроби словами, выбрать запись",
+      "trapIdeas": [
+        "ученик поменял местами числитель и знаменатель",
+        "ученик записал сумму чисел в знаменатель",
+        "ученик записал только знаменатель как целое число"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p122_1"
+      ],
+      "questionForm": "inverse",
+      "sourceExampleRefs": [
+        "p124#349"
+      ]
+    },
+    {
+      "localId": "q04",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Часть одной группы от всех предметов",
+      "stemIdea": "Букет из трёх видов цветов, найти часть неназванного вида",
+      "trapIdeas": [
+        "ученик взял в знаменатель не все предметы",
+        "ученик взял в числитель известную группу",
+        "ученик отнёс группу к остальным, а не ко всем"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ],
+      "questionForm": "word_problem",
+      "sourceExampleRefs": [
+        "p126#359"
+      ]
+    },
+    {
+      "localId": "q05",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Натуральное число дробью с заданным числителем",
+      "stemIdea": "Восстановить знаменатель в равенстве натуральное число = дробь",
+      "trapIdeas": [
+        "ученик умножил вместо деления",
+        "ученик вычел число из числителя",
+        "ученик записал само число в знаменатель"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p123_4"
+      ],
+      "questionForm": "restore",
+      "sourceExampleRefs": [
+        "p126#357"
+      ]
+    },
+    {
+      "localId": "q06",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Запись незакрашенной части фигуры",
+      "stemIdea": "Полоса из равных частей, часть закрашена; найти незакрашенную долю",
+      "trapIdeas": [
+        "ученик записал закрашенную часть",
+        "ученик отнёс незакрашенные к закрашенным",
+        "ученик перевернул дробь"
+      ],
+      "needsIllustration": true,
+      "illustrationReason": "Число частей и закрашенных видно только на рисунке",
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ],
+      "questionForm": "compute",
+      "sourceExampleRefs": [
+        "p124#350"
+      ]
+    },
+    {
+      "localId": "q07",
+      "type": "SCQ",
+      "difficulty": 5,
+      "skillFocus": "Составление целого из двух групп по разностям",
+      "stemIdea": "Двое собирали плоды; даны разности между общим и долей каждого; найти часть одного",
+      "trapIdeas": [
+        "ученик взял в числитель разность, относящуюся к самому герою",
+        "ученик принял за целое только одну из разностей",
+        "ученик отнёс долю одного к доле другого"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ],
+      "questionForm": "word_problem",
+      "sourceExampleRefs": [
+        "p126#362"
+      ]
+    },
+    {
+      "localId": "q08",
+      "type": "MCQ",
+      "difficulty": 3,
+      "skillFocus": "Частное как дробь",
+      "stemIdea": "Выбрать все верные равенства частного и дроби",
+      "trapIdeas": [
+        "ученик поставил делитель в числитель",
+        "ученик считает, что при делимом меньше делителя дробь переворачивают"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p123_3"
+      ],
+      "questionForm": "verify",
+      "sourceExampleRefs": [
+        "p124#351"
+      ]
+    },
+    {
+      "localId": "q09",
+      "type": "MCQ",
+      "difficulty": 3,
+      "skillFocus": "Дроби, равные данному натуральному числу",
+      "stemIdea": "Выбрать все дроби, равные заданному натуральному числу",
+      "trapIdeas": [
+        "ученик выбрал дробь, где число стоит в знаменателе",
+        "ученик выбрал дробь с разностью числителя и знаменателя, равной числу"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p123_4",
+        "PDF_p123_3"
+      ],
+      "questionForm": "verify",
+      "sourceExampleRefs": [
+        "p126#357"
+      ]
+    },
+    {
+      "localId": "q10",
+      "type": "MCQ",
+      "difficulty": 4,
+      "skillFocus": "Допустимые числитель и знаменатель",
+      "stemIdea": "Выбрать все верные утверждения о числителе и знаменателе",
+      "trapIdeas": [
+        "ученик считает, что знаменатель может быть нулём",
+        "ученик считает, что числитель не может быть нулём",
+        "ученик считает, что числитель всегда меньше знаменателя"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p123_2",
+        "PDF_p129_1"
+      ],
+      "questionForm": "recall"
+    },
+    {
+      "localId": "q11",
+      "type": "FILL_IN",
+      "difficulty": 3,
+      "skillFocus": "Числитель дроби, равной натуральному числу",
+      "stemIdea": "Восстановить числитель по числу и знаменателю",
+      "trapIdeas": [
+        "ученик сложил число и знаменатель",
+        "ученик записал само число"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p123_4"
+      ],
+      "questionForm": "restore",
+      "sourceExampleRefs": [
+        "p126#357"
+      ]
+    },
+    {
+      "localId": "q12",
+      "type": "FILL_IN",
+      "difficulty": 4,
+      "skillFocus": "Сколько частей докрасить до заданной дроби",
+      "stemIdea": "Прямоугольник из равных клеток, часть закрашена; сколько ещё закрасить, чтобы получить заданную дробь",
+      "trapIdeas": [
+        "ученик назвал числитель целевой дроби",
+        "ученик назвал число незакрашенных клеток"
+      ],
+      "needsIllustration": true,
+      "illustrationReason": "Число уже закрашенных клеток задаётся только рисунком",
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ],
+      "questionForm": "inverse",
+      "sourceExampleRefs": [
+        "p124#350"
+      ]
+    }
+  ],
+  "sourceQuality": {
+    "sliceStatus": "ready",
+    "unverifiedRuleIds": []
+  },
+  "notes": "Покрыты определение, числитель/знаменатель, чтение, частное и натуральное число в виде дроби. Нахождение дроби от числа (№352-354) исключено: тема 3.14 уже покрыта. Рисунки: q02, q06, q12."
+}

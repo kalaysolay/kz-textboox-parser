@@ -74,7 +74,7 @@
 | Поле патча | Значение |
 | ---------- | -------- |
 | `bodyRu`, `bodyKk`, `explanationRu`, `explanationKk`, `source` | новая строка целиком (или `null` у объяснений) |
-| `difficulty`, `needsIllustration`, `sourceRuleIds` | новое значение |
+| `difficulty`, `needsIllustration`, `figure`, `sourceRuleIds` | новое значение |
 | `options` | `[{ "label": "C", "textRu": "...", "textKk": "..." }]` — только изменённые варианты и поля |
 | `optionsOrder` | новый порядок старых меток, `["B","A","C","D"]`; метки после перестановки снова идут по порядку, `correct` едет вместе с вариантом |
 | `fillAnswers` | `[{ "placeholder": "[[1]]", "matchMode": "NUMERIC_TOLERANCE", "tolerance": 0 }]` |
@@ -101,7 +101,9 @@ node content/tools/assemble-final.js content/runs/<прогон>
 `answer_key_wrong`, `scq_multiple_correct`, `mcq_no_correct`, `fill_placeholder_mismatch`,
 `tolerance_misuse`, `fill_numeric_mode_required`, `fill_numeric_answer_invalid`,
 `mixed_script`, `kk_parity`, `kk_calque`, `answer_leak_in_body`, `matrix_mismatch`,
-`duplicate_body`, `question_form_repeated`, `out_of_scope`, `illustration_not_allowed`.
+`duplicate_body`, `question_form_repeated`, `out_of_scope`, `illustration_not_allowed`,
+`explanation_weak` (объяснение неполное или не показывает решение), `blank_inside_formula`,
+`missing_figure`, `bad_figure`.
 
 `fill_numeric_mode_required`, `fill_numeric_answer_invalid` и `mixed_script` ревьюер
 проверяет по чеклисту, не дожидаясь скрипта (смешение алфавитов в KK особенно коварно —

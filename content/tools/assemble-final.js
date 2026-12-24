@@ -17,7 +17,7 @@ import { pathToFileURL } from 'node:url';
 import { evaluate, readJson, sameValue, validateRun } from './validate-questions.js';
 
 const STATUSES = ['accepted', 'fixed', 'rejected'];
-const TEXT_FIELDS = ['bodyRu', 'bodyKk', 'explanationRu', 'explanationKk', 'source', 'difficulty', 'needsIllustration', 'sourceRuleIds'];
+const TEXT_FIELDS = ['bodyRu', 'bodyKk', 'explanationRu', 'explanationKk', 'source', 'difficulty', 'needsIllustration', 'figure', 'sourceRuleIds'];
 const LIST_FIELDS = ['options', 'optionsOrder', 'fillAnswers'];
 const META_LOCKED = ['runId', 'schemaVersion', 'sourceReliability', 'generatedAt'];
 

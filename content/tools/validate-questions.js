@@ -11,11 +11,15 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { renderScene } from './render-illustration-svg.js';
 
 const RUNS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../runs');
 const FORBIDDEN_KEYS = ['subjectId', 'topicIds', 'gradeIds', 'atomicSkillId', 'gradeId', 'topicId'];
 const PLACEHOLDER = /\[\[(\d+)\]\]/g;
+// С этой даты (по имени прогона) вопрос с рисунком обязан нести figure
+const FIGURE_SINCE = '20261224';
 
 export function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
@@ -177,7 +181,19 @@ export function questionKeys(q) {
     ...(q.fillAnswers ?? []).map((a) => `=${strictKey(a.answer)}`),
   ].sort();
   const body = strictKey(q.bodyRu);
-  return { body, full: `${body}|${answers.join('|')}` };
+  const figure = q.figure ? `|${JSON.stringify(q.figure)}` : '';
+  return { body, full: `${body}|${answers.join('|')}${figure}` };
+}
+
+/** Есть ли пропуск [[n]] внутри {…} формулы (\frac{[[1]]}{7}): он покажется буквально. */
+function blankInsideBraces(segment) {
+  let depth = 0;
+  for (const [token] of segment.matchAll(/\\.|\[\[\d+\]\]|[{}]/g)) {
+    if (token === '{') depth++;
+    else if (token === '}') depth--;
+    else if (token.startsWith('[[') && depth > 0) return true;
+  }
+  return false;
 }
 
 // ───────────────────────── индекс прогонов ─────────────────────────
@@ -217,6 +233,15 @@ function checkStructure(q, meta, report) {
   if (!q.explanationRu !== !q.explanationKk) err('kk_parity', 'объяснение заполнено только на одном языке');
   if (q.illustration != null) err('illustration_not_allowed', 'illustration должно быть null');
   if (meta.illustrationPolicy === 'none' && q.needsIllustration) err('illustration_not_allowed', 'needsIllustration при политике none');
+  if (q.figure != null) {
+    if (!q.needsIllustration) err('bad_figure', 'figure при needsIllustration: false');
+    try { renderScene(q.figure); } catch (e) { err('bad_figure', e.message); }
+  } else if (q.needsIllustration && (String(meta.runId).match(/(\d{8})-\d{4}$/)?.[1] ?? '') >= FIGURE_SINCE) {
+    err('missing_figure', 'needsIllustration без figure');
+  }
+  for (const field of ['bodyRu', 'bodyKk']) {
+    if (mathSegments(q[field] ?? '').some(blankInsideBraces)) err('blank_inside_formula', `${field}: [[n]] внутри {…} формулы`);
+  }
   const options = q.options ?? [];
   const answers = q.fillAnswers ?? [];
   if (q.type === 'FILL_IN') {
@@ -441,6 +466,18 @@ export function validateRun(runDir, { corpus, draft = false } = {}) {
     const status = new Map((review.items ?? []).map((i) => [i.localId, i.status]));
     for (const id of ids) {
       if (!['accepted', 'fixed'].includes(status.get(id))) report('error', id, 'review_mismatch', `в 05 вопрос со статусом «${status.get(id) ?? 'нет в 04'}»`);
+    }
+  }
+  const figuresFile = path.join(dir, '06-illustrations.json');
+  if (!draft && fs.existsSync(figuresFile)) {
+    // labelDx/labelDy и поля холста — оформление; всё из figure должно дойти до сцены как есть
+    const bare = (v) => JSON.parse(JSON.stringify(v ?? null, (k, x) => (k === 'labelDx' || k === 'labelDy' ? undefined : x)));
+    const items = new Map((readJson(figuresFile).items ?? []).map((i) => [i.localId, i]));
+    for (const q of questions) {
+      const item = items.get(q.localId);
+      if (!q.figure || item?.status !== 'ready') continue;
+      const changed = Object.keys(q.figure).filter((k) => !isDeepStrictEqual(bare(q.figure[k]), bare(item.scene?.[k])));
+      if (changed.length) report('error', q.localId, 'figure_mismatch', `06.scene расходится с figure: ${changed.join(', ')}`);
     }
   }
   return issues;

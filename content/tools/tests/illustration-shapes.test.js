@@ -87,3 +87,13 @@ test('bad scenes are rejected, not drawn', () => {
   ];
   for (const [scene, message] of bad) assert.throws(() => render(scene), message, JSON.stringify(scene));
 });
+
+test('fraction_grid: cells and shading are exact, bad input is refused', () => {
+  const rects = (scene) => [...render({ kind: 'fraction_grid', ...scene }).body.matchAll(/<rect [^>]*fill="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(rects({ cols: 9, shaded: 4 }), [...Array(4).fill('softB'), ...Array(5).fill('none')]);
+  assert.deepEqual(rects({ cols: 2, rows: 2, shaded: [{ row: 1, col: 1 }] }), ['none', 'none', 'none', 'softB']);
+  for (const bad of [{ cols: 4 }, { cols: 4, shaded: 5 }, { cols: 1, shaded: 0 }, { cols: 2.5, shaded: 1 }, { cols: 4, shaded: 1, label: 'x' },
+    { cols: 4, shaded: [{ row: 0, col: 4 }] }, { cols: 4, shaded: [{ row: 0, col: 0 }, { row: 0, col: 0 }] }, { cols: 24, shaded: 1, width: 200 }]) {
+    assert.throws(() => render({ kind: 'fraction_grid', ...bad }), JSON.stringify(bad));
+  }
+});

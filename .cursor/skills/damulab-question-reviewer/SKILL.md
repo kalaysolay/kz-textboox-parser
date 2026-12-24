@@ -30,7 +30,8 @@ description: >-
 ## Главный принцип: сначала решить, потом смотреть ключ
 
 1. Читаешь `bodyRu` (и `bodyKk`), **не глядя** на `options[].correct` и `fillAnswers[].answer`.
-2. Решаешь сам и записываешь результат в `solvedAnswer`.
+2. Решаешь сам и записываешь результат в `solvedAnswer`. Данные рисунка бери из `figure`
+   (не из `logs/generator.md`); `figure` не согласуется с условием или его не хватает → `bad_figure`.
    Для арифметики считать **явно** — по шагам в журнале или маленьким скриптом, не «на глаз»;
    деление в столбик и многозначные операции — обязательно проверяемо.
 3. Только потом открываешь ключ, пишешь `keyAnswer` (например `"B — 7"` или `"[[1]] = 306"`)
@@ -122,7 +123,8 @@ description: >-
 `answer_key_wrong`, `scq_multiple_correct`, `mcq_no_correct`, `fill_placeholder_mismatch`,
 `tolerance_misuse`, `fill_numeric_mode_required`, `fill_numeric_answer_invalid`,
 `mixed_script`, `kk_parity`, `kk_calque`, `answer_leak_in_body`, `matrix_mismatch`,
-`duplicate_body`, `question_form_repeated`, `out_of_scope`, `illustration_not_allowed`.
+`duplicate_body`, `question_form_repeated`, `out_of_scope`, `illustration_not_allowed`,
+`explanation_weak`, `blank_inside_formula`, `missing_figure`, `bad_figure`.
 Severity: `blocker` | `major` | `minor`.
 
 ## Что чинить, а что отклонять

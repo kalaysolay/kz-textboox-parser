@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "runId": "math-5-obyknovennaya-drob-20261224-0900",
+  "textbook": {
+    "path": "parsed_outputs/математика/5 класс/math_aldamuratova_5grade_part1_parsed_v2.json",
+    "pdfPath": "sources/математика/5 класс/Математика Алдамуратова Т. учебник для 5 класса Часть 1.pdf",
+    "titleRu": "Математика. Учебник для учащихся 5 класса общеобразовательной школы",
+    "authorsShort": "Алдамуратова",
+    "grade": 5,
+    "part": 1,
+    "publisher": "Атамура",
+    "year": 2017
+  },
+  "unit": {
+    "lessonNo": 23,
+    "section": "III",
+    "sectionTitle": "Обыкновенные дроби и действия над ними",
+    "topicCode": "3.1",
+    "topicTitle": "Обыкновенная дробь. Чтение и запись обыкновенных дробей",
+    "pageStart": 122,
+    "pageEnd": 129,
+    "supplementary": false
+  },
+  "textbookRef": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+  "rules": [
+    {
+      "ruleId": "PDF_p129_1",
+      "name": "Определение обыкновенной дроби",
+      "statement": "Обыкновенной дробью называется число, состоящее из нескольких равных частей единицы (в том числе и из одной части).",
+      "formula": null,
+      "sourcePages": [
+        129
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p.129 (pdfOffset=0), pdftoppm 80 dpi"
+    },
+    {
+      "ruleId": "PDF_p123_1",
+      "name": "Знаменатель и числитель",
+      "statement": "Число под чертой дроби показывает, на сколько равных частей разделено целое. Его называют знаменателем дроби. Число над чертой дроби показывает, сколько таких частей взято. Его называют числителем дроби.",
+      "formula": null,
+      "sourcePages": [
+        123
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p.123 (pdfOffset=0), pdftoppm 80 dpi"
+    },
+    {
+      "ruleId": "PDF_p123_2",
+      "name": "Значения числителя и знаменателя",
+      "statement": "Запишем с помощью букв обыкновенную дробь a/b, где a – натуральное число или нуль; b – натуральное число.",
+      "formula": "a/b",
+      "sourcePages": [
+        123
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p.123 (pdfOffset=0), pdftoppm 80 dpi"
+    },
+    {
+      "ruleId": "PDF_p122_1",
+      "name": "Чтение обыкновенной дроби",
+      "statement": "При чтении обыкновенной дроби сначала читают число над чертой – количественное числительное в женском роде. Затем читают число под чертой – порядковое числительное.",
+      "formula": null,
+      "sourcePages": [
+        122
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p.122 (pdfOffset=0), pdftoppm 80 dpi"
+    },
+    {
+      "ruleId": "PDF_p123_3",
+      "name": "Частное в виде дроби",
+      "statement": "Частное от деления натуральных чисел можно записывать в виде дроби, числитель которой равен делимому, а знаменатель – делителю.",
+      "formula": "a:b = a/b",
+      "sourcePages": [
+        123
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p.123 (pdfOffset=0), pdftoppm 80 dpi"
+    },
+    {
+      "ruleId": "PDF_p123_4",
+      "name": "Натуральное число в виде дроби",
+      "statement": "Любое натуральное число можно представить в виде обыкновенной дроби с любым натуральным знаменателем.",
+      "formula": "3 = 3/1 = 12/4",
+      "sourcePages": [
+        123
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p.123 (pdfOffset=0), pdftoppm 80 dpi"
+    }
+  ],
+  "verbatimExamples": [
+    {
+      "exactPage": 122,
+      "text": "На рисунке 3.2 закрашены: 1/4 круга, 2/5 круга, 4/8 круга.",
+      "taskType": "geometry",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": "круги с секторами"
+    },
+    {
+      "exactPage": 124,
+      "text": "349. Прочитайте дроби: 3/4, 5/6, 3/7, 4/9, 8/5, 91/100. Назовите числитель и знаменатель каждой дроби. Объясните, что они означают.",
+      "taskType": "calculation",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 124,
+      "text": "350. Запишите в виде дроби: 1) Какая часть фигуры закрашена (рис. 3.3)? 2) Какая часть фигуры не закрашена?",
+      "taskType": "geometry",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 124,
+      "text": "351. 1) Запишите частное в виде дроби: 7 : 12; 9 : 11; 8 : 7; 14 : 20; 30 : 41; 61 : 100.",
+      "taskType": "calculation",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 126,
+      "text": "357. Восстановите равенство, подставив вместо звездочек нужное число. Данное натуральное число запишите в виде дроби. 1) 2 = */3; 2 = 14/*;",
+      "taskType": "calculation",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 126,
+      "text": "359. В букете 5 гвоздик, 13 веток жасмина и несколько роз. Какую часть букета составляют розы, если в букете всего 27 цветов?",
+      "taskType": "word_problem",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 126,
+      "text": "362. Марина и Лиза собирали груши. Число собранных ими груш на 11 больше числа груш, собранных Мариной, и на 7 больше, собранных Лизой. Какую часть всех груш собрала Марина? Какую часть собрала Лиза?",
+      "taskType": "word_problem",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 126,
+      "text": "363. Прямоугольник вначале был разделен на 3 равные части. Потом каждая из этих частей была разделена на 4 равные части и 5 таких частей были закрашены. Чему равна площадь прямоугольника, если были закрашены 20 см² его площади?",
+      "taskType": "geometry",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 124,
+      "text": "352. 1) В оркестре народных инструментов 32 музыканта. Из них 3/8 – домбристы. Сколько домбристов в оркестре?",
+      "taskType": "word_problem",
+      "confidence": "high_verbatim",
+      "usable": false,
+      "note": "нахождение дроби от числа — тема 3.14, уже покрыта"
+    }
+  ],
+  "structuralExamples": [
+    {
+      "taskType": "geometry",
+      "template": "Фигура разделена на равные части, часть закрашена. Запишите дробью закрашенную и незакрашенную часть.",
+      "expectedSkill": "Числитель и знаменатель по рисунку"
+    },
+    {
+      "taskType": "calculation",
+      "template": "Восстановите равенство n = */k или n = m/*.",
+      "expectedSkill": "Натуральное число в виде дроби"
+    },
+    {
+      "taskType": "word_problem",
+      "template": "Даны количества по группам и общее количество. Какую часть составляет одна группа?",
+      "expectedSkill": "Часть целого"
+    }
+  ],
+  "generatorProfile": {
+    "audience": "Учащиеся 5 класса общеобразовательных школ Республики Казахстан",
+    "taskMixRecommended": {
+      "calculation": 0.4,
+      "word_problem": 0.25,
+      "measurement": 0.1,
+      "geometry": 0.1,
+      "sets_logic": 0.15
+    },
+    "formatRules": [
+      "Три уровня сложности: А, В, С",
+      "Для дробей использовать обыкновенную запись m/n"
+    ],
+    "safetyAndScope": [
+      "Только программа 5 класса части 1",
+      "Не включать десятичные дроби, проценты, множества"
+    ]
+  },
+  "blockStructureNotes": "Теория и примеры на стр. 122-123; задания 349-374 на стр. 124-128; ключевые факты и ответы на стр. 129. Сложение/сравнение дробей и сокращение в тему не входят.",
+  "sliceStatus": "ready",
+  "recommendedMaxCount": null,
+  "gaps": [
+    "parsed R010 формулирует определение иначе, чем учебник — взят текст PDF",
+    "read-textbook-pages.js не запустился в Linux VM (pdfjs: DOMMatrix is not defined, нет linux-бинаря canvas); страницы отрендерены pdftoppm в .local/png и прочитаны визуально; manifest.json отсутствует",
+    "Казахского учебника в sources нет: казахские формулировки и topicKk — перевод; казахское чтение дроби (сначала знаменатель: «сегізден үш») в учебнике не описано"
+  ],
+  "ocrConfidence": "high"
+}

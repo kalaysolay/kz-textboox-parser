@@ -74,7 +74,7 @@ asset-import агент по `05`+`06` (скилл пока не реализо�
 | `typeMix`       | `{"SCQ": 7, "MCQ": 3, "FILL_IN": 2}`                                 |
 | `difficultyMix` | `null` → ~20 % на 1–2, ~50 % на 3, ~30 % на 4–5                       |
 | `languageMode`  | `BOTH`                                                               |
-| `topicKk`       | если пользователь не дал — возьми из учебника или предложи перевод и **подтверди** |
+| `topicKk`       | если пользователь не дал — возьми из учебника или предложи перевод и **подтверди**; пользователя нет (автономный прогон) — переведи и отметь «topicKk не подтверждён» в `logs/orchestrator.md` и отчёте |
 
 Про иллюстрации: фраза «с иллюстрациями» без деталей → **спросить**: ко всем, к каким `localId`,
 или только к визуальным (`visual-topics`). Предупредить: текст вопросов в банк v1 уходит без
@@ -107,7 +107,7 @@ content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
 | 2 | [matrix](../damulab-question-matrix/SKILL.md)                    | `00` + `01`       | `02-matrix.json`                   |
 | 3 | [generator](../damulab-question-generator/SKILL.md)              | `01` + `02`       | `03-questions.draft.json`          |
 | 4 | [reviewer](../damulab-question-reviewer/SKILL.md)                | `01` + `02` + `03`| `04-review.json` → сборка `05`     |
-| 5 | [illustrator](../damulab-question-illustrator/SKILL.md)          | `02` + `04` + `05`| `06-illustrations.json` + `illustrations/*` |
+| 5 | [illustrator](../damulab-question-illustrator/SKILL.md)          | `02` + `04` + `05` (данные рисунка — `questions[].figure`) | `06-illustrations.json` + `illustrations/*` |
 
 Роль 5 вызывай только если `illustrationPolicy` ≠ `none` и в матрице есть
 `needsIllustration: true`. Иначе пропусти.

@@ -38,6 +38,7 @@
   "source": "Алдамуратова, 5 кл, ч.1, стр. 9-13",
   "needsIllustration": false,
   "illustration": null,
+  "figure": null,
   "options": [
     { "label": "A", "textRu": "6", "textKk": "6", "correct": false },
     { "label": "B", "textRu": "7", "textKk": "7", "correct": true },
@@ -59,9 +60,12 @@
 | `source`                            | string                           | непустой; обычно `meta.textbookRef`                         |
 | `needsIllustration`                 | boolean                          | при политике `none` всегда `false`                          |
 | `illustration`                      | object \| null                   | в `03`/`05` всегда `null` (картинки живут только в `06`)    |
+| `figure`                            | object \| null                   | при `needsIllustration: true` обязателен: scene-spec рендерера (`kind` + параметры, [tools/README](../../../../content/tools/README.md)) со всем, что нужно для решения по рисунку; иначе `null` |
 | `options`                           | array                            | только SCQ/MCQ; для FILL_IN — `[]`                          |
 | `fillAnswers`                       | array                            | только FILL_IN; для SCQ/MCQ — `[]`                          |
 | `sourceRuleIds`                     | array of string                  | непустой: из какого правила/примера slice сделан вопрос     |
+
+`[[n]]` нельзя ставить внутри `{…}` формулы (`\frac{[[1]]}{7}` покажется буквально, `blank_inside_formula`): пиши в формуле `*`, а пропуск — вне `$…$`.
 
 Без `textKk` импорт вернёт `choice_option_text_required`.
 В KK-полях нет слов, где смешаны кириллица и латиница (`mixed_script`).

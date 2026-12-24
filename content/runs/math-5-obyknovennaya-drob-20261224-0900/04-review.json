@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "runId": "math-5-obyknovennaya-drob-20261224-0900",
+  "reviewedAt": "2026-12-24T10:00:00+05:00",
+  "summary": {
+    "total": 12,
+    "accepted": 8,
+    "fixed": 4,
+    "rejected": 0,
+    "rejectRate": 0
+  },
+  "items": [
+    {
+      "localId": "q01",
+      "status": "accepted",
+      "solvedAnswer": "на сколько равных частей разрезали пирог",
+      "keyAnswer": "B — На сколько равных частей разрезали пирог",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q02",
+      "status": "accepted",
+      "solvedAnswer": "3/8 (по figure: 8 секторов, 3 закрашены)",
+      "keyAnswer": "C — 3/8",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q03",
+      "status": "accepted",
+      "solvedAnswer": "7/12",
+      "keyAnswer": "A — 7/12",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q04",
+      "status": "accepted",
+      "solvedAnswer": "(20-4-7)/20 = 9/20",
+      "keyAnswer": "D — 9/20",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q05",
+      "status": "fixed",
+      "solvedAnswer": "42 : 6 = 7",
+      "keyAnswer": "B — 7",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "explanation_weak",
+          "severity": "minor",
+          "message": "Объяснение проверяет готовый ответ (42:7=6), а не показывает, как найти знаменатель"
+        }
+      ],
+      "fixApplied": "explanationRu/Kk: показан поиск знаменателя",
+      "patch": {
+        "explanationRu": "Черта дроби означает деление: $42:*=6$. Значит, знаменатель равен $42:6=7$.",
+        "explanationKk": "Бөлшек сызығы бөлуді білдіреді: $42:*=6$. Демек, бөлімі $42:6=7$-ге тең."
+      }
+    },
+    {
+      "localId": "q06",
+      "status": "accepted",
+      "solvedAnswer": "(9-4)/9 = 5/9 (по figure)",
+      "keyAnswer": "B — 5/9",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q07",
+      "status": "fixed",
+      "solvedAnswer": "T=(T-13)+(T-8) → T=21; Айдана 8/21",
+      "keyAnswer": "A — 8/21",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_calque",
+          "severity": "minor",
+          "message": "«Екеуінің барлық алмасы» — неестественный оборот, не видно, что речь о собранных яблоках"
+        }
+      ],
+      "fixApplied": "bodyKk переформулирован без изменения чисел",
+      "patch": {
+        "bodyKk": "Айдана мен Диас алма жинады. Екеуі жинаған барлық алма Айдана жинаған алмадан 13-ке, ал Диас жинаған алмадан 8-ге артық. Айдана барлық алманың қандай бөлігін жинады?"
+      }
+    },
+    {
+      "localId": "q08",
+      "status": "accepted",
+      "solvedAnswer": "верны 5:9=5/9 и 11:4=11/4",
+      "keyAnswer": "A, C",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q09",
+      "status": "accepted",
+      "solvedAnswer": "12/3=4 и 20/5=4",
+      "keyAnswer": "B, D",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q10",
+      "status": "fixed",
+      "solvedAnswer": "числитель может быть 0; может быть больше знаменателя",
+      "keyAnswer": "B, D",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_calque",
+          "severity": "minor",
+          "message": "«тең/үлкен бола алады» — калька с «может быть»; по-школьному «болуы мүмкін»"
+        }
+      ],
+      "fixApplied": "варианты B, C, D: «болуы мүмкін»",
+      "patch": {
+        "options": [
+          {
+            "label": "B",
+            "textKk": "Алымы нөлге тең болуы мүмкін"
+          },
+          {
+            "label": "C",
+            "textKk": "Бөлімі нөлге тең болуы мүмкін"
+          },
+          {
+            "label": "D",
+            "textKk": "Алымы бөлімінен үлкен болуы мүмкін"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q11",
+      "status": "fixed",
+      "solvedAnswer": "8·7 = 56",
+      "keyAnswer": "[[1]] = 56",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "blank_inside_formula",
+          "severity": "major",
+          "message": "[[1]] внутри \\frac показывается буквально"
+        }
+      ],
+      "fixApplied": "bodyRu/Kk: в дроби звёздочка, пропуск вынесен из формулы; ключ тот же",
+      "patch": {
+        "bodyRu": "Восстановите равенство $8=\\frac{*}{7}$. Какое число должно стоять вместо звёздочки? Ответ: [[1]].",
+        "bodyKk": "$8=\\frac{*}{7}$ теңдігін толықтырыңыз. Жұлдызшаның орнында қандай сан тұруы керек? Жауабы: [[1]]."
+      }
+    },
+    {
+      "localId": "q12",
+      "status": "accepted",
+      "solvedAnswer": "12·9/12 - 5 = 4 (по figure)",
+      "keyAnswer": "[[1]] = 4",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    }
+  ],
+  "duplicates": [],
+  "verdict": "ready_for_import"
+}

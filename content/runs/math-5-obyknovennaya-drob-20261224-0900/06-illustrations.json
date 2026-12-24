@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "runId": "math-5-obyknovennaya-drob-20261224-0900",
+  "sourceFinal": "05-questions.final.json",
+  "styleProfile": "aldamuratova-textbook-simple",
+  "items": [
+    {
+      "localId": "q02",
+      "status": "ready",
+      "role": "stem",
+      "sceneKind": "sector",
+      "purpose": "Круг из 8 равных секторов, 3 закрашены: без рисунка дробь не определить",
+      "answerLeakCheck": "pass",
+      "asset": {
+        "path": "illustrations/q02.svg",
+        "format": "svg",
+        "width": 420,
+        "height": 360,
+        "raster": {
+          "path": "illustrations/q02.png",
+          "format": "png"
+        }
+      },
+      "scene": {
+        "kind": "sector",
+        "showCircle": true,
+        "centerLabel": "",
+        "sectors": [
+          {
+            "fromDeg": 0,
+            "toDeg": 45,
+            "shade": true
+          },
+          {
+            "fromDeg": 45,
+            "toDeg": 90,
+            "shade": true
+          },
+          {
+            "fromDeg": 90,
+            "toDeg": 135,
+            "shade": true
+          },
+          {
+            "fromDeg": 135,
+            "toDeg": 180,
+            "shade": false
+          },
+          {
+            "fromDeg": 180,
+            "toDeg": 225,
+            "shade": false
+          },
+          {
+            "fromDeg": 225,
+            "toDeg": 270,
+            "shade": false
+          },
+          {
+            "fromDeg": 270,
+            "toDeg": 315,
+            "shade": false
+          },
+          {
+            "fromDeg": 315,
+            "toDeg": 360,
+            "shade": false
+          }
+        ]
+      },
+      "notes": "centerLabel пустой: подпись O в круге из 8 секторов не помещается и не нужна"
+    },
+    {
+      "localId": "q06",
+      "status": "ready",
+      "role": "stem",
+      "sceneKind": "fraction_grid",
+      "purpose": "Полоса из 9 равных частей, 4 закрашены: по ней находят незакрашенную долю",
+      "answerLeakCheck": "pass",
+      "asset": {
+        "path": "illustrations/q06.svg",
+        "format": "svg",
+        "width": 536,
+        "height": 88,
+        "raster": {
+          "path": "illustrations/q06.png",
+          "format": "png"
+        }
+      },
+      "scene": {
+        "kind": "fraction_grid",
+        "cols": 9,
+        "shaded": 4
+      },
+      "notes": null
+    },
+    {
+      "localId": "q12",
+      "status": "ready",
+      "role": "stem",
+      "sceneKind": "fraction_grid",
+      "purpose": "Прямоугольник 3×4, 5 клеток закрашены: исходное состояние для докрашивания",
+      "answerLeakCheck": "pass",
+      "asset": {
+        "path": "illustrations/q12.svg",
+        "format": "svg",
+        "width": 256,
+        "height": 200,
+        "raster": {
+          "path": "illustrations/q12.png",
+          "format": "png"
+        }
+      },
+      "scene": {
+        "kind": "fraction_grid",
+        "cols": 4,
+        "rows": 3,
+        "shaded": 5
+      },
+      "notes": null
+    }
+  ]
+}

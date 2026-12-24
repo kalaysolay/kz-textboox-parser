@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "runId": "math-5-obyknovennaya-drob-20261224-0900",
+  "meta": {
+    "schemaVersion": 1,
+    "runId": "math-5-obyknovennaya-drob-20261224-0900",
+    "subjectTitleRu": "Математика",
+    "subjectTitleKk": "Математика",
+    "gradeNo": 5,
+    "topicCode": "3.1",
+    "topicTitleRu": "Обыкновенная дробь. Чтение и запись обыкновенных дробей",
+    "topicTitleKk": "Жай бөлшек. Жай бөлшектерді оқу және жазу",
+    "topicSlug": "obyknovennaya-drob",
+    "atomicSkillTitleRu": null,
+    "textbookRef": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+    "illustrationPolicy": "visual-topics",
+    "sourceReliability": "verbatim"
+  },
+  "questions": [
+    {
+      "localId": "q01",
+      "type": "SCQ",
+      "difficulty": 1,
+      "bodyRu": "Пирог разрезали на 9 равных частей и 4 части съели. Что показывает число 9 в дроби $\\frac{4}{9}$?",
+      "bodyKk": "Бәлішті 9 тең бөлікке бөліп, 4 бөлігін жеді. $\\frac{4}{9}$ бөлшегіндегі 9 саны нені көрсетеді?",
+      "explanationRu": "Число под чертой — знаменатель: он показывает, на сколько равных частей разделено целое.",
+      "explanationKk": "Бөлшек сызығының астындағы сан — бөлімі: ол бүтіннің неше тең бөлікке бөлінгенін көрсетеді.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": false,
+      "illustration": null,
+      "options": [
+        {
+          "label": "A",
+          "textRu": "Сколько частей пирога съели",
+          "textKk": "Бәліштің неше бөлігі желінгенін",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "textRu": "На сколько равных частей разрезали пирог",
+          "textKk": "Бәліштің неше тең бөлікке бөлінгенін",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "textRu": "Сколько частей пирога осталось",
+          "textKk": "Бәліштің неше бөлігі қалғанын",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "textRu": "Сколько пирогов разрезали",
+          "textKk": "Неше бәліш кесілгенін",
+          "correct": false
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ]
+    },
+    {
+      "localId": "q02",
+      "type": "SCQ",
+      "difficulty": 2,
+      "bodyRu": "Круг на рисунке разделён на равные части. Какая часть круга закрашена?",
+      "bodyKk": "Суреттегі дөңгелек тең бөліктерге бөлінген. Дөңгелектің қандай бөлігі боялған?",
+      "explanationRu": "Всего 8 равных частей, закрашено 3 из них, поэтому закрашено $\\frac{3}{8}$ круга.",
+      "explanationKk": "Барлығы 8 тең бөлік, оның 3 бөлігі боялған, сондықтан дөңгелектің $\\frac{3}{8}$ бөлігі боялған.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": true,
+      "illustration": null,
+      "figure": {
+        "kind": "sector",
+        "showCircle": true,
+        "centerLabel": "",
+        "sectors": [
+          {
+            "fromDeg": 0,
+            "toDeg": 45,
+            "shade": true
+          },
+          {
+            "fromDeg": 45,
+            "toDeg": 90,
+            "shade": true
+          },
+          {
+            "fromDeg": 90,
+            "toDeg": 135,
+            "shade": true
+          },
+          {
+            "fromDeg": 135,
+            "toDeg": 180,
+            "shade": false
+          },
+          {
+            "fromDeg": 180,
+            "toDeg": 225,
+            "shade": false
+          },
+          {
+            "fromDeg": 225,
+            "toDeg": 270,
+            "shade": false
+          },
+          {
+            "fromDeg": 270,
+            "toDeg": 315,
+            "shade": false
+          },
+          {
+            "fromDeg": 315,
+            "toDeg": 360,
+            "shade": false
+          }
+        ]
+      },
+      "options": [
+        {
+          "label": "A",
+          "textRu": "$\\frac{5}{8}$",
+          "textKk": "$\\frac{5}{8}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "textRu": "$\\frac{3}{5}$",
+          "textKk": "$\\frac{3}{5}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "textRu": "$\\frac{3}{8}$",
+          "textKk": "$\\frac{3}{8}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "textRu": "$\\frac{8}{3}$",
+          "textKk": "$\\frac{8}{3}$",
+          "correct": false
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ]
+    },
+    {
+      "localId": "q03",
+      "type": "SCQ",
+      "difficulty": 2,
+      "bodyRu": "Какая запись соответствует дроби «семь двенадцатых»?",
+      "bodyKk": "«Он екіден жеті» бөлшегі қалай жазылады?",
+      "explanationRu": "В русском названии сначала звучит числитель (семь), затем знаменатель (двенадцатых).",
+      "explanationKk": "Қазақша оқығанда алдымен бөлімі (он екі), содан кейін алымы (жеті) айтылады.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": false,
+      "illustration": null,
+      "options": [
+        {
+          "label": "A",
+          "textRu": "$\\frac{7}{12}$",
+          "textKk": "$\\frac{7}{12}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "textRu": "$\\frac{12}{7}$",
+          "textKk": "$\\frac{12}{7}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "textRu": "$\\frac{7}{19}$",
+          "textKk": "$\\frac{7}{19}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "textRu": "$12$",
+          "textKk": "$12$",
+          "correct": false
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p122_1"
+      ]
+    },
+    {
+      "localId": "q04",
+      "type": "SCQ",
+      "difficulty": 3,
+      "bodyRu": "В букете 20 цветов: 4 розы, 7 тюльпанов, остальные — лилии. Какую часть букета составляют лилии?",
+      "bodyKk": "Гүл шоғында 20 гүл бар: 4 раушан, 7 қызғалдақ, қалғаны лалагүл. Лалагүлдер гүл шоғының қандай бөлігін құрайды?",
+      "explanationRu": "Лилий $20-4-7=9$. Весь букет — 20 цветов, значит лилии составляют $\\frac{9}{20}$ букета.",
+      "explanationKk": "Лалагүл саны: $20-4-7=9$. Гүл шоғында барлығы 20 гүл, демек лалагүлдер оның $\\frac{9}{20}$ бөлігін құрайды.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": false,
+      "illustration": null,
+      "options": [
+        {
+          "label": "A",
+          "textRu": "$\\frac{11}{20}$",
+          "textKk": "$\\frac{11}{20}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "textRu": "$\\frac{9}{11}$",
+          "textKk": "$\\frac{9}{11}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "textRu": "$\\frac{9}{13}$",
+          "textKk": "$\\frac{9}{13}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "textRu": "$\\frac{9}{20}$",
+          "textKk": "$\\frac{9}{20}$",
+          "correct": true
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ]
+    },
+    {
+      "localId": "q05",
+      "type": "SCQ",
+      "difficulty": 3,
+      "bodyRu": "Какое число нужно записать в знаменателе вместо звёздочки: $6=\\frac{42}{*}$?",
+      "bodyKk": "Жұлдызшаның орнына бөлшектің бөліміне қандай санды жазу керек: $6=\\frac{42}{*}$?",
+      "explanationRu": "Черта дроби означает деление: $42:7=6$.",
+      "explanationKk": "Бөлшек сызығы бөлуді білдіреді: $42:7=6$.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": false,
+      "illustration": null,
+      "options": [
+        {
+          "label": "A",
+          "textRu": "$36$",
+          "textKk": "$36$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "textRu": "$7$",
+          "textKk": "$7$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "textRu": "$252$",
+          "textKk": "$252$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "textRu": "$6$",
+          "textKk": "$6$",
+          "correct": false
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p123_4"
+      ]
+    },
+    {
+      "localId": "q06",
+      "type": "SCQ",
+      "difficulty": 3,
+      "bodyRu": "Полоса на рисунке разделена на равные части. Какая часть полосы не закрашена?",
+      "bodyKk": "Суреттегі жолақ тең бөліктерге бөлінген. Жолақтың қандай бөлігі боялмаған?",
+      "explanationRu": "Всего 9 равных частей, не закрашено 5 из них: это $\\frac{5}{9}$ полосы.",
+      "explanationKk": "Барлығы 9 тең бөлік, оның 5 бөлігі боялмаған: бұл жолақтың $\\frac{5}{9}$ бөлігі.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": true,
+      "illustration": null,
+      "figure": {
+        "kind": "fraction_grid",
+        "cols": 9,
+        "shaded": 4
+      },
+      "options": [
+        {
+          "label": "A",
+          "textRu": "$\\frac{4}{9}$",
+          "textKk": "$\\frac{4}{9}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "textRu": "$\\frac{5}{9}$",
+          "textKk": "$\\frac{5}{9}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "textRu": "$\\frac{5}{4}$",
+          "textKk": "$\\frac{5}{4}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "textRu": "$\\frac{9}{5}$",
+          "textKk": "$\\frac{9}{5}$",
+          "correct": false
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ]
+    },
+    {
+      "localId": "q07",
+      "type": "SCQ",
+      "difficulty": 5,
+      "bodyRu": "Айдана и Диас собирали яблоки. Всего они собрали на 13 яблок больше, чем Айдана, и на 8 яблок больше, чем Диас. Какую часть всех яблок собрала Айдана?",
+      "bodyKk": "Айдана мен Диас алма жинады. Екеуінің барлық алмасы Айдананың алмасынан 13-ке, ал Диастың алмасынан 8-ге артық. Айдана барлық алманың қандай бөлігін жинады?",
+      "explanationRu": "Если всего на 13 больше, чем у Айданы, то 13 яблок собрал Диас, а Айдана — 8. Всего $13+8=21$, часть Айданы $\\frac{8}{21}$.",
+      "explanationKk": "Барлық алма Айдананікінен 13-ке артық болса, 13 алманы Диас, ал 8 алманы Айдана жинаған. Барлығы $13+8=21$, Айдананың үлесі $\\frac{8}{21}$.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": false,
+      "illustration": null,
+      "options": [
+        {
+          "label": "A",
+          "textRu": "$\\frac{8}{21}$",
+          "textKk": "$\\frac{8}{21}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "textRu": "$\\frac{13}{21}$",
+          "textKk": "$\\frac{13}{21}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "textRu": "$\\frac{8}{13}$",
+          "textKk": "$\\frac{8}{13}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "textRu": "$\\frac{13}{8}$",
+          "textKk": "$\\frac{13}{8}$",
+          "correct": false
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ]
+    },
+    {
+      "localId": "q08",
+      "type": "MCQ",
+      "difficulty": 3,
+      "bodyRu": "Выберите все равенства, в которых частное верно записано дробью.",
+      "bodyKk": "Бөлінді бөлшек түрінде дұрыс жазылған барлық теңдікті таңдаңыз.",
+      "explanationRu": "Делимое записывают в числитель, а делитель — в знаменатель.",
+      "explanationKk": "Бөлінгіш бөлшектің алымына, ал бөлгіш бөліміне жазылады.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": false,
+      "illustration": null,
+      "options": [
+        {
+          "label": "A",
+          "textRu": "$5:9=\\frac{5}{9}$",
+          "textKk": "$5:9=\\frac{5}{9}$",
+          "correct": true
+        },
+        {
+          "label": "B",
+          "textRu": "$3:8=\\frac{8}{3}$",
+          "textKk": "$3:8=\\frac{8}{3}$",
+          "correct": false
+        },
+        {
+          "label": "C",
+          "textRu": "$11:4=\\frac{11}{4}$",
+          "textKk": "$11:4=\\frac{11}{4}$",
+          "correct": true
+        },
+        {
+          "label": "D",
+          "textRu": "$10:7=\\frac{7}{10}$",
+          "textKk": "$10:7=\\frac{7}{10}$",
+          "correct": false
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p123_3"
+      ]
+    },
+    {
+      "localId": "q09",
+      "type": "MCQ",
+      "difficulty": 3,
+      "bodyRu": "Выберите все дроби, равные натуральному числу 4.",
+      "bodyKk": "4 натурал санына тең барлық бөлшекті таңдаңыз.",
+      "explanationRu": "Дробь равна 4, если числитель при делении на знаменатель даёт 4: $12:3=4$ и $20:5=4$.",
+      "explanationKk": "Алымын бөліміне бөлгенде 4 шықса, бөлшек 4-ке тең: $12:3=4$ және $20:5=4$.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": false,
+      "illustration": null,
+      "options": [
+        {
+          "label": "A",
+          "textRu": "$\\frac{8}{4}$",
+          "textKk": "$\\frac{8}{4}$",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "textRu": "$\\frac{12}{3}$",
+          "textKk": "$\\frac{12}{3}$",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "textRu": "$\\frac{9}{5}$",
+          "textKk": "$\\frac{9}{5}$",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "textRu": "$\\frac{20}{5}$",
+          "textKk": "$\\frac{20}{5}$",
+          "correct": true
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p123_4",
+        "PDF_p123_3"
+      ]
+    },
+    {
+      "localId": "q10",
+      "type": "MCQ",
+      "difficulty": 4,
+      "bodyRu": "Выберите все верные утверждения об обыкновенной дроби.",
+      "bodyKk": "Жай бөлшек туралы барлық дұрыс тұжырымды таңдаңыз.",
+      "explanationRu": "Числителем может быть натуральное число или нуль, знаменателем — только натуральное число. Числитель может быть и больше знаменателя, например $\\frac{8}{5}$.",
+      "explanationKk": "Алымы натурал сан немесе нөл бола алады, ал бөлімі тек натурал сан болады. Алымы бөлімінен үлкен де болуы мүмкін, мысалы $\\frac{8}{5}$.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": false,
+      "illustration": null,
+      "options": [
+        {
+          "label": "A",
+          "textRu": "Числитель всегда меньше знаменателя",
+          "textKk": "Алымы әрқашан бөлімінен кіші болады",
+          "correct": false
+        },
+        {
+          "label": "B",
+          "textRu": "Числитель может быть равен нулю",
+          "textKk": "Алымы нөлге тең бола алады",
+          "correct": true
+        },
+        {
+          "label": "C",
+          "textRu": "Знаменатель может быть равен нулю",
+          "textKk": "Бөлімі нөлге тең бола алады",
+          "correct": false
+        },
+        {
+          "label": "D",
+          "textRu": "Числитель может быть больше знаменателя",
+          "textKk": "Алымы бөлімінен үлкен бола алады",
+          "correct": true
+        }
+      ],
+      "fillAnswers": [],
+      "sourceRuleIds": [
+        "PDF_p123_2",
+        "PDF_p129_1"
+      ]
+    },
+    {
+      "localId": "q11",
+      "type": "FILL_IN",
+      "difficulty": 3,
+      "bodyRu": "Восстановите равенство: $8=\\frac{[[1]]}{7}$.",
+      "bodyKk": "Теңдікті толықтырыңыз: $8=\\frac{[[1]]}{7}$.",
+      "explanationRu": "Числитель должен при делении на 7 давать 8: $8\\cdot7=56$.",
+      "explanationKk": "Алымын 7-ге бөлгенде 8 шығуы керек: $8\\cdot7=56$.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": false,
+      "illustration": null,
+      "options": [],
+      "fillAnswers": [
+        {
+          "placeholder": "[[1]]",
+          "answer": "56",
+          "matchMode": "NUMERIC_TOLERANCE",
+          "tolerance": 0
+        }
+      ],
+      "sourceRuleIds": [
+        "PDF_p123_4"
+      ]
+    },
+    {
+      "localId": "q12",
+      "type": "FILL_IN",
+      "difficulty": 4,
+      "bodyRu": "Прямоугольник на рисунке разделён на равные клетки, часть из них закрашена. Сколько ещё клеток нужно закрасить, чтобы закрашенной стала $\\frac{9}{12}$ прямоугольника? Ответ: [[1]].",
+      "bodyKk": "Суреттегі тіктөртбұрыш тең торкөздерге бөлінген, олардың бірнешеуі боялған. Тіктөртбұрыштың $\\frac{9}{12}$ бөлігі боялған болуы үшін тағы неше торкөзді бояу керек? Жауабы: [[1]].",
+      "explanationRu": "Всего 12 клеток, нужно закрасить 9, а закрашено уже 5: $9-5=4$.",
+      "explanationKk": "Барлығы 12 торкөз, 9-ы боялуы керек, ал 5-і боялып қойған: $9-5=4$.",
+      "source": "Алдамуратова, 5 кл, ч.1, стр. 122-129",
+      "needsIllustration": true,
+      "illustration": null,
+      "figure": {
+        "kind": "fraction_grid",
+        "cols": 4,
+        "rows": 3,
+        "shaded": 5
+      },
+      "options": [],
+      "fillAnswers": [
+        {
+          "placeholder": "[[1]]",
+          "answer": "4",
+          "matchMode": "NUMERIC_TOLERANCE",
+          "tolerance": 0
+        }
+      ],
+      "sourceRuleIds": [
+        "PDF_p123_1"
+      ]
+    }
+  ],
+  "matrixDeviations": []
+}

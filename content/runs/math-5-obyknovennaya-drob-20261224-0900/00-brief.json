@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "runId": "math-5-obyknovennaya-drob-20261224-0900",
+  "createdAt": "2026-12-24T09:00:00+05:00",
+  "subjectRu": "Математика",
+  "subjectKk": "Математика",
+  "gradeNo": 5,
+  "topicRu": "Обыкновенная дробь. Чтение и запись обыкновенных дробей",
+  "topicKk": "Жай бөлшек. Жай бөлшектерді оқу және жазу",
+  "topicSlug": "obyknovennaya-drob",
+  "topicCode": "3.1",
+  "atomicSkillRu": null,
+  "atomicSkillKk": null,
+  "count": 12,
+  "typeMix": { "SCQ": 7, "MCQ": 3, "FILL_IN": 2 },
+  "difficultyMix": null,
+  "illustrationPolicy": "visual-topics",
+  "illustrationFor": [],
+  "parsedTextbookPath": "parsed_outputs/математика/5 класс/math_aldamuratova_5grade_part1_parsed_v2.json",
+  "methodistInstruction": null,
+  "languageMode": "BOTH"
+}

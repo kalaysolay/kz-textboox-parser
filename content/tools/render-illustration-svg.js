@@ -10,12 +10,12 @@
  * Supported scene.kind:
  *   coordinate_ray | number_line_decimals | angle | set_venn | set_euler | bar_chart | polygon
  *   parallelepiped | net_parallelepiped
- *   circle | sector | pie_chart | table | line_chart | protractor  (lib/illustration-shapes.js)
+ *   circle | sector | pie_chart | table | line_chart | protractor | fraction_grid  (lib/illustration-shapes.js)
  */
 
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 import { createShapeRenderers } from "./lib/illustration-shapes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1213,6 +1213,14 @@ const RENDERERS = {
   ...createShapeRenderers({ STYLE, text }),
 };
 
+/** Рисует сцену в памяти; бросает Error на неизвестном kind или негодных параметрах. */
+export function renderScene(scene) {
+  if (!scene || typeof scene !== "object" || !Object.hasOwn(RENDERERS, scene.kind)) {
+    throw new Error(`Unsupported scene.kind "${scene?.kind}". Supported: ${Object.keys(RENDERERS).join(", ")}`);
+  }
+  return RENDERERS[scene.kind](scene);
+}
+
 async function maybeWritePng(svgPath, svgText) {
   let Resvg;
   try {
@@ -1236,14 +1244,7 @@ async function maybeWritePng(svgPath, svgText) {
 async function main() {
   const args = parseArgs(process.argv);
   const scene = loadScene(args);
-  const renderer = RENDERERS[scene.kind];
-  if (!renderer) {
-    console.error(
-      `Unsupported scene.kind "${scene.kind}". Supported: ${Object.keys(RENDERERS).join(", ")}`
-    );
-    process.exit(1);
-  }
-  const { width, height, body } = renderer(scene);
+  const { width, height, body } = renderScene(scene);
   const svgText = svgWrap(width, height, body);
   const outPath = path.resolve(args.out);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
@@ -1255,7 +1256,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

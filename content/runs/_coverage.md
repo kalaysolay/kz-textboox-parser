@@ -24,7 +24,7 @@
 | Дата          | `YYYY-MM-DD`                                                               |
 | Принято       | Сколько вопросов в `05-questions.final.json`                               |
 | Отклонено     | Сколько слотов ушло в `rejected` по `04-review.json`                       |
-| Статус        | `ready` — можно грузить; `ready-unverified` — можно грузить, но правило реконструировано и нужна сверка с бумажным учебником (`meta.sourceReliability: unverified_reconstruction`); `needs_rework` — вернулось генератору; `blocked` — по теме нет ни правил, ни пригодных примеров |
+| Статус        | `ready` — можно грузить; `ready_for_asset_import` — как `ready`, плюс в `06` есть готовые картинки для asset-import; `ready-unverified` — можно грузить, но правило реконструировано и нужна сверка с бумажным учебником (`meta.sourceReliability: unverified_reconstruction`); `needs_rework` — вернулось генератору; `blocked` — по теме нет ни правил, ни пригодных примеров |
 
 ## Таблица
 
@@ -77,6 +77,7 @@
 | Математика | 5 | 7.1 | Угол. Градусная мера угла | `math-5-ugol-gradusnaya-mera-20260805-0019` | 2026-08-05 | 15 | 0 | `superseded` — не импортировать, брать `math-5-ugol-gradusnaya-mera-20260808-1230` (было: `ready_for_asset_import` (текст ready; 6 SVG/PNG в `06`; правила verbatim стр. 133–137)) |
 | Математика | 5 | 4.5 | Умножение десятичной дроби на натуральное число | `math-5-umnozhenie-des-drobi-na-nat-chislo-20260804-1400` | 2026-08-04 | 12 | 0 | `superseded` — не импортировать, брать `math-5-umnozhenie-des-drobi-na-nat-chislo-20260808-0400` (было: `ready-unverified` (правила RC_4501/RC_4502 реконструированы, нужна сверка с бумажным учебником)) |
 | Математика | 5 | 4.2 | Перевод десятичной дроби в обыкновенную, обыкновенной дроби в десятичную | `math-5-perevod-des-i-obykn-drobi-20260804-1752` | 2026-08-04 | 12 | 0 | `superseded` — не импортировать, брать `math-5-perevod-des-i-obykn-drobi-20260808-0230` (было: `ready` (правила verbatim с PDF стр. 24–29; Java seed не использовался)) |
+| Математика | 5 | 3.1 | Обыкновенная дробь. Чтение и запись обыкновенных дробей | `math-5-obyknovennaya-drob-20261224-0900` | 2026-12-24 | 12 | 0 | `ready_for_asset_import` (verbatim стр. 122–129; 3 SVG/PNG в `06`; 3 fixed) |
 
 ## Темы, сгенерированные дважды: что импортировать
 

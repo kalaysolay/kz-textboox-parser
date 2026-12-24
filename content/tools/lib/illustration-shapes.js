@@ -1,5 +1,5 @@
 /**
- * Scene kinds: circle | sector | pie_chart | table | line_chart | protractor.
+ * Scene kinds: circle | sector | pie_chart | table | line_chart | protractor | fraction_grid.
  *
  * Strict by design: unknown fields, impossible geometry, labels that do not fit
  * without overlapping and content outside the canvas throw instead of being drawn.
@@ -521,6 +521,47 @@ export function createShapeRenderers({ STYLE, text }) {
     return { width, height, body: [...shapes, ...labels, ...layout.out].join("\n") };
   }
 
+  /** fraction_grid: cols × rows equal cells (rows = 1 — полоса), shaded = count or [{row, col}] */
+  function renderFractionGrid(scene) {
+    obj(scene, "scene", [...BASE, "cols", "rows", "shaded", "cellWidth", "cellHeight"]);
+    const int = (v, where, opts) => {
+      const n = num(v, where, opts);
+      if (!Number.isInteger(n)) fail(`${where}: integer expected`);
+      return n;
+    };
+    const cols = int(scene.cols, "cols", { min: 1, max: 24 });
+    const rows = int(scene.rows, "rows", { def: 1, min: 1, max: 12 });
+    if (cols * rows < 2) fail("fraction_grid: at least 2 cells expected");
+    const cellW = num(scene.cellWidth, "cellWidth", { def: 56, min: 24, max: 120 });
+    const cellH = num(scene.cellHeight, "cellHeight", { def: 56, min: 24, max: 120 });
+    let marked;
+    if (Array.isArray(scene.shaded)) {
+      marked = new Set(scene.shaded.map((h, i) => {
+        obj(h, `shaded[${i}]`, ["row", "col"]);
+        return `${int(h.row, `shaded[${i}].row`, { min: 0, max: rows - 1 })}:${int(h.col, `shaded[${i}].col`, { min: 0, max: cols - 1 })}`;
+      }));
+      if (marked.size !== scene.shaded.length) fail("shaded: duplicate cell");
+    } else {
+      const count = int(scene.shaded, "shaded", { min: 0, max: cols * rows });
+      marked = new Set(Array.from({ length: count }, (_, i) => `${Math.floor(i / cols)}:${i % cols}`));
+    }
+    const title = str(scene.caption, "caption", "");
+    const top = title ? 40 : 16;
+    const gridW = cols * cellW;
+    const { width, height } = frame(scene, Math.max(160, gridW + 32, Math.ceil(textWidth(title, 16)) + 32), Math.max(80, top + rows * cellH + 16));
+    if (gridW > width - 4 || top + rows * cellH > height - 2) fail("fraction_grid does not fit the canvas");
+    const layout = createLayout(width, height);
+    caption(layout, scene, width);
+    const shapes = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const fill = marked.has(`${r}:${c}`) ? STYLE.fillSoftB : "none";
+        shapes.push(`  <rect x="${(width - gridW) / 2 + c * cellW}" y="${top + r * cellH}" width="${cellW}" height="${cellH}" fill="${fill}" stroke="${STYLE.stroke}" stroke-width="${sw}"/>`);
+      }
+    }
+    return { width, height, body: [...shapes, ...layout.out].join("\n") };
+  }
+
   const SERIES_STYLE = [
     { dash: null, marker: (x, y) => dot(x, y, 4.5) },
     { dash: "9 5", marker: (x, y) => `  <rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" fill="${STYLE.bg}" stroke="${STYLE.stroke}" stroke-width="${sw}"/>` },
@@ -720,5 +761,6 @@ export function createShapeRenderers({ STYLE, text }) {
     table: renderTable,
     line_chart: renderLineChart,
     protractor: renderProtractor,
+    fraction_grid: renderFractionGrid,
   };
 }

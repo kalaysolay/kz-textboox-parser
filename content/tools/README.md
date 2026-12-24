@@ -73,7 +73,8 @@ node content/tools/validate-questions.js content/runs/<run> --draft   # черн
 объяснениях. Заменённые пачки перечислены в `content/runs/_import-index.json`.
 
 Арифметика точная (BigInt-дроби), но проверяется только машиночитаемое: (не)равенства в
-вариантах, «Вычислите: $…$», «равна N», пропуски внутри формул. Текстовые задачи, геометрия
+вариантах, «Вычислите: $…$», «равна N», пропуски внутри формул. Ошибки также: `[[n]]` внутри `{…}` формулы, `figure`
+непригоден для рендерера или отсутствует при `needsIllustration` (прогоны с 2026-12-24), `06.scene` расходится с `figure`. Текстовые задачи, геометрия
 и вопросы «какое равенство показывает способ» на второй верный вариант не проверяются.
 
 ## assemble-final.js
@@ -98,9 +99,9 @@ CLI для роли `damulab-question-illustrator`.
 
 `kind`: `coordinate_ray`, `number_line_decimals`, `angle`, `set_venn`, `set_euler`,
 `bar_chart`, `polygon`, `parallelepiped`, `net_parallelepiped`, `circle`, `sector`,
-`pie_chart`, `table`, `line_chart`, `protractor`.
+`pie_chart`, `table`, `line_chart`, `protractor`, `fraction_grid`.
 
-### `circle`, `sector`, `pie_chart`, `table`, `line_chart`, `protractor`
+### `circle`, `sector`, `pie_chart`, `table`, `line_chart`, `protractor`, `fraction_grid`
 
 Проверка строгая: неизвестное поле, невозможная геометрия, подпись без свободного места или
 выход за холст — ошибка, файл не пишется. Углы в градусах против часовой стрелки от оси x
@@ -110,11 +111,12 @@ CLI для роли `damulab-question-illustrator`.
 | kind | Поля (`?` — необязательное) |
 |------|------|
 | `circle` | `cx? cy? radius? disk?`, `centerLabel?` (`O`), `showCenter?`; `points?: [{id, deg, t?, dot?, showLabel?}]` — `t` доля радиуса: `1` на окружности, `≤0.9` внутри, `≥1.1` снаружи; `segments?: [{from, to, label?, dashed?}]` — id точек или центра (радиус, диаметр, отрезок); `arcs?: [{from, to, label?}]` — против часовой |
-| `sector` | `sectors: [{fromDeg, toDeg, shade?, label?}]` — без пересечений, `toDeg > fromDeg`; `points?: [{id, deg}]`; `centerLabel?`, `showCircle?`, `cx? cy? radius?` |
+| `sector` | `sectors: [{fromDeg, toDeg, shade?, label?}]` — без пересечений, `toDeg > fromDeg`; `points?: [{id, deg}]`; `centerLabel?` (по умолчанию `O`; для долей круга ставь `""`), `showCircle?`, `cx? cy? radius?` |
 | `pie_chart` | `slices: [{label?, value}]` (2–6, по часовой от 12 ч); `total?` — сверка суммы; `showPercent?` (по умолчанию нет); `cx? cy? radius?` |
 | `table` | `rows: [[строка \| число \| null]]`; `headerRow? headerCol? cellWidth? cellHeight?`, `highlight?: [{row, col}]` |
 | `line_chart` | `categories: []`, `series: [{id?, values: []}]` (до 3, при нескольких `id` обязателен); `yMin? yMax? yStep? minorStep?`, `xLabel? yLabel?`, `showValues?` (без него значение обязано лежать на линии сетки) |
 | `protractor` | `rays?: [{deg, label?}]` (`deg` 0…180), `vertexLabel?`, `scales?: both\|inner\|outer`, `radius?` (≥180). Градусную меру вывести нельзя |
+| `fraction_grid` | полоса или сетка равных клеток: `cols` (1…24), `rows?` (1), `shaded` — число клеток слева направо, сверху вниз, или `[{row, col}]`; `cellWidth? cellHeight?` |
 
 Утечку ответа рендерер не распознаёт: `label`, `showValues`, `showPercent`, `highlight`,
 `shade` — на совести автора сцены.

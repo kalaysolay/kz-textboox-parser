@@ -78,7 +78,9 @@
 Допустимые `sceneKind`:
 `coordinate_ray`, `number_line_decimals`, `set_euler`, `set_venn`, `angle`,
 `protractor`, `polygon`, `bar_chart`, `line_chart`, `pie_chart`, `table`, `circle`, `sector`,
-`parallelepiped`, `net_parallelepiped`.
+`parallelepiped`, `net_parallelepiped`, `fraction_grid`.
+
+Если у вопроса в `05` есть `figure`, `scene` обязан повторять его поля (`figure_mismatch`).
 
 Правила отбора слотов:
 - только `needsIllustration: true` в `02-matrix.json`;

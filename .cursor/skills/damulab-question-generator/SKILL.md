@@ -159,6 +159,8 @@ FILL_IN:
 
 - `source` заполняется **всегда** — обычно `meta.textbookRef` (учебник + страницы из slice).
 - Формулы — KaTeX (`$...$`), в JSON обратные слэши экранировать: `"$\\frac{3}{8}$"`.
+- `needsIllustration: true` → заполни `figure` (иначе `null`): scene-spec нужного `kind` из
+  [tools/README](../../../content/tools/README.md), доли — `fraction_grid` или `sector`.
 - `needsIllustration` копируется из слота; `illustration` в черновике **всегда `null`**
   (файлы рисует illustrator в `06` после ревью). Маркеры `{{IMG:…}}` в тексте запрещены.
 
@@ -176,6 +178,7 @@ FILL_IN:
 
 ## Чеклист перед сдачей `03-questions.draft.json`
 
+- [ ] `node content/tools/validate-questions.js content/runs/<run> --draft` — 0 ошибок
 - [ ] `schemaVersion: 1`, `runId`, блок `meta` как в `05` (см. question.md)
 - [ ] число вопросов = число слотов; `localId` совпадают со слотами один в один
 - [ ] распределение `type` и `difficulty` совпало с матрицей (иначе — `matrixDeviations`)

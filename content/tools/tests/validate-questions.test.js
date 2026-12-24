@@ -99,3 +99,24 @@ test('слово «ошибка» во вводной не переворачи�
     assert.ok(!found.includes('answer_key_wrong') && !found.includes('second_correct_option'), `${name}: ${found}`);
   }
 });
+
+test('figure обязателен и проверяется рендерером; пропуск внутри {} — ошибка', (t) => {
+  const pic = (figure) => question({ needsIllustration: true, ...(figure && { figure }) });
+  const run = makeRuns(t, {
+    'a-20261224-0000': [pic()],
+    'b-20261224-0000': [pic({ kind: 'fraction_grid', cols: 4, shaded: 9 })],
+    'c-20261224-0000': [pic({ kind: 'fraction_grid', cols: 4, shaded: 1 })],
+    'd-20260101-0000': [pic()],
+    'e-20261224-0000': [question({ type: 'FILL_IN', bodyRu: '$8=\\frac{[[1]]}{7}$', bodyKk: '$8{,}0=[[1]]$', options: [], fillAnswers: [{ placeholder: '[[1]]', answer: '56', matchMode: 'NUMERIC_TOLERANCE', tolerance: 0 }] })],
+  });
+  const found = (name) => codes(validateRun(run(name), { corpus: [] }));
+  assert.deepEqual(found('a-20261224-0000'), ['missing_figure']);
+  assert.deepEqual(found('b-20261224-0000'), ['bad_figure']);
+  assert.deepEqual(found('c-20261224-0000'), []);
+  assert.deepEqual(found('d-20260101-0000'), []);
+  assert.ok(found('e-20261224-0000').includes('blank_inside_formula'));
+  assert.equal(found('e-20261224-0000').filter((c) => c === 'blank_inside_formula').length, 1);
+  fs.writeFileSync(path.join(run('c-20261224-0000'), '06-illustrations.json'),
+    JSON.stringify({ items: [{ localId: 'q01', status: 'ready', scene: { kind: 'fraction_grid', cols: 4, shaded: 2 } }] }));
+  assert.deepEqual(found('c-20261224-0000'), ['figure_mismatch']);
+});
