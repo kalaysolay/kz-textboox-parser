@@ -48,7 +48,10 @@ test('a guessed question blocks the run until the wording changes and is re-chec
     return run('blind', 'check', dir).status;
   };
   assert.deepEqual(codes(), ['blind_missing']);
-  assert.equal(solve('elimination'), 1);
+  assert.equal(solve('elimination'), 0);
+  assert.equal(run('blind', 'view', dir).status, 0);
+  assert.equal(run('blind', 'check', dir).status, 2, 'после view старые ответы не действуют');
+  assert.equal(solve('clue'), 1);
   assert.deepEqual(codes(), ['guessable']);
   assert.equal(solve('skill'), 1, 'повторный прогон той же редакции замечание не снимает');
 
@@ -59,6 +62,7 @@ test('a guessed question blocks the run until the wording changes and is re-chec
   assert.equal(solve('skill'), 0);
   assert.deepEqual(codes(), []);
   assert.equal(read('03b-blind.json').items.length, 2);
+  assert.equal(solve('elimination'), 0);
   assert.equal(solve('любой'), 2);
 });
 

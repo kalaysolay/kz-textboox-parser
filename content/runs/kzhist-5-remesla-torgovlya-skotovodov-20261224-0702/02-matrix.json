@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "runId": "kzhist-5-remesla-torgovlya-skotovodov-20261224-0702",
+  "typeMixPlanned": {
+    "SCQ": 7,
+    "MCQ": 3,
+    "FILL_IN": 2
+  },
+  "difficultyMixPlanned": {
+    "1": 1,
+    "2": 2,
+    "3": 6,
+    "4": 2,
+    "5": 1
+  },
+  "slots": [
+    {
+      "localId": "q01",
+      "type": "SCQ",
+      "difficulty": 1,
+      "skillFocus": "Материал литейных форм",
+      "stemIdea": "Из чего делали формы для отливки",
+      "trapIdeas": [
+        "путает материал формы с металлом изделия",
+        "называет материал другого ремесла (дерево, кость)"
+      ],
+      "answerFact": "формы из камня и глины",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p90_2"
+      ],
+      "questionForm": "recall"
+    },
+    {
+      "localId": "q02",
+      "type": "SCQ",
+      "difficulty": 2,
+      "skillFocus": "Регион находок",
+      "stemIdea": "Где особенно много находок котлов и жертвенников",
+      "trapIdeas": [
+        "путает с районами добычи металла",
+        "называет другой регион Казахстана"
+      ],
+      "answerFact": "Жетысу",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p90_3"
+      ],
+      "questionForm": "recall"
+    },
+    {
+      "localId": "q03",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Причина обмена",
+      "stemIdea": "Почему возник обмен между двумя видами общин",
+      "trapIdeas": [
+        "следствие вместо причины",
+        "приписывает дань или переход к земледелию"
+      ],
+      "answerFact": "разные хозяйства и разные продукты",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p92_2"
+      ],
+      "questionForm": "explain"
+    },
+    {
+      "localId": "q04",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Повод весенних и осенних праздников",
+      "stemIdea": "Почему праздники проводили весной и осенью",
+      "trapIdeas": [
+        "связывает с земледельческим циклом",
+        "связывает с торговлей или рудниками"
+      ],
+      "answerFact": "начало перекочёвки и конец летнего сезона",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p91_2"
+      ],
+      "questionForm": "explain"
+    },
+    {
+      "localId": "q05",
+      "type": "SCQ",
+      "difficulty": 4,
+      "skillFocus": "Опознать находку по описанию",
+      "stemIdea": "Описание подноса на ножках с хищниками",
+      "trapIdeas": [
+        "путает с другим жертвенником того же параграфа",
+        "путает с другим бронзовым изделием"
+      ],
+      "answerFact": "семиреченский алтарь",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p90_5"
+      ],
+      "questionForm": "apply"
+    },
+    {
+      "localId": "q06",
+      "type": "MCQ",
+      "difficulty": 3,
+      "skillFocus": "Свойства жертвенников",
+      "stemIdea": "Какие утверждения о жертвенниках верны",
+      "trapIdeas": [
+        "приписывает функцию литейной формы",
+        "считает их неперевозимыми"
+      ],
+      "answerFact": "церемонии и разные размеры",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p90_4"
+      ],
+      "questionForm": "verify"
+    },
+    {
+      "localId": "q07",
+      "type": "MCQ",
+      "difficulty": 4,
+      "skillFocus": "Изменения позднего этапа",
+      "stemIdea": "Чем поздний этап отличался от раннего",
+      "trapIdeas": [
+        "обратное направление изменения",
+        "замена материала, которой не было"
+      ],
+      "answerFact": "стандартные наконечники, малые зеркала, больше железа",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p91_4"
+      ],
+      "questionForm": "compare"
+    },
+    {
+      "localId": "q08",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Опознать технику ювелира",
+      "stemIdea": "Фигурка выглядит золотой, внутри дерево",
+      "trapIdeas": [
+        "соседняя ювелирная техника"
+      ],
+      "answerFact": "обкладка листовым золотом",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p92_1"
+      ],
+      "questionForm": "apply"
+    },
+    {
+      "localId": "q09",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Жертвенники савроматов против сакских",
+      "stemIdea": "Сакские из бронзы, а у савроматов",
+      "trapIdeas": [
+        "переносит материал сакских изделий",
+        "называет другой материал ремесла"
+      ],
+      "answerFact": "каменные блюда",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p91_1"
+      ],
+      "questionForm": "compare"
+    },
+    {
+      "localId": "q10",
+      "type": "MCQ",
+      "difficulty": 5,
+      "skillFocus": "Степной путь и дальняя торговля",
+      "stemIdea": "Проверить утверждения о степном пути",
+      "trapIdeas": [
+        "сужает маршрут",
+        "сдвигает время"
+      ],
+      "answerFact": "ковры по пути и отрезок через Казахстан",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p92_3"
+      ],
+      "questionForm": "verify"
+    },
+    {
+      "localId": "q11",
+      "type": "FILL_IN",
+      "difficulty": 3,
+      "skillFocus": "Автор описания пути",
+      "stemIdea": "Имя историка, описавшего путь",
+      "trapIdeas": [],
+      "answerFact": "Геродот",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p92_4"
+      ],
+      "questionForm": "restore"
+    },
+    {
+      "localId": "q12",
+      "type": "FILL_IN",
+      "difficulty": 2,
+      "skillFocus": "Век формирования направлений пути",
+      "stemIdea": "Номер века до н.э.",
+      "trapIdeas": [],
+      "answerFact": "2",
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p93_1"
+      ],
+      "questionForm": "restore"
+    }
+  ],
+  "sourceQuality": {
+    "sliceStatus": "ready",
+    "unverifiedRuleIds": []
+  },
+  "notes": "Шесть форм по два слота; 9 слотов по ремёслам и культуре, 4 темы торговли (q03, q10-q12)."
+}

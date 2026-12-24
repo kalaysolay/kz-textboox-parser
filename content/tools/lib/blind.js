@@ -4,9 +4,12 @@ import { createHash } from 'node:crypto';
 /** Прогоны с этой метки (по имени папки) без слепой проверки не проходят. */
 export const BLIND_SINCE = '20261224-1200';
 export const runStamp = (runId) => String(runId ?? '').match(/\d{8}-\d{4}$/)?.[0] ?? '';
-/** Решено «не тем способом»: по подсказке или отсевом без знания предмета. */
-export const FLAG_BASES = ['clue', 'elimination'];
-export const BASES = ['skill', 'unsure', ...FLAG_BASES];
+/**
+ * Блокирует только подсказка в самой формулировке. Отсев (elimination) — предупреждение: сильная модель
+ * отсеивает неверные варианты эрудицией, которой у ученика нет.
+ */
+export const FLAG_BASES = ['clue'];
+export const BASES = ['skill', 'unsure', 'elimination', ...FLAG_BASES];
 
 /** Только то, что увидит ученик. Ключи, объяснения, source и ссылки на правила не копируются. */
 export function blindItem(q) {
@@ -53,6 +56,8 @@ export function blindFindings(questions, record) {
     const seen = (record?.items ?? []).filter((i) => i.localId === q.localId && i.hash === hash);
     if (!seen.length) found.push({ id: q.localId, code: 'blind_missing', message: 'нет слепой проверки этой редакции (content/tools/blind.js)' });
     const flagged = seen.find((i) => i.correct && FLAG_BASES.includes(i.basis));
+    const weak = !flagged && seen.find((i) => i.correct && i.basis === 'elimination');
+    if (weak) found.push({ id: q.localId, level: 'warning', code: 'blind_elimination', message: `решён отсевом: ${weak.note ?? ''}` });
     if (flagged) found.push({ id: q.localId, code: 'guessable', message: `угадан без учебника (${flagged.basis}): ${flagged.note ?? ''} — исправить патчем или rejected` });
   }
   return found;

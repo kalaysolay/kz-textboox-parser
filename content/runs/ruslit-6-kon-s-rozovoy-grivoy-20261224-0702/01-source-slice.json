@@ -1,0 +1,400 @@
+{
+ "schemaVersion": 1,
+ "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0702",
+ "textbook": {
+  "path": "parsed_outputs/русская литература/6 класс/russian_literature_rygalova_6grade_parsed_v3.json",
+  "pdfPath": "sources/русская литература/6 класс/Русская Литра 6 класс Л.С. Рыгалова, Д.А. Берденова, С.Ж. Еримбетова.pdf",
+  "titleRu": "Русская литература. Учебник для 6 класса",
+  "authorsShort": "Рыгалова",
+  "grade": 6,
+  "part": null,
+  "publisher": "Атамұра",
+  "year": 2018
+ },
+ "unit": {
+  "lessonNo": null,
+  "section": "III",
+  "sectionTitle": "Нравственный выбор человека",
+  "topicCode": null,
+  "topicTitle": "В. П. Астафьев. Конь с розовой гривой",
+  "pageStart": 157,
+  "pageEnd": 167,
+  "supplementary": false
+ },
+ "textbookRef": "Рыгалова, 6 кл, стр. 157-167",
+ "rules": [
+  {
+   "ruleId": "PDF_p157_1",
+   "name": "Об авторе",
+   "statement": "Виктор Петрович Астафьев (1924–2001) — писатель, фронтовик, мастер деревенской и военно-патриотической прозы. «…мне надо рассказывать о своих земляках, о своих односельчанах, о бабушке и дедушке и прочей родне…»",
+   "formula": null,
+   "sourcePages": [
+    157
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-157 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p157_2",
+   "name": "Уговор о прянике",
+   "statement": "«Наберёшь туесок. Я повезу свои ягоды в город, твои тоже продам и куплю тебе пряник». — «Конём, баба?» «Пряник конём! Это ж мечта всех деревенских малышей».",
+   "formula": null,
+   "sourcePages": [
+    157
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-157 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p158_1",
+   "name": "Что значит пряник",
+   "statement": "«С таким конём сразу почёту сколько, внимания! Ребята левонтьевские к тебе так и этак ластятся… чтоб только им позволили потом откусить от коня либо лизнуть его».",
+   "formula": null,
+   "sourcePages": [
+    158
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-158 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p158_2",
+   "name": "Семья Левонтия",
+   "statement": "Левонтий получал деньги раз в десять–пятнадцать дней, и «начинался пир горой». Васеня возвращала долг и обсчитывалась; бабушка: «Ты как же с деньгами-то обращаешься, чучело безглазое!»",
+   "formula": null,
+   "sourcePages": [
+    158,
+    159
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-158 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p159_1",
+   "name": "Начало сбора ягод",
+   "statement": "Ребятишки по пути дрались, объели чужой огород. «Я брал старательно и скоро покрыл дно аккуратненького туеска стакана на два-три». «Бабушка говорила: главное в ягодах — закрыть дно посудины».",
+   "formula": null,
+   "sourcePages": [
+    159
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-159 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p160_1",
+   "name": "Драка братьев",
+   "statement": "Старшой увидел, что младшие едят ягоды; Санька с ним подрался, «всю землянику раздавили»; старшой собрал давленые ягоды и съел.",
+   "formula": null,
+   "sourcePages": [
+    159,
+    160
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-160 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p160_2",
+   "name": "Подначка Саньки",
+   "statement": "Санька: «Бабушки Петровны испугался!» — «Скажи уж лучше — боишься её и ещё жадный!» Мальчик: «А хочешь, все ягоды съем?» — «сразу покаялся, понял, что попался на уду».",
+   "formula": null,
+   "sourcePages": [
+    160
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-160 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p161_1",
+   "name": "Ягоды съедены",
+   "statement": "Чтобы не «спасовать… не опозориться», он высыпал ягоды: «Вот! Ешьте вместе со мной!» «Жалко ягод… Но я напустил на себя отчаянность… Я ещё у бабушки калач украду!»",
+   "formula": null,
+   "sourcePages": [
+    161
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-161 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p161_2",
+   "name": "Совет Саньки",
+   "statement": "«Ты в туес травы натолкай, сверху ягод — и готово дело!»",
+   "formula": null,
+   "sourcePages": [
+    161
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-161 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p161_3",
+   "name": "Страх в лесу",
+   "statement": "Оставшись один, мальчик боится тайги, пещеры, домовых и змей.",
+   "formula": null,
+   "sourcePages": [
+    161,
+    162
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-161 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p162_1",
+   "name": "Обман удался",
+   "statement": "Набил туесок травой и заложил ягодами; бабушка: «Уж куплю я тебе пряник, самый большущий. И пересыпать ягодки твои не стану к своим, прямо в этом туеске увезу…»",
+   "formula": null,
+   "sourcePages": [
+    162
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-162 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p162_2",
+   "name": "Шантаж Саньки",
+   "statement": "«А я расскажу Петровне!» — «Принеси калач, тогда не расскажу». Мальчик тайком носил Саньке калачи, «пока Санька не нажрался».",
+   "formula": null,
+   "sourcePages": [
+    162
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-162 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p162_3",
+   "name": "Муки совести",
+   "statement": "«Бабушку надул. Калачи украл! Что только будет?» Он хочет всё рассказать, но «Жалко будить, устала бабушка» и решает подкараулить её утром; засыпает.",
+   "formula": null,
+   "sourcePages": [
+    162,
+    163
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-162 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p163_1",
+   "name": "Ожидание у реки",
+   "statement": "Пейзаж ясного летнего дня и тревога: «И зачем я так сделал? Зачем послушался левонтьевских?» «Мама утонула… Я нынче сирота».",
+   "formula": null,
+   "sourcePages": [
+    163
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-163 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p164_1",
+   "name": "Возвращение бабушки",
+   "statement": "Увидев бабушку в лодке, мальчик убегает по берегу; ночует в кладовке. Утром видит, что накрыт дедушкиным полушубком: дедушка приехал ночью — «Красота!»",
+   "formula": null,
+   "sourcePages": [
+    163,
+    164
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-164 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p164_2",
+   "name": "Обман раскрылся в городе",
+   "statement": "Бабушка рассказывает про «культурную дамочку, в шляпке», купившую все ягоды: «Ягодки-то, говорю, сиротинка горемышный собирал…»",
+   "formula": null,
+   "sourcePages": [
+    164
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-164 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p165_1",
+   "name": "Дед",
+   "statement": "Дед «по голове меня погладил», подмигнул: «терпи и не робей», и «Чего голоднай-то лежишь? Попроси прощенья… Ступай».",
+   "formula": null,
+   "sourcePages": [
+    165
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-165 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p165_2",
+   "name": "Прощение начинается",
+   "statement": "«Я больше… Я больше…» — бабушка: «Ладно уж, умывайся да садись трескать!» — «всё ещё непримиримо, но уже без грозы».",
+   "formula": null,
+   "sourcePages": [
+    165
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-165 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p166_1",
+   "name": "Нотация и раскаяние",
+   "statement": "Дед ищет заделье, чтобы не оставлять внука одного с «генералом». Мальчик заревел, «не просто раскаиваясь, а испугавшись, что пропал, что ни прощенья, ни возврата нету…»",
+   "formula": null,
+   "sourcePages": [
+    166
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-166 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p167_1",
+   "name": "Конь на столе",
+   "statement": "«По скоблёному кухонному столу… скакал белый конь с розовой гривой». Бабушка: «Бери, бери, чё смотришь? Глядишь, зато ещё когда омманешь баушку…»",
+   "formula": null,
+   "sourcePages": [
+    167
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-167 (pdfOffset=0)"
+  },
+  {
+   "ruleId": "PDF_p167_2",
+   "name": "Память на всю жизнь",
+   "statement": "«Сколько лет с тех пор прошло!.. а я всё не могу забыть бабушкиного пряника — того дивного коня с розовой гривой».",
+   "formula": null,
+   "sourcePages": [
+    167
+   ],
+   "origin": "verbatim_from_pdf",
+   "binding": "page_in_range",
+   "role": "primary",
+   "confidence": "high_verbatim",
+   "needsManualCheck": false,
+   "evidence": "png p-167 (pdfOffset=0)"
+  }
+ ],
+ "verbatimExamples": [
+  {
+   "exactPage": 167,
+   "text": "Выделите главных персонажей, опишите и охарактеризуйте их.",
+   "taskType": "text_analysis",
+   "confidence": "high_verbatim",
+   "usable": false,
+   "note": "открытое задание, не источник ключа"
+  },
+  {
+   "exactPage": 167,
+   "text": "Для чего писатель использует диалектизмы и просторечия?",
+   "taskType": "text_analysis",
+   "confidence": "high_verbatim",
+   "usable": false,
+   "note": "открытое задание, не источник ключа"
+  },
+  {
+   "exactPage": 167,
+   "text": "Как вы можете объяснить, что бабушка купила внуку обещанный пряник?",
+   "taskType": "text_analysis",
+   "confidence": "high_verbatim",
+   "usable": false,
+   "note": "открытое задание, не источник ключа"
+  },
+  {
+   "exactPage": 167,
+   "text": "Символом чего стал «конь с розовой гривой»?",
+   "taskType": "text_analysis",
+   "confidence": "high_verbatim",
+   "usable": false,
+   "note": "открытое задание, не источник ключа"
+  }
+ ],
+ "structuralExamples": [],
+ "generatorProfile": {
+  "audience": "6 класс, русский язык обучения",
+  "formatRules": [
+   "Закрытые вопросы, ответ доказывается строкой текста"
+  ],
+  "safetyAndScope": [
+   "Только текст рассказа и справка об авторе со стр. 157-167"
+  ]
+ },
+ "blockStructureNotes": "Стр. 157 справка об авторе, 157-167 рассказ в сокращении, 167 вопросы.",
+ "sliceStatus": "ready",
+ "recommendedMaxCount": null,
+ "gaps": [
+  "Текст дан в сокращении; между стр. 163 и 164 редакторская вставка о кладовке",
+  "Казахского издания названия в источнике нет: в KK-вопросах название оставить по-русски",
+  "topicKk в brief не подтверждён"
+ ],
+ "ocrConfidence": "high"
+}

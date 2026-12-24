@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "runId": "kzhist-5-remesla-torgovlya-skotovodov-20261224-0702",
+  "items": [
+    {
+      "localId": "q01",
+      "hash": "3674619d0a147961",
+      "correct": true,
+      "basis": "elimination",
+      "note": "дерево сгорит, железо/свинец не для бронзы, медь+олово — сама бронза"
+    },
+    {
+      "localId": "q02",
+      "hash": "6af7cea6db8c7ab2",
+      "correct": true,
+      "basis": "skill",
+      "note": "сакские котлы и жертвенники связываю с Семиречьем; q05 тоже называет Семиречье и Алматы"
+    },
+    {
+      "localId": "q03",
+      "hash": "7bfe5f0ca5466e7b",
+      "correct": true,
+      "basis": "elimination",
+      "note": "A — самоочевидное объяснение обмена, остальные неправдоподобны"
+    },
+    {
+      "localId": "q04",
+      "hash": "760521a9223788c2",
+      "correct": true,
+      "basis": "elimination",
+      "note": "у скотоводов весна и осень — смена пастбищ; другие варианты не про них"
+    },
+    {
+      "localId": "q05",
+      "hash": "4b300d7f3ab22232",
+      "correct": true,
+      "basis": "elimination",
+      "note": "поднос — не котёл и не зеркало; в описании нет всадника из A"
+    },
+    {
+      "localId": "q06",
+      "hash": "ed17e884bd27d6c0",
+      "correct": true,
+      "basis": "elimination",
+      "note": "«жертвенник» сам говорит об обрядах; формы для оружия и запрет перевозки абсурдны, C — безопасная формулировка"
+    },
+    {
+      "localId": "q07",
+      "hash": "0140cb8591c781a4",
+      "correct": true,
+      "basis": "elimination",
+      "note": "C — регресс к камню, отпадает; остальные выглядят как развитие, про зеркала не знаю"
+    },
+    {
+      "localId": "q08",
+      "hash": "6614788a90ca5860",
+      "correct": true,
+      "basis": "clue",
+      "note": "лёгкая и видна древесина — значит, дерево обложено золотом"
+    },
+    {
+      "localId": "q09",
+      "hash": "368b71a8a220b55c",
+      "correct": true,
+      "basis": "clue",
+      "note": "слово «ножки» в условии — вариант «ноги животных»"
+    },
+    {
+      "localId": "q10",
+      "hash": "fbcfc6b06f8e0429",
+      "correct": true,
+      "basis": "elimination",
+      "note": "B с «только» противоречит пути через степь (и q12 о Шелковом пути); D неправдоподобен"
+    },
+    {
+      "localId": "q11",
+      "hash": "4e1e13ddf7e25844",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q12",
+      "hash": "7eaa42beaf986d78",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q01",
+      "hash": "26e08e2a2c574b2f",
+      "correct": true,
+      "basis": "elimination",
+      "note": "только в B нет металла: формы из железа или меди для литья бронзы выглядят неправдоподобно"
+    },
+    {
+      "localId": "q04",
+      "hash": "8a285abfbd000fa4",
+      "correct": false,
+      "basis": "elimination",
+      "note": "только A объясняет угощение мясом: C не причина для пира, D абсурдна, B не про еду из котлов"
+    },
+    {
+      "localId": "q05",
+      "hash": "f0235617535d37fa",
+      "correct": true,
+      "basis": "unsure",
+      "note": "выбор между «из Семиречья» и «из Алматы»; Семиреченский жертвенник слышал, но уверенности нет"
+    },
+    {
+      "localId": "q06",
+      "hash": "9623898b6db03816",
+      "correct": true,
+      "basis": "elimination",
+      "note": "B (дерево с золотом) неправдоподобна, D (постоянное святилище) противоречит кочевому быту"
+    },
+    {
+      "localId": "q10",
+      "hash": "6b023a5d665ccfd4",
+      "correct": false,
+      "basis": "skill",
+      "note": "D отпадает как анахронизм; A, B, C — по знанию пути по Геродоту и пазырыкских ковров, в B уверен меньше"
+    }
+  ]
+}

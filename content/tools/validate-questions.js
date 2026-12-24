@@ -514,7 +514,7 @@ export function validateRun(runDir, { corpus, draft = false } = {}) {
   const blindFile = path.join(dir, '03b-blind.json');
   if (!draft && (isNew || fs.existsSync(blindFile))) {
     const record = fs.existsSync(blindFile) ? readJson(blindFile) : null;
-    for (const f of blindFindings(questions, record)) report('error', f.id, f.code, f.message);
+    for (const f of blindFindings(questions, record)) report(f.level ?? 'error', f.id, f.code, f.message);
   }
   const figuresFile = path.join(dir, '06-illustrations.json');
   if (!draft && fs.existsSync(figuresFile)) {

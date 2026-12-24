@@ -1,0 +1,249 @@
+{
+ "schemaVersion": 1,
+ "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0702",
+ "typeMixPlanned": {
+  "SCQ": 7,
+  "MCQ": 3,
+  "FILL_IN": 2
+ },
+ "difficultyMixPlanned": {
+  "1": 1,
+  "2": 3,
+  "3": 5,
+  "4": 2,
+  "5": 1
+ },
+ "slots": [
+  {
+   "localId": "q01",
+   "type": "SCQ",
+   "difficulty": 3,
+   "questionForm": "explain",
+   "skillFocus": "Ценность обещанного пряника",
+   "stemIdea": "Почему пряник конём для героя лучше обычного хлеба",
+   "trapIdeas": [
+    "только вкусный",
+    "можно продать в городе",
+    "напоминает о настоящем коне в хозяйстве"
+   ],
+   "answerFact": "пряник приносит почёт и внимание ребят",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p157_2",
+    "PDF_p158_1"
+   ]
+  },
+  {
+   "localId": "q02",
+   "type": "MCQ",
+   "difficulty": 3,
+   "questionForm": "verify",
+   "skillFocus": "Ход сбора ягод на увале",
+   "stemIdea": "Что верно о том, как собирали ягоды",
+   "trapIdeas": [
+    "дружно собрали полные посудины",
+    "герой с самого начала ленился",
+    "ягоды отобрали взрослые"
+   ],
+   "answerFact": "герой сначала брал старательно; братья подрались и раздавили ягоды",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p159_1",
+    "PDF_p160_1"
+   ]
+  },
+  {
+   "localId": "q03",
+   "type": "SCQ",
+   "difficulty": 3,
+   "questionForm": "explain",
+   "skillFocus": "Мотив поступка на увале",
+   "stemIdea": "Почему герой высыпал собранные ягоды",
+   "trapIdeas": [
+    "из щедрости накормить голодных",
+    "ягоды оказались незрелыми",
+    "рассердился на бабушку"
+   ],
+   "answerFact": "не хотел выглядеть трусом и жадным",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p160_2",
+    "PDF_p161_1"
+   ]
+  },
+  {
+   "localId": "q04",
+   "type": "FILL_IN",
+   "difficulty": 2,
+   "questionForm": "restore",
+   "skillFocus": "Кто подсказал обман",
+   "stemIdea": "Вписать имя мальчика, предложившего натолкать травы",
+   "trapIdeas": [],
+   "answerFact": "Санька",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p161_2"
+   ]
+  },
+  {
+   "localId": "q05",
+   "type": "SCQ",
+   "difficulty": 2,
+   "questionForm": "recall",
+   "skillFocus": "Почему ночное признание не состоялось",
+   "stemIdea": "Что удержало героя от того, чтобы разбудить бабушку",
+   "trapIdeas": [
+    "боялся ремня",
+    "забыл о проступке",
+    "ждал дедушку"
+   ],
+   "answerFact": "пожалел уставшую бабушку",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p162_3"
+   ]
+  },
+  {
+   "localId": "q06",
+   "type": "SCQ",
+   "difficulty": 3,
+   "questionForm": "apply",
+   "skillFocus": "Узнать героя по поведению",
+   "stemIdea": "Кто по описанию ищет заделье, чтобы не оставлять внука одного",
+   "trapIdeas": [
+    "бабушка",
+    "Левонтий",
+    "тётка Авдотья"
+   ],
+   "answerFact": "дедушка",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p166_1"
+   ]
+  },
+  {
+   "localId": "q07",
+   "type": "SCQ",
+   "difficulty": 4,
+   "questionForm": "compare",
+   "skillFocus": "Два отношения к провинившемуся",
+   "stemIdea": "Чем отличается поведение деда и бабушки утром",
+   "trapIdeas": [
+    "оба молча сердятся",
+    "бабушка защищает, дед бранит",
+    "обоим безразлично"
+   ],
+   "answerFact": "дед тихо поддерживает, бабушка громко отчитывает",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p165_1",
+    "PDF_p165_2",
+    "PDF_p166_1"
+   ]
+  },
+  {
+   "localId": "q08",
+   "type": "MCQ",
+   "difficulty": 4,
+   "questionForm": "compare",
+   "skillFocus": "Уклад соседской семьи",
+   "stemIdea": "Что отличает дом соседей от бережливого дома бабушки",
+   "trapIdeas": [
+    "копят запас на чёрный день",
+    "крепкое хозяйство с забором",
+    "считают каждый рубль"
+   ],
+   "answerFact": "после получки пир; нет забора и бани; деньги считать не умеют",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p158_2"
+   ]
+  },
+  {
+   "localId": "q09",
+   "type": "MCQ",
+   "difficulty": 3,
+   "questionForm": "verify",
+   "skillFocus": "Как раскрылся обман и прошло утро",
+   "stemIdea": "Верные сведения об утре в кладовке",
+   "trapIdeas": [
+    "бабушка ничего не узнала",
+    "мальчик сам признался первым делом",
+    "бабушка скрыла историю от соседей"
+   ],
+   "answerFact": "обман раскрылся в городе; бабушка рассказывала всем; герой притворялся спящим",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p164_2"
+   ]
+  },
+  {
+   "localId": "q10",
+   "type": "FILL_IN",
+   "difficulty": 2,
+   "questionForm": "restore",
+   "skillFocus": "Узнать соседку",
+   "stemIdea": "Вписать имя соседки, прибегавшей с долгом и путавшейся в деньгах",
+   "trapIdeas": [],
+   "answerFact": "Васеня",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p158_2"
+   ]
+  },
+  {
+   "localId": "q11",
+   "type": "SCQ",
+   "difficulty": 5,
+   "questionForm": "apply",
+   "skillFocus": "Смысл образа коня",
+   "stemIdea": "Что значит для взрослого рассказчика конь с розовой гривой",
+   "trapIdeas": [
+    "напоминание о выгодном обмане",
+    "мечта о настоящем коне",
+    "память о дружбе с левонтьевскими"
+   ],
+   "answerFact": "память о доброте и прощении бабушки",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p167_1",
+    "PDF_p167_2"
+   ]
+  },
+  {
+   "localId": "q12",
+   "type": "SCQ",
+   "difficulty": 1,
+   "questionForm": "recall",
+   "skillFocus": "Где ночевал герой",
+   "stemIdea": "Где проснулся герой после побега от бабушки",
+   "trapIdeas": [
+    "на полатях",
+    "у соседей",
+    "в лесной пещере"
+   ],
+   "answerFact": "в кладовке",
+   "needsIllustration": false,
+   "illustrationReason": null,
+   "sourceRuleIds": [
+    "PDF_p164_1"
+   ]
+  }
+ ],
+ "sourceQuality": {
+  "sliceStatus": "ready",
+  "unverifiedRuleIds": []
+ },
+ "notes": "Шесть форм по два слота. Мотивы и отношения героев важнее мелких деталей. Имена-ключи FILL_IN не называются в других слотах."
+}

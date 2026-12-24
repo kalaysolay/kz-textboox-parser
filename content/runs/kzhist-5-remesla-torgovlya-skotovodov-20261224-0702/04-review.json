@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 2,
+  "runId": "kzhist-5-remesla-torgovlya-skotovodov-20261224-0702",
+  "reviewedAt": "2026-12-24T12:40:00+05:00",
+  "summary": {
+    "total": 12,
+    "accepted": 3,
+    "fixed": 6,
+    "rejected": 3,
+    "rejectRate": 0.25
+  },
+  "items": [
+    {
+      "localId": "q01",
+      "status": "fixed",
+      "solvedAnswer": "B — камень и глина",
+      "keyAnswer": "B",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "Слепая проверка: отсев по здравому смыслу"
+        }
+      ],
+      "fixApplied": "A, C, D — пары из стойких к жару материалов",
+      "patch": {
+        "options": [
+          {
+            "label": "A",
+            "textRu": "Из глины и железа",
+            "textKk": "Саз бен темірден"
+          },
+          {
+            "label": "C",
+            "textRu": "Из камня и железа",
+            "textKk": "Тас пен темірден"
+          },
+          {
+            "label": "D",
+            "textRu": "Из камня и меди",
+            "textKk": "Тас пен мыстан"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q02",
+      "status": "accepted",
+      "solvedAnswer": "D — Жетысу",
+      "keyAnswer": "D",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q03",
+      "status": "rejected",
+      "solvedAnswer": "A",
+      "keyAnswer": "A",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "Слепая проверка: ответ следует из здравого смысла; другого факта без замены вопроса нет"
+        }
+      ],
+      "fixApplied": null
+    },
+    {
+      "localId": "q04",
+      "status": "fixed",
+      "solvedAnswer": "C",
+      "keyAnswer": "C",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "Слепая проверка: прочие варианты не про скотоводов"
+        }
+      ],
+      "fixApplied": "все варианты — о весенне-осенних делах скотоводов",
+      "patch": {
+        "options": [
+          {
+            "label": "A",
+            "textRu": "Весной появлялся приплод, а осенью забивали скот на зиму",
+            "textKk": "Көктемде мал төлдеп, күзде соғым сойылатын"
+          },
+          {
+            "label": "B",
+            "textRu": "Весной стригли овец, а осенью обменивали шерсть на зерно",
+            "textKk": "Көктемде қой қырқып, күзде жүнді астыққа айырбастайтын"
+          },
+          {
+            "label": "C",
+            "textRu": "Весной начинался переход на пастбище, а осенью кончалось лето",
+            "textKk": "Көктемде жайылымға көшу басталып, күзде жазғы маусым аяқталатын"
+          },
+          {
+            "label": "D",
+            "textRu": "Весной отливали новые котлы, а осенью их очищали огнём",
+            "textKk": "Көктемде жаңа қазандар құйып, күзде оларды отпен аластайтын"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q05",
+      "status": "fixed",
+      "solvedAnswer": "D — семиреченский алтарь",
+      "keyAnswer": "D",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "Слепая проверка: котёл и зеркало отпадают по описанию"
+        }
+      ],
+      "fixApplied": "все варианты — жертвенники",
+      "patch": {
+        "options": [
+          {
+            "label": "A",
+            "textRu": "Жертвенник из Алматы",
+            "textKk": "Алматыдан табылған құрбандық үстелі"
+          },
+          {
+            "label": "B",
+            "textRu": "Жертвенник савроматов",
+            "textKk": "Савроматтардың құрбандық үстелі"
+          },
+          {
+            "label": "C",
+            "textRu": "Жертвенник-светильник",
+            "textKk": "Шырағдан-құрбандық үстелі"
+          },
+          {
+            "label": "D",
+            "textRu": "Жертвенник из Семиречья",
+            "textKk": "Жетісудан табылған құрбандық үстелі"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q06",
+      "status": "fixed",
+      "solvedAnswer": "A, C",
+      "keyAnswer": "A, C",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "Слепая проверка: абсурдные неверные варианты, ключ виден по слову «жертвенник»"
+        }
+      ],
+      "fixApplied": "переписаны все четыре утверждения и объяснение",
+      "patch": {
+        "explanationRu": "Жертвенники — квадратные или круглые подносы с бортиком на ножках или одной ножке; их отливали из бронзы или делали из камня и возили с собой.",
+        "explanationKk": "Құрбандық үстелдері — аяқтары немесе бір аяғы бар, ернеулі шаршы не дөңгелек табақтар; оларды қоладан құйған немесе тастан жасаған және өздерімен бірге алып жүрген.",
+        "options": [
+          {
+            "label": "A",
+            "textRu": "Они бывали квадратной или круглой формы",
+            "textKk": "Олардың пішіні шаршы немесе дөңгелек болған"
+          },
+          {
+            "label": "B",
+            "textRu": "Их вырезали из дерева и обкладывали золотом",
+            "textKk": "Оларды ағаштан ойып, алтынмен қаптаған"
+          },
+          {
+            "label": "C",
+            "textRu": "Некоторые из них стояли на одной ножке",
+            "textKk": "Олардың кейбірі бір аяқ үстінде тұрған"
+          },
+          {
+            "label": "D",
+            "textRu": "Для обрядов люди приезжали к ним в постоянное святилище",
+            "textKk": "Адамдар ғұрып жасау үшін тұрақты ғибадатханадағы үстелге келетін"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q07",
+      "status": "fixed",
+      "solvedAnswer": "A, B, D",
+      "keyAnswer": "A, B, D",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "weak_distractor",
+          "severity": "minor",
+          "message": "Вариант C выдаётся словом «только»"
+        }
+      ],
+      "fixApplied": "C: наконечники из камня",
+      "patch": {
+        "options": [
+          {
+            "label": "C",
+            "textRu": "Наконечники стрел стали делать из камня",
+            "textKk": "Жебе ұштарын тастан жасайтын болды"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q08",
+      "status": "rejected",
+      "solvedAnswer": "B",
+      "keyAnswer": "B",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "Слепая проверка: «лёгкая, видна древесина» и есть ответ; без этих слов вопрос ещё очевиднее"
+        }
+      ],
+      "fixApplied": null
+    },
+    {
+      "localId": "q09",
+      "status": "rejected",
+      "solvedAnswer": "C",
+      "keyAnswer": "C",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "Слепая проверка: «ножки» → «ноги животных» угадывается при любой формулировке"
+        }
+      ],
+      "fixApplied": null
+    },
+    {
+      "localId": "q10",
+      "status": "fixed",
+      "solvedAnswer": "A, C",
+      "keyAnswer": "A, C",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "cross_question_leak",
+          "severity": "major",
+          "message": "Условие q12 (век до н.э.) сразу опровергает вариант D"
+        },
+        {
+          "code": "difficulty_mismatch",
+          "severity": "minor",
+          "message": "Проверка четырёх утверждений по абзацу не тянет на 5"
+        },
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "Слепая проверка: B выдаётся словом «только», D неправдоподобен"
+        }
+      ],
+      "fixApplied": "A без «могли», B и D — правдоподобные искажения абзаца",
+      "patch": {
+        "difficulty": 4,
+        "options": [
+          {
+            "label": "A",
+            "textRu": "По этому пути на Алтай попадали иранские ковры",
+            "textKk": "Бұл жолмен Алтайға иран кілемдері жеткен"
+          },
+          {
+            "label": "B",
+            "textRu": "На западе этот путь заканчивался у реки Дон",
+            "textKk": "Батыста бұл жол Дон өзеніне жетіп аяқталған"
+          },
+          {
+            "label": "D",
+            "textRu": "Шелковым этот путь называли с самого начала",
+            "textKk": "Бұл жол басынан-ақ Жібек жолы деп аталған"
+          }
+        ],
+        "explanationRu": "Значительная часть пути проходила через Казахстан; по нему на Алтай попадали иранские ковры. Путь доходил до Причерноморья и земель греков и этрусков, а Великим Шелковым его назвали позже.",
+        "explanationKk": "Жолдың едәуір бөлігі Қазақстан арқылы өтті; сол жолмен Алтайға иран кілемдері жетті. Жол Қара теңіз маңы мен гректер және этрустар жеріне дейін созылған, ал Ұлы Жібек жолы деп кейін аталды."
+      }
+    },
+    {
+      "localId": "q11",
+      "status": "accepted",
+      "solvedAnswer": "Геродот",
+      "keyAnswer": "[[1]] = Геродот",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q12",
+      "status": "accepted",
+      "solvedAnswer": "2",
+      "keyAnswer": "[[1]] = 2",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    }
+  ],
+  "duplicates": [],
+  "verdict": "ready_for_import"
+}

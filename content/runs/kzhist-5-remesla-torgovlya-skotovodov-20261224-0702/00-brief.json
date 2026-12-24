@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "runId": "kzhist-5-remesla-torgovlya-skotovodov-20261224-0702",
+  "createdAt": "2026-12-24T12:02:00+05:00",
+  "subjectRu": "История Казахстана",
+  "subjectKk": "Қазақстан тарихы",
+  "gradeNo": 5,
+  "topicRu": "Ремесла и торговля степных скотоводческих племен",
+  "topicKk": "Дала мал өсіруші тайпаларының қолөнері мен саудасы",
+  "topicSlug": "remesla-torgovlya-skotovodov",
+  "topicCode": "§ 33",
+  "atomicSkillRu": null,
+  "atomicSkillKk": null,
+  "count": 12,
+  "typeMix": {
+    "SCQ": 7,
+    "MCQ": 3,
+    "FILL_IN": 2
+  },
+  "difficultyMix": null,
+  "illustrationPolicy": "none",
+  "illustrationFor": [],
+  "parsedTextbookPath": "parsed_outputs/история казахстана/5 класс/history_kumekov_5grade_parsed_v3.json",
+  "methodistInstruction": null,
+  "languageMode": "BOTH"
+}

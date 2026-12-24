@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0702",
+  "items": [
+    {
+      "localId": "q01",
+      "hash": "852c99f2dca723c2",
+      "correct": true,
+      "basis": "elimination",
+      "note": "Только C объясняет, чем пряник конём ценнее хлеба; A, B, D надуманны. Подсказывает и q11 (вариант C: мечта всех деревенских малышей)"
+    },
+    {
+      "localId": "q02",
+      "hash": "0ff0a9f562c602b7",
+      "correct": true,
+      "basis": "elimination",
+      "note": "По q03 герой отдал ягоды соседским ребятам, значит полных посудин у них не было (C неверно); D с взрослыми на увале противоречит q03"
+    },
+    {
+      "localId": "q03",
+      "hash": "f0d02bd502665b1b",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q04",
+      "hash": "4e2accc0e3392d89",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q05",
+      "hash": "2ebaeee538f06e81",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q07",
+      "hash": "8e6fb50005e72f6f",
+      "correct": true,
+      "basis": "clue",
+      "note": "q05 (боязнь ремня бабушки) и q12 (убежал от бабушки): строгая именно бабушка, значит дед поддерживал"
+    },
+    {
+      "localId": "q08",
+      "hash": "f652028e91774a80",
+      "correct": true,
+      "basis": "elimination",
+      "note": "C и D описывают бережливость и противоречат пиру из A; они не похожи на бедный безалаберный уклад"
+    },
+    {
+      "localId": "q09",
+      "hash": "8e68d09c36732318",
+      "correct": false,
+      "basis": "skill",
+      "note": "В C уверен меньше всего; D противоречит A"
+    },
+    {
+      "localId": "q10",
+      "hash": "1f4d41753a541313",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q11",
+      "hash": "09cc4abebc7e20c9",
+      "correct": true,
+      "basis": "clue",
+      "note": "«бабушкиного пряника» в условии ведёт к варианту о родном человеке (B); прочие выглядят нелепо для ностальгии"
+    },
+    {
+      "localId": "q12",
+      "hash": "7512b3e1ed2728ec",
+      "correct": true,
+      "basis": "skill",
+      "note": null
+    },
+    {
+      "localId": "q11",
+      "hash": "9445a953f7c60be6",
+      "correct": true,
+      "basis": "clue",
+      "note": "q04 и q09 говорят об обмане, поэтому «честно заслуженная» награда (A) отпадает; B — ожидаемый нравственный вывод, C и D слабые"
+    }
+  ]
+}

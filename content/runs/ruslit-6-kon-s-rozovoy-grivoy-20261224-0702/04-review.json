@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 2,
+  "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0702",
+  "reviewedAt": "2026-12-24T12:07:32+05:00",
+  "summary": {
+    "total": 12,
+    "accepted": 0,
+    "fixed": 9,
+    "rejected": 3,
+    "rejectRate": 0.25
+  },
+  "items": [
+    {
+      "localId": "q01",
+      "status": "fixed",
+      "solvedAnswer": "C",
+      "keyAnswer": "C — Он давал мальчику почёт и внимание других ребят",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_wording",
+          "severity": "minor",
+          "message": "«әлдеқайда қызық» не передаёт «желаннее»; в объяснении «Мұндай аты бар бала» читается как «ребёнок с таким именем»"
+        }
+      ],
+      "fixApplied": "KK: вопрос и объяснение",
+      "patch": {
+        "bodyKk": "«Конь с розовой гривой» әңгімесінің кейіпкері үшін ат пішінді тәтті нан неліктен кәдімгі нан тілімінен әлдеқайда қалаулы болды?",
+        "explanationKk": "Ат пішінді тәтті наны бар бала құрмет пен назарға бөленеді: балалар одан бір тістеу немесе жалау үшін оған үйір болады."
+      }
+    },
+    {
+      "localId": "q02",
+      "status": "fixed",
+      "solvedAnswer": "A, B",
+      "keyAnswer": "A — Герой вначале старательно наполнял свой туесок, B — Из-за драки братьев собранная ими земляника была раздавлена",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_wording",
+          "severity": "minor",
+          "message": "туесок передан как «тостаған» (чаша)"
+        },
+        {
+          "code": "ru_wording",
+          "severity": "minor",
+          "message": "в B неясно, о каких братьях речь"
+        }
+      ],
+      "fixApplied": "вариант A: «ыдысын»; в B названы соседские братья",
+      "patch": {
+        "options": [
+          {
+            "label": "A",
+            "textKk": "Кейіпкер басында өз ыдысын ыждағатпен толтырды"
+          },
+          {
+            "label": "B",
+            "textRu": "Из-за драки соседских братьев собранная ими земляника была раздавлена",
+            "textKk": "Көрші ағайындылардың төбелесінен олар терген бүлдірген езіліп қалды"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q03",
+      "status": "fixed",
+      "solvedAnswer": "B",
+      "keyAnswer": "B — Не хотел показаться им трусливым и жадным",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_wording",
+          "severity": "minor",
+          "message": "«тостаған» вместо туеска; самодельный перевод цитаты в кавычках"
+        }
+      ],
+      "fixApplied": "KK: вариант C и объяснение",
+      "patch": {
+        "options": [
+          {
+            "label": "C",
+            "textKk": "Ыдыстағы жидектің әлі піспегенін көрді"
+          }
+        ],
+        "explanationKk": "Баланы қорқақ әрі сараң деп намысына тиді, ал ол масқара болғысы келмеді."
+      }
+    },
+    {
+      "localId": "q04",
+      "status": "fixed",
+      "solvedAnswer": "Санька",
+      "keyAnswer": "[[1]] = Санька|Саня",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_wording",
+          "severity": "minor",
+          "message": "«тостаған» вместо туеска; «әжені» вместо «әжесін»"
+        }
+      ],
+      "fixApplied": "KK: вопрос и объяснение",
+      "patch": {
+        "bodyKk": "[[1]] есімді бала кейіпкерге ыдысқа шөп тығып, үстіне жидек салуға кеңес берді.",
+        "explanationKk": "Көрші үйдің осы баласы шөп арқылы әжесін алдауды ұсынды."
+      }
+    },
+    {
+      "localId": "q05",
+      "status": "fixed",
+      "solvedAnswer": "D",
+      "keyAnswer": "D — Жалость к усталой бабушке, которой рано вставать",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_wording",
+          "severity": "minor",
+          "message": "«оятуға аяды» — неверное управление"
+        }
+      ],
+      "fixApplied": "KK: объяснение",
+      "patch": {
+        "explanationKk": "Бала әжесінің ауыр тынысын естіп, ерте тұруы керек шаршаған адамды оятуға қимады."
+      }
+    },
+    {
+      "localId": "q06",
+      "status": "rejected",
+      "solvedAnswer": "A",
+      "keyAnswer": "A — О дедушке мальчика",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "answer_leak_in_body",
+          "severity": "major",
+          "message": "«внука» в цитате и «Он» против «тётки Авдотьи» выдают дедушку"
+        },
+        {
+          "code": "cross_question_leak",
+          "severity": "major",
+          "message": "Все варианты q07 описывают поведение деда утром, ключ q07 («дед тихо поддерживал») подсказывает ответ; патчем q06 не чинится"
+        }
+      ],
+      "fixApplied": null
+    },
+    {
+      "localId": "q07",
+      "status": "rejected",
+      "solvedAnswer": "C",
+      "keyAnswer": "C — Дед тихо поддерживал, а бабушка громко отчитывала",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_wording",
+          "severity": "minor",
+          "message": "«үнсіздеу қолдады», «әшкереледі» — неестественно"
+        },
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "подсказка осталась после одной правки"
+        }
+      ],
+      "fixApplied": null
+    },
+    {
+      "localId": "q08",
+      "status": "fixed",
+      "solvedAnswer": "A, B",
+      "keyAnswer": "A — Получив деньги, семья сразу устраивала пир горой, B — У дома не было забора, а своей бани семья не имела",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "answer_leak_in_body",
+          "severity": "major",
+          "message": "«беспорядочной жизни» позволяет отсеять C и D без текста"
+        },
+        {
+          "code": "cross_question_leak",
+          "severity": "major",
+          "message": "условие q10 (соседка отдаёт долг) опровергает «одалживала соседям» в C"
+        }
+      ],
+      "fixApplied": "из условия убрана оценка; C переписан",
+      "patch": {
+        "bodyRu": "Чем дом и уклад соседской семьи Левонтия отличались от дома бабушки героя?",
+        "bodyKk": "Левонтий отбасының үйі мен тұрмысы кейіпкердің әжесінің үйінен немен ерекшеленді?",
+        "options": [
+          {
+            "label": "C",
+            "textRu": "Семья заранее собирала запас денег на чёрный день",
+            "textKk": "Отбасы қиын күнге деп алдын ала ақша жинап қоятын"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q09",
+      "status": "fixed",
+      "solvedAnswer": "A, B, C",
+      "keyAnswer": "A — Обман с туеском раскрылся, когда бабушка продавала ягоды, B — Бабушка пересказывала случившееся приходившим соседям, C — Мальчик притворялся спящим, надеясь, что бабушка уйдёт",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_calque",
+          "severity": "minor",
+          "message": "«Тостағандағы алдау» — калька"
+        }
+      ],
+      "fixApplied": "KK: вариант A",
+      "patch": {
+        "options": [
+          {
+            "label": "A",
+            "textKk": "Кейіпкердің алдағаны әжесі жидек сатып жатқанда ашылды"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q10",
+      "status": "fixed",
+      "solvedAnswer": "Васеня",
+      "keyAnswer": "[[1]] = Васеня",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "cross_question_leak",
+          "severity": "major",
+          "message": "«обсчитаться» в условии опровергает дистрактор D вопроса q08"
+        }
+      ],
+      "fixApplied": "из условия убрана подсказка; опознание — по родству и долгу",
+      "patch": {
+        "bodyRu": "Соседка тётка [[1]], жена дяди Левонтия, ранним утром забегала к бабушке героя, чтобы отдать долг.",
+        "bodyKk": "Левонтий ағайдың әйелі, көрші [[1]] тәте қарызын қайтару үшін таңертең ерте кейіпкердің әжесіне жүгіріп келетін."
+      }
+    },
+    {
+      "localId": "q11",
+      "status": "rejected",
+      "solvedAnswer": "B",
+      "keyAnswer": "B — Память о доброте бабушки, простившей внуку обман",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "difficulty_mismatch",
+          "severity": "minor",
+          "message": "Дистракторы отсеиваются легко, уровень 5 завышен"
+        },
+        {
+          "code": "answer_leak_in_body",
+          "severity": "major",
+          "message": "Слепая проверка: guessable (clue) — цитата о «бабушкином прянике» ведёт к B, дистракторы нелепы"
+        },
+        {
+          "code": "guessable",
+          "severity": "major",
+          "message": "подсказка осталась после одной правки"
+        }
+      ],
+      "fixApplied": null
+    },
+    {
+      "localId": "q12",
+      "status": "fixed",
+      "solvedAnswer": "D",
+      "keyAnswer": "D — В кладовке дома",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_wording",
+          "severity": "minor",
+          "message": "«төргі тақтай төсек» не передаёт «полати»"
+        }
+      ],
+      "fixApplied": "KK: вариант A",
+      "patch": {
+        "options": [
+          {
+            "label": "A",
+            "textKk": "Үйдегі төбеге жақын тақтай сәкіде"
+          }
+        ]
+      }
+    }
+  ],
+  "duplicates": [],
+  "verdict": "ready_for_import"
+}

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "runId": "kzhist-5-remesla-torgovlya-skotovodov-20261224-0702",
+  "textbook": {
+    "path": "parsed_outputs/история казахстана/5 класс/history_kumekov_5grade_parsed_v3.json",
+    "pdfPath": "D:\\Projects\\kz-textboox-parser\\sources\\история казахстана\\5 класс\\История Казахстана Кумеков Б. учебник для 5 класса.pdf",
+    "titleRu": "История Казахстана: Учебник для 5 класса общеобразовательной школы",
+    "authorsShort": "Кумеков",
+    "grade": 5,
+    "part": null,
+    "publisher": "Атамура",
+    "year": 2017
+  },
+  "unit": {
+    "lessonNo": null,
+    "section": "sec_3",
+    "sectionTitle": "Жизнь древних кочевников",
+    "topicCode": "§ 33",
+    "topicTitle": "Ремесла и торговля степных скотоводческих племен",
+    "pageStart": 90,
+    "pageEnd": 93,
+    "supplementary": false
+  },
+  "textbookRef": "Кумеков, История Казахстана, 5 кл, стр. 90-93",
+  "rules": [
+    {
+      "ruleId": "PDF_p90_1",
+      "name": "Промыслы и металл",
+      "statement": "У сакских и массагетских племен высокого развития получили промыслы и ремесла, связанные с добычей и обработкой металла, в частности литьём бронзы; разрабатывались месторождения железа, меди, олова, свинца, серебра и золота в Восточном и Центральном Казахстане.",
+      "formula": null,
+      "sourcePages": [
+        90
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-090.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p90_2",
+      "name": "Бронзовые изделия",
+      "statement": "Из бронзы сакские мастера отливали короткие мечи-акинаки, наконечники стрел и копий, предметы конской упряжи, украшения, зеркала, котлы и жертвенники; для отливки использовались формы из камня и глины.",
+      "formula": null,
+      "sourcePages": [
+        90
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-090.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p90_3",
+      "name": "Находки котлов и жертвенников",
+      "statement": "Особенно многочисленны находки сакских котлов и жертвенников в Жетысу — в долине р. Или и вокруг озера Иссык-Куль. Котлы были сферической формы, на сферическом поддоне или на ножках.",
+      "formula": null,
+      "sourcePages": [
+        90
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-090.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p90_4",
+      "name": "Жертвенники",
+      "statement": "Жертвенники — квадратные либо круглые подносы с бортиком на ножках или одной ножке, разных размеров; использовались в религиозных церемониях, их возили с собой и отправляли обряды на месте, в том числе на сезонных пастбищах.",
+      "formula": null,
+      "sourcePages": [
+        90
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-090.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p90_5",
+      "name": "Алматинский и семиреченский алтари",
+      "statement": "Жертвенник из Алматы: круглое блюдо с 15 фигурками быков и конным лучником на конусовидной подставке. Семиреченский алтарь: прямоугольный, с бортиком и ручками для переноски, на четырёх ножках в виде ног копытного, по краю идут крылатые хищники.",
+      "formula": null,
+      "sourcePages": [
+        90
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-090.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p91_1",
+      "name": "Жертвенники савроматов",
+      "statement": "У племен савроматов в употреблении были каменные блюда-жертвенники с ножками, стилизованными под ноги животных, или без ножек.",
+      "formula": null,
+      "sourcePages": [
+        91
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-091.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p91_2",
+      "name": "Праздники",
+      "statement": "Жертвенники-светильники были связаны с культом огня и вместе с бронзовыми котлами использовались во время весенних и осенних праздников по случаю начала перехода на сезонное пастбище или окончания летнего сезона.",
+      "formula": null,
+      "sourcePages": [
+        91
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-091.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p91_3",
+      "name": "Прикладное искусство",
+      "statement": "Для тасмолинцев типичны золотые фигурки тигров, бронзовые скульптуры горных козлов, гравировки кабана и лося на зеркалах, роговые пряжки; у саков Центрального Казахстана — композиции «зоологической головоломки»; изделия с зернью и инкрустацией.",
+      "formula": null,
+      "sourcePages": [
+        91
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-091.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p91_4",
+      "name": "Поздний этап тасмолинцев",
+      "statement": "На позднем этапе приходит стандартная форма бронзовых трехгранных втульчатых наконечников стрел, зеркала становятся миниатюрнее, гораздо шире используется железо.",
+      "formula": null,
+      "sourcePages": [
+        91
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-091.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p92_1",
+      "name": "Ювелирное ремесло",
+      "statement": "Фигурки и украшения, вырезанные из дерева, обкладывали листовым золотом; мастера были знакомы с литьём и штамповкой золота; из сердолика, халцедона, агата, бирюзы делали бусы; развивались резьба по дереву и обработка кости.",
+      "formula": null,
+      "sourcePages": [
+        92
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-092.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p92_2",
+      "name": "Зарождение обмена",
+      "statement": "В степной зоне господствовали скотоводческие племена, в бассейнах Зеравшана, Тарима, Сырдарьи и Амударьи — земледельческие культуры. Таким образом, между скотоводческими и земледельческими общинами стал осуществляться обмен продуктами труда.",
+      "formula": null,
+      "sourcePages": [
+        92
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-092.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p92_3",
+      "name": "Степной путь",
+      "statement": "В середине I тыс. до н.э. начал функционировать степной путь, позже названный Великим Шелковым: от большой излучины Хуанхэ через Алтай, степи Казахстана и Причерноморье до земель греков и этрусков. По нему доставлялись предметы роскоши и ремесленные изделия; китайский шелк и иранские ковры найдены в Пазырыкских курганах на Алтае. Значительная часть пути проходила через Казахстан.",
+      "formula": null,
+      "sourcePages": [
+        92
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-092.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p92_4",
+      "name": "Описание Геродота",
+      "statement": "По описаниям Геродота, степной путь шёл из Причерноморья к Дону, в земли савроматов, к Иртышу, на Алтай в страну аргиппеев, оттуда в Монголию и Китай.",
+      "formula": null,
+      "sourcePages": [
+        92
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-092.png (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p93_1",
+      "name": "Мировая сеть обмена",
+      "statement": "С формированием во II в. до н.э. основных направлений Великого Шелкового пути народы Центральной Азии окончательно включились в мировую сеть обмена.",
+      "formula": null,
+      "sourcePages": [
+        93
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png p-093.png (pdfOffset=0)"
+    }
+  ],
+  "verbatimExamples": [
+    {
+      "exactPage": 93,
+      "text": "1. Какие виды ремесел были развиты у населения Казахстана в эпоху железного века?",
+      "taskType": "oral",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 93,
+      "text": "2. Охарактеризуйте «звериный стиль».",
+      "taskType": "oral",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 93,
+      "text": "3. Что характерно для прикладного искусства?",
+      "taskType": "oral",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 93,
+      "text": "4. Какие изменения произошли в материальной культуре?",
+      "taskType": "oral",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    }
+  ],
+  "structuralExamples": [],
+  "generatorProfile": {
+    "audience": "5 класс, общеобразовательная школа РК",
+    "formatRules": [
+      "Опираться на факты, имена и термины учебника",
+      "Формулировки по возрасту 5 класса"
+    ],
+    "safetyAndScope": [
+      "От древнейших времен до V в. н.э.",
+      "Нейтральные формулировки"
+    ]
+  },
+  "blockStructureNotes": "Два блока: ремёсла (стр. 90-92) и зарождение обмена и торговли (стр. 92-93); на стр. 91 и 92 врезки.",
+  "sliceStatus": "ready",
+  "recommendedMaxCount": null,
+  "gaps": [
+    "Верх стр. 90 (задание §32) и низ стр. 93 (§§34-35) вне темы, не брались",
+    "Опечатки/несогласования: «зародилась зачатки» (врезка стр. 92); «в Центральной Азии... культуры» без замечаний",
+    "Термин «звериный стиль» на стр. 91 упомянут во врезке, но не определён",
+    "Вопрос 1 говорит об «эпохе железного века», текст §33 этот термин не использует"
+  ],
+  "ocrConfidence": "high"
+}
