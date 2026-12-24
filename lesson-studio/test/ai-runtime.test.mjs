@@ -118,3 +118,12 @@ test('actual streamed usage reaches the accounting callback for every model answ
  child.stdout.end();child.exitCode=0;child.emit('close',0);await completed;
  assert.equal(usage.length,2);assert.equal(usage[1].input,200);assert.equal(usage[1].cached,20);
 });
+
+test('stage process ignores an inherited PWD and starts in the lesson directory',async()=>{
+ for(const runtime of ['codex','opencode']){
+  let options;const child=childProcess();
+  const run=runAIStage({config:config(runtime),repo,dir,key:'research',prompt:'test',env:{PWD:'/d/other',KEEP:'1'},spawnProcess:(...args)=>{options=args[2];return child;}});
+  assert.equal(options.cwd,dir);assert.equal(options.env.PWD,dir);assert.equal(options.env.KEEP,'1');
+  const failed=assert.rejects(run);child.exitCode=1;child.emit('close',1);await failed;
+ }
+});

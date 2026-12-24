@@ -112,7 +112,9 @@ export function opencodeActivity(event) {
 export function runAIStage({config,repo,key,prompt,dir,externalSources=1,preparedOnly=false,onSpawn=()=>{},onActivity=()=>{},onUsage=()=>{},spawnProcess=spawn,env=process.env}) {
  return new Promise((resolve,reject)=>{
   let command;try{command=stageCommand({config,repo,key,dir,externalSources,preparedOnly,env});}catch(error){reject(error);return;}
-  let child;try{child=spawnProcess(command.executable,command.args,{cwd:dir,env:command.env,windowsHide:true,shell:false,stdio:['pipe','pipe','pipe']});}catch{reject(fail('ai_missing',`${label(config)} CLI не найден или недоступен.`));return;}
+  // OpenCode берёт рабочий каталог из PWD раньше cwd. Унаследованный от Git Bash PWD
+  // переносил сессию в чужую папку: права на запись считались не от каталога урока.
+  let child;try{child=spawnProcess(command.executable,command.args,{cwd:dir,env:{...command.env,PWD:dir},windowsHide:true,shell:false,stdio:['pipe','pipe','pipe']});}catch{reject(fail('ai_missing',`${label(config)} CLI не найден или недоступен.`));return;}
   onSpawn(child);onActivity('Процесс агента запущен; ожидается первый ответ');
   let terminalError=null,connectionError=null,finished=false,stderr='';
   const reader=eventReader(({action})=>onActivity(action),1024*1024,event=>{
