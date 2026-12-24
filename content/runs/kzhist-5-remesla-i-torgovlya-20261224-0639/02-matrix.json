@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "runId": "kzhist-5-remesla-i-torgovlya-20261224-0639",
+  "typeMixPlanned": {
+    "SCQ": 7,
+    "MCQ": 3,
+    "FILL_IN": 2
+  },
+  "difficultyMixPlanned": {
+    "1": 1,
+    "2": 2,
+    "3": 6,
+    "4": 2,
+    "5": 1
+  },
+  "slots": [
+    {
+      "localId": "q01",
+      "type": "SCQ",
+      "difficulty": 1,
+      "skillFocus": "Основа ремесла: обработка металла",
+      "stemIdea": "Какое ремесло, связанное с металлом, особенно развилось",
+      "trapIdeas": [
+        "Спутал ковку железа с литьём бронзы",
+        "Назвал земледельческое занятие",
+        "Назвал ремесло из другого абзаца (кость)"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p90_1"
+      ],
+      "questionForm": "recall",
+      "sourceExampleRefs": [
+        "p93#1"
+      ]
+    },
+    {
+      "localId": "q02",
+      "type": "FILL_IN",
+      "difficulty": 2,
+      "skillFocus": "Термин: название коротких мечей саков",
+      "stemIdea": "Вписать название сакского короткого меча",
+      "trapIdeas": [
+        "Спутал с наконечником копья"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p90_2"
+      ],
+      "questionForm": "restore"
+    },
+    {
+      "localId": "q03",
+      "type": "SCQ",
+      "difficulty": 2,
+      "skillFocus": "Назначение жертвенников",
+      "stemIdea": "Дано описание подноса на ножках — что это и для чего",
+      "trapIdeas": [
+        "Принял за кухонную посуду по форме",
+        "Спутал с котлом",
+        "Решил, что это предмет конской упряжи"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p90_3"
+      ],
+      "questionForm": "inverse"
+    },
+    {
+      "localId": "q04",
+      "type": "MCQ",
+      "difficulty": 3,
+      "skillFocus": "Изделия сакских бронзолитейщиков",
+      "stemIdea": "Отобрать предметы, которые отливали из бронзы",
+      "trapIdeas": [
+        "Включил костяные пуговицы",
+        "Включил шёлк, привезённый из Китая",
+        "Включил бусы из сердолика"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p90_2",
+        "PDF_p92_1",
+        "PDF_p92_5"
+      ],
+      "questionForm": "verify"
+    },
+    {
+      "localId": "q05",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Находка по описанию",
+      "stemIdea": "Отличить алматинский жертвенник от семиреченского алтаря по признакам",
+      "trapIdeas": [
+        "Перепутал быков и крылатых хищников",
+        "Спутал круглое блюдо с прямоугольным подносом"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p90_4",
+        "PDF_p91_1"
+      ],
+      "questionForm": "compare"
+    },
+    {
+      "localId": "q06",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Связь котлов и жертвенников с сезонными праздниками",
+      "stemIdea": "Сюжет: семья саков осенью спускается с гор — для чего достанут котлы",
+      "trapIdeas": [
+        "Перенёс праздник на середину зимы",
+        "Решил, что котлы нужны для литья металла",
+        "Спутал праздник с торговой ярмаркой"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p91_2"
+      ],
+      "questionForm": "word_problem"
+    },
+    {
+      "localId": "q07",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Приёмы ювелиров",
+      "stemIdea": "По описанию техники (обкладка дерева золотом) определить вывод о предмете",
+      "trapIdeas": [
+        "Считает, что фигурка целиком золотая",
+        "Спутал с литьём из бронзы",
+        "Спутал с резьбой по кости"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p92_1"
+      ],
+      "questionForm": "inverse"
+    },
+    {
+      "localId": "q08",
+      "type": "MCQ",
+      "difficulty": 4,
+      "skillFocus": "Изменения на позднем этапе тасмолинской культуры",
+      "stemIdea": "Что изменилось на позднем этапе по сравнению с ранним",
+      "trapIdeas": [
+        "Решил, что зеркала стали крупнее",
+        "Решил, что железо исчезло",
+        "Спутал форму наконечников"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p91_4"
+      ],
+      "questionForm": "compare",
+      "sourceExampleRefs": [
+        "p93#4"
+      ]
+    },
+    {
+      "localId": "q09",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Причина обмена между скотоводами и земледельцами",
+      "stemIdea": "Сюжет: скотоводу нужны продукты оазиса — что объясняет обмен",
+      "trapIdeas": [
+        "Считает, что скотоводы сами развивали земледелие в тех же долинах",
+        "Связывает обмен только с дарами правителей",
+        "Считает, что обмен начался только с шёлка"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p92_2",
+        "PDF_p92_3"
+      ],
+      "questionForm": "word_problem"
+    },
+    {
+      "localId": "q10",
+      "type": "MCQ",
+      "difficulty": 4,
+      "skillFocus": "Степной путь: что верно",
+      "stemIdea": "Выбрать верные утверждения о степном пути",
+      "trapIdeas": [
+        "Путь начинался в Причерноморье по версии основного описания как единственном начале",
+        "Путь обходил Казахстан",
+        "Основные направления сложились в середине I тыс. до н.э."
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p92_4",
+        "PDF_p92_5"
+      ],
+      "questionForm": "verify"
+    },
+    {
+      "localId": "q11",
+      "type": "FILL_IN",
+      "difficulty": 3,
+      "skillFocus": "Источник сведений о маршруте",
+      "stemIdea": "Вписать имя автора, описавшего степной путь",
+      "trapIdeas": [
+        "Назвал Квинта Курция Руфа из следующего параграфа"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p92_5"
+      ],
+      "questionForm": "restore"
+    },
+    {
+      "localId": "q12",
+      "type": "SCQ",
+      "difficulty": 5,
+      "skillFocus": "Находки как доказательство торговых связей",
+      "stemIdea": "Какая находка и место подтверждают, что привозные товары доходили до степняков",
+      "trapIdeas": [
+        "Приводит местное изделие как доказательство торговли",
+        "Спутал Пазырык с Иссыкским курганом",
+        "Берёт жертвенник из Алматы"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p91_5",
+        "PDF_p92_5"
+      ],
+      "questionForm": "recall"
+    }
+  ],
+  "sourceQuality": {
+    "sliceStatus": "ready",
+    "unverifiedRuleIds": []
+  },
+  "notes": "12 слотов по §33: металл (q01-q02,q04), жертвенники и праздники (q03,q05,q06), искусство и ювелиры (q07,q08), обмен и путь (q09-q12). Использованы 6 форм по 2 слота; compute и predict к истории не применимы."
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0639",
+  "reviewedAt": "2026-12-24T07:00:00+05:00",
+  "summary": {
+    "total": 12,
+    "accepted": 7,
+    "fixed": 5,
+    "rejected": 0,
+    "rejectRate": 0
+  },
+  "items": [
+    {
+      "localId": "q01",
+      "status": "accepted",
+      "solvedAnswer": "B",
+      "keyAnswer": "B — Продать в городе и купить ему пряник",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q02",
+      "status": "accepted",
+      "solvedAnswer": "D",
+      "keyAnswer": "D — Калачи",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q03",
+      "status": "fixed",
+      "solvedAnswer": "Петровна",
+      "keyAnswer": "[[1]] = Петровна",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_parity",
+          "severity": "major",
+          "message": "«Әжесінің әкесінің атын» читается как «имя отца бабушки», а не отчество"
+        }
+      ],
+      "fixApplied": "bodyKk переформулирован",
+      "patch": {
+        "bodyKk": "Кейіпкердің әжесінің толық атын толықтыр (орысша жаз): Катерина [[1]]."
+      }
+    },
+    {
+      "localId": "q04",
+      "status": "fixed",
+      "solvedAnswer": "Санька",
+      "keyAnswer": "[[1]] = Санька",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "answer_leak_in_body",
+          "severity": "major",
+          "message": "Тело q04 («посоветовал натолкать в туес травы») выдаёт варианты A и B вопроса q09"
+        }
+      ],
+      "fixApplied": "Из тела убрана вторая подсказка; ответ и навык те же",
+      "patch": {
+        "bodyRu": "Мальчик по имени [[1]] сказал герою: «Слабо!» Впиши имя так, как оно названо в рассказе.",
+        "bodyKk": "[[1]] есімді бала кейіпкерге «Слабо!» («Батылың жетпейді!») деді. Есімін әңгімеде аталғандай орысша жаз."
+      }
+    },
+    {
+      "localId": "q05",
+      "status": "fixed",
+      "solvedAnswer": "B",
+      "keyAnswer": "B — Уроком доброты на всю жизнь",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "kk_calque",
+          "severity": "major",
+          "message": "Вариант A в именительном падеже при «неге айналды?», остальные в дательном"
+        },
+        {
+          "code": "kk_parity",
+          "severity": "major",
+          "message": "KK-пояснение цитаты «Бәлкім, әжеңді тағы алдарсың» меняет смысл и поддерживает дистрактор A"
+        }
+      ],
+      "fixApplied": "Падеж варианта A и пояснение цитаты в bodyKk",
+      "patch": {
+        "bodyKk": "Пряникті берерде әжесі: «Глядишь, зато ещё когда омманешь баушку…» (яғни «Енді әжеңді қашан қайта алдар екенсің…») дейді. Әңгімелеушінің бұл пряникті есіне алуына қарағанда, әжесінің әрекеті ол үшін неге айналды?",
+        "options": [
+          {
+            "label": "A",
+            "textKk": "Айлакерлікті жалғастыра беруге берілген рұқсатқа: бәрібір кешіреді"
+          }
+        ]
+      }
+    },
+    {
+      "localId": "q06",
+      "status": "fixed",
+      "solvedAnswer": "A",
+      "keyAnswer": "A — пока бабушка выскажется и успокоится",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "explanation_weak",
+          "severity": "minor",
+          "message": "Вопрос «Чего нужно дождаться?» не согласуется с вариантами «Пока…» (RU и KK); код ближайший, дефект в формулировке тела"
+        }
+      ],
+      "fixApplied": "Вопрос согласован с вариантами",
+      "patch": {
+        "bodyRu": "Бабушка долго бранит внука, а он не перечит, хотя дед уже подмигнул ему: терпи. До каких пор, по мысли героя, нужно терпеть?",
+        "bodyKk": "Әжесі немересін ұзақ ұрсады, ал бала қарсы сөз айтпайды; атасы да «шыда» дегендей көз қысты. Кейіпкердің ойынша, қашанға дейін шыдау керек?"
+      }
+    },
+    {
+      "localId": "q07",
+      "status": "accepted",
+      "solvedAnswer": "C",
+      "keyAnswer": "C — бабушка пересчитывает, Васеня спешит",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q08",
+      "status": "accepted",
+      "solvedAnswer": "A, B, C",
+      "keyAnswer": "A, B, C",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q09",
+      "status": "accepted",
+      "solvedAnswer": "A, B, D",
+      "keyAnswer": "A, B, D",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q10",
+      "status": "accepted",
+      "solvedAnswer": "A, B",
+      "keyAnswer": "A, B",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    },
+    {
+      "localId": "q11",
+      "status": "fixed",
+      "solvedAnswer": "A",
+      "keyAnswer": "A — страх показаться трусом и жадиной",
+      "matchesKey": true,
+      "issues": [
+        {
+          "code": "answer_leak_in_body",
+          "severity": "major",
+          "message": "«Ягоды нужны ради пряника» выдаёт ключ q01"
+        },
+        {
+          "code": "kk_calque",
+          "severity": "minor",
+          "message": "«Толуға жақындаған жидек» — неестественно; «почти собранные ягоды» неточно и по-русски"
+        }
+      ],
+      "fixApplied": "Тело переписано без пряника, ситуация и ответ те же",
+      "patch": {
+        "bodyRu": "Герой долго собирал землянику, а потом сам вытряхнул ягоды на траву. Что заставило его так поступить?",
+        "bodyKk": "Кейіпкер бүлдіргенді ұзақ теріп, кейін жидегін өзі шөпке төге салды. Оны бұған не мәжбүрледі?"
+      }
+    },
+    {
+      "localId": "q12",
+      "status": "accepted",
+      "solvedAnswer": "C",
+      "keyAnswer": "C — знак прощения и любви бабушки",
+      "matchesKey": true,
+      "issues": [],
+      "fixApplied": null
+    }
+  ],
+  "duplicates": [],
+  "verdict": "ready_for_import"
+}

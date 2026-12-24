@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0639",
+  "typeMixPlanned": {
+    "SCQ": 7,
+    "MCQ": 3,
+    "FILL_IN": 2
+  },
+  "difficultyMixPlanned": {
+    "1": 1,
+    "2": 2,
+    "3": 6,
+    "4": 2,
+    "5": 1
+  },
+  "slots": [
+    {
+      "localId": "q01",
+      "type": "SCQ",
+      "difficulty": 1,
+      "skillFocus": "Завязка: уговор с бабушкой",
+      "stemIdea": "Что бабушка собиралась сделать с ягодами внука",
+      "trapIdeas": [
+        "Считает, что ягоды нужны для варенья дома",
+        "Считает, что ягоды предназначались соседям",
+        "Путает с уговором левонтьевских ребят есть ягоды"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p157_2"
+      ],
+      "questionForm": "recall"
+    },
+    {
+      "localId": "q02",
+      "type": "SCQ",
+      "difficulty": 2,
+      "skillFocus": "Цена молчания",
+      "stemIdea": "Чем герой покупал молчание свидетеля обмана",
+      "trapIdeas": [
+        "Путает с обещанной наградой (пряник)",
+        "Путает с лакомствами, названными ребятами при подстрекательстве",
+        "Путает с тем, что собирали в лесу"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p162_1"
+      ],
+      "questionForm": "recall"
+    },
+    {
+      "localId": "q03",
+      "type": "FILL_IN",
+      "difficulty": 2,
+      "skillFocus": "Имя героини",
+      "stemIdea": "Восстановить отчество бабушки",
+      "trapIdeas": [],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p163_1",
+        "PDF_p161_1"
+      ],
+      "questionForm": "restore"
+    },
+    {
+      "localId": "q04",
+      "type": "FILL_IN",
+      "difficulty": 3,
+      "skillFocus": "Персонаж-подстрекатель",
+      "stemIdea": "Восстановить имя мальчика, спровоцировавшего героя и подсказавшего обман",
+      "trapIdeas": [],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p160_1",
+        "PDF_p161_1"
+      ],
+      "questionForm": "restore"
+    },
+    {
+      "localId": "q05",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Урок на будущее",
+      "stemIdea": "Прогноз поведения героя после подаренного пряника",
+      "trapIdeas": [
+        "Считает, что прощение означает безнаказанность",
+        "Считает, что пряник — награда за ягоды",
+        "Считает, что герой затаил обиду"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p167_1"
+      ],
+      "questionForm": "predict"
+    },
+    {
+      "localId": "q06",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Мотив молчания героя",
+      "stemIdea": "Чего ждёт герой, когда не перечит бабушке",
+      "trapIdeas": [
+        "Считает, что герой не чувствует вины",
+        "Считает, что герой надеется на защиту деда силой",
+        "Считает, что герой обиделся"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p165_1"
+      ],
+      "questionForm": "predict"
+    },
+    {
+      "localId": "q07",
+      "type": "SCQ",
+      "difficulty": 3,
+      "skillFocus": "Сравнение персонажей: бабушка и тётка Васеня",
+      "stemIdea": "Чем различается их обращение с деньгами",
+      "trapIdeas": [
+        "Меняет персонажей местами",
+        "Приписывает обеим одну черту",
+        "Принимает поспешность за щедрость"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p158_1"
+      ],
+      "questionForm": "compare"
+    },
+    {
+      "localId": "q08",
+      "type": "MCQ",
+      "difficulty": 4,
+      "skillFocus": "Сравнение реакции деда и бабушки",
+      "stemIdea": "Выбрать поступки деда, выражающие поддержку",
+      "trapIdeas": [
+        "Приписывает деду поступок бабушки",
+        "Придумывает открытое заступничество",
+        "Считает деда равнодушным"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p165_1"
+      ],
+      "questionForm": "compare"
+    },
+    {
+      "localId": "q09",
+      "type": "MCQ",
+      "difficulty": 3,
+      "skillFocus": "Проверка утверждений об обмане",
+      "stemIdea": "Какие утверждения о туеске верны",
+      "trapIdeas": [
+        "Считает, что бабушка сразу раскрыла обман",
+        "Считает, что герой придумал обман сам",
+        "Считает, что в туеске были только ягоды"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p161_1"
+      ],
+      "questionForm": "verify"
+    },
+    {
+      "localId": "q10",
+      "type": "MCQ",
+      "difficulty": 3,
+      "skillFocus": "Просторечие в речи персонажей",
+      "stemIdea": "В каких репликах есть просторечные слова",
+      "trapIdeas": [
+        "Принимает любую прямую речь за просторечие",
+        "Не замечает искажённую форму слова"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p165_1",
+        "PDF_p167_1"
+      ],
+      "sourceExampleRefs": [
+        "p167#3"
+      ],
+      "questionForm": "verify"
+    },
+    {
+      "localId": "q11",
+      "type": "SCQ",
+      "difficulty": 4,
+      "skillFocus": "Причина поступка",
+      "stemIdea": "Дан результат (ягоды на траве) — найти причину",
+      "trapIdeas": [
+        "Считает причиной щедрость",
+        "Считает причиной усталость нести",
+        "Считает причиной желание получить калач"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p160_1"
+      ],
+      "questionForm": "inverse"
+    },
+    {
+      "localId": "q12",
+      "type": "SCQ",
+      "difficulty": 5,
+      "skillFocus": "Символический смысл пряника",
+      "stemIdea": "Почему коня помнят всю жизнь: что он воплотил",
+      "trapIdeas": [
+        "Понимает буквально как лакомство",
+        "Понимает как награду за труд",
+        "Понимает как хвастовство перед ребятами"
+      ],
+      "needsIllustration": false,
+      "illustrationReason": null,
+      "sourceRuleIds": [
+        "PDF_p167_1"
+      ],
+      "sourceExampleRefs": [
+        "p167#7"
+      ],
+      "questionForm": "inverse"
+    }
+  ],
+  "sourceQuality": {
+    "sliceStatus": "ready",
+    "unverifiedRuleIds": []
+  },
+  "notes": "Формы compute и word_problem к литературе неприменимы: остальные шесть по 2 слота. FILL_IN только на имена, одинаково пишущиеся в RU и KK (ключ один на оба языка)."
+}

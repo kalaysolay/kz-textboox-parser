@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "runId": "ruslit-6-kon-s-rozovoy-grivoy-20261224-0639",
+  "textbook": {
+    "path": "parsed_outputs/русская литература/6 класс/russian_literature_rygalova_6grade_parsed_v3.json",
+    "pdfPath": "/sessions/rcw-01elidb6dhsg1vybwkdstmj2/mnt/kz-textboox-parser/sources/русская литература/6 класс/Русская Литра 6 класс Л.С. Рыгалова, Д.А. Берденова, С.Ж. Еримбетова.pdf",
+    "titleRu": "Русская литература. Учебник для 6 класса общеобразовательной школы с русским языком обучения",
+    "authorsShort": "Рыгалова, Берденова, Еримбетова",
+    "grade": 6,
+    "part": null,
+    "publisher": "Атамұра",
+    "year": 2018
+  },
+  "unit": {
+    "lessonNo": null,
+    "section": "III",
+    "sectionTitle": "Нравственный выбор человека",
+    "topicCode": null,
+    "topicTitle": "В. П. Астафьев. Конь с розовой гривой",
+    "pageStart": 157,
+    "pageEnd": 167,
+    "supplementary": false
+  },
+  "textbookRef": "Рыгалова и др., 6 кл, стр. 157-167",
+  "rules": [
+    {
+      "ruleId": "PDF_p157_1",
+      "name": "Об авторе",
+      "statement": "Известный советский и российский писатель, фронтовик, мастер деревенской и военно-патриотической прозы, дважды лауреат Государственной премии СССР.",
+      "formula": null,
+      "sourcePages": [
+        157
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png pages 157 (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p157_2",
+      "name": "Обещание бабушки",
+      "statement": "– Наберёшь туесок. Я повезу свои ягоды в город, твои тоже продам и куплю тебе пряник. … Пряник конём! Это ж мечта всех деревенских малышей. Он белый-белый, этот конь. А грива у него розовая, хвост розовый, глаза розовые, копыта тоже розовые.",
+      "formula": null,
+      "sourcePages": [
+        157
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png pages 157 (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p158_1",
+      "name": "Дом Левонтия",
+      "statement": "Левонтий, сосед наш, работал на бадогах вместе с Мишкой Коршуковым. … Один раз в десять дней, а может, и в пятнадцать … Левонтий получал деньги, и тогда в соседнем доме, где были одни ребятишки и ничего больше, начинался пир горой. … Стоял он сам собою … ни забор, ни ворота, ни наличники, ни ставни. Даже бани у дяди Левонтия не было.",
+      "formula": null,
+      "sourcePages": [
+        158,
+        159
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png pages 158, 159 (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p160_1",
+      "name": "Спор с Санькой",
+      "statement": "– Может, кобылой? … – Скажи уж лучше – боишься её и ещё жадный! … – А хочешь, все ягоды съем? – сказал я это и сразу покаялся, понял, что попался на уду. … чтобы не спасовать, не струсить, не опозориться, решительно вытряхнул ягоды на траву.",
+      "formula": null,
+      "sourcePages": [
+        160,
+        161
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png pages 160, 161 (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p161_1",
+      "name": "Обман с туеском",
+      "statement": "– Ты в туес травы натолкай, сверху ягод – и готово дело! … Набил травою туго туесок … собрал несколько горсток ягодок, заложил ими траву – получилось земляники даже с копной.",
+      "formula": null,
+      "sourcePages": [
+        161,
+        162
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png pages 161, 162 (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p162_1",
+      "name": "Калачи и ночные терзания",
+      "statement": "– Принеси калач, тогда не расскажу. Я пробрался тайком в кладовку, вынул из ларя калач и принёс его Саньке … «Бабушку надул. Калачи украл! Что только будет?» – терзался я ночью, ворочаясь на полатях. … расскажу обо всём: и про туесок, и про домовниху с домовым, и про калачи.",
+      "formula": null,
+      "sourcePages": [
+        162,
+        163
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png pages 162, 163 (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p163_1",
+      "name": "Ожидание бабушки",
+      "statement": "Может, лодка опрокинется и бабушка утонет? Нет уж, лучше пусть не опрокидывается. Мама утонула. Чего хорошего? Я нынче сирота. Несчастный человек. И пожалеть меня некому.",
+      "formula": null,
+      "sourcePages": [
+        163
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png pages 163 (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p165_1",
+      "name": "Поддержка деда",
+      "statement": "В кладовку завернул дедушка … по голове меня погладил. … Чего голоднай-то лежишь? Попроси прошшенья… Ступай, ступай. … Он ищет и находит заделье, чтоб только не оставлять горемычного внука один на один с «генералом» – так он в сердцах или в насмешку называет бабушку.",
+      "formula": null,
+      "sourcePages": [
+        165,
+        166
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png pages 165, 166 (pdfOffset=0)"
+    },
+    {
+      "ruleId": "PDF_p167_1",
+      "name": "Пряник и память героя",
+      "statement": "По скоблёному кухонному столу, будто по огромной земле … на розовых копытцах, скакал белый конь с розовой гривой. – Бери, бери, чё смотришь? Глядишь, зато ещё когда омманешь баушку… Сколько лет с тех пор прошло! … я всё не могу забыть бабушкиного пряника – того дивного коня с розовой гривой.",
+      "formula": null,
+      "sourcePages": [
+        167
+      ],
+      "origin": "verbatim_from_pdf",
+      "binding": "page_in_range",
+      "role": "primary",
+      "confidence": "high_verbatim",
+      "needsManualCheck": false,
+      "evidence": "png pages 167 (pdfOffset=0)"
+    }
+  ],
+  "verbatimExamples": [
+    {
+      "exactPage": 167,
+      "text": "1. Составьте простой план рассказа.",
+      "taskType": "plan",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 167,
+      "text": "2. Выделите главных персонажей, опишите и охарактеризуйте их.",
+      "taskType": "characterization",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 167,
+      "text": "3. Выпишите все диалектные и просторечные слова из текста. Кто чаще всех употребляет такие слова? Составьте таблицу.",
+      "taskType": "vocabulary",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 167,
+      "text": "4. Для чего, на ваш взгляд, писатель использует диалектизмы и просторечья в своём произведении?",
+      "taskType": "open",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 167,
+      "text": "5. Оцените поступок бабушки, которая, несмотря ни на что, купила внуку обещанный пряник. Как вы можете это объяснить?",
+      "taskType": "open",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 167,
+      "text": "6. Какие нравственные уроки вы вынесли из рассказа В.П. Астафьева?",
+      "taskType": "open",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    },
+    {
+      "exactPage": 167,
+      "text": "7. Символом чего стал «конь с розовой гривой»?",
+      "taskType": "open",
+      "confidence": "high_verbatim",
+      "usable": true,
+      "note": null
+    }
+  ],
+  "structuralExamples": [],
+  "generatorProfile": {
+    "audience": "Учащиеся 6 класса школ с русским языком обучения",
+    "taskMixRecommended": null,
+    "formatRules": [],
+    "safetyAndScope": [
+      "Использовать исходные произведения и задания; исторические утверждения передавать как сведения учебника 2018 года, не как актуальные данные."
+    ]
+  },
+  "blockStructureNotes": "Стр. 157: справка об авторе; 157-167: рассказ в сокращении (пропуски <…>, стр. 164 — редакторский пересказ в квадратных скобках); сноски: туес (157), полати (162); 167: 7 заданий. «Правил» нет — опорные факты выписаны цитатами.",
+  "sliceStatus": "ready",
+  "recommendedMaxCount": null,
+  "gaps": [
+    "Правил/определений в уроке нет: в rules[] — дословные цитаты-опоры по сюжету",
+    "Рассказ дан в сокращении: вопросы только по напечатанному фрагменту, не по полному тексту",
+    "Многоточие «…» внутри statement — пропуск аналитика",
+    "Казахского текста в учебнике нет (languages: ru)"
+  ],
+  "ocrConfidence": "high"
+}
