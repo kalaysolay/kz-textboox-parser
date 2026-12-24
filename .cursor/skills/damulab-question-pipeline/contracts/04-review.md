@@ -17,6 +17,7 @@
       "solvedAnswer": "7",
       "keyAnswer": "B — 7",
       "matchesKey": true,
+      "optionCheck": { "A": "с. 10: …", "C": "отсчёт от 1", "D": "это начало O" },
       "issues": [],
       "fixApplied": null
     },
@@ -57,8 +58,10 @@
 
 - `status`: `accepted` | `fixed` | `rejected`. Провальный слот — `rejected` с причиной,
   а не «тихая починка смысла».
-- `verdict`: `ready_for_import` | `needs_rework`. `needs_rework`, если `rejectRate > 0.3`
-  или остался хотя бы один `blocker`.
+- `optionCheck` — у `accepted`/`fixed` с вариантами: метка каждого неверного (по `03`) → почему он
+  неверен. С прогонов 2026-12-24 12:00 без него `05` не собирается.
+- `verdict`: `ready_for_import` | `needs_rework`. `needs_rework`, если принятых меньше 70 % заказа
+  или остался хотя бы один `blocker`. Отказы, заменённые добором, не в счёт; `summary` считает все.
   «Остался `blocker`» — это нерешённый blocker у вопроса, который шёл бы в `05`
   (`accepted`); blocker у `rejected` (вопрос выброшен) и у `fixed` (исправлен патчем)
   вердикт не портит.

@@ -54,8 +54,20 @@ node content/tools/read-textbook-pages.js --parsed ... --detect-offset --out tmp
 | `textbook-nav.js` | оглавление, граф, `topic.json` одной темы |
 
 У всех CLI есть `--help`. Контракт плана: [parser-contract.md](../parser-contract.md).
+`textbook-nav.js --topic` принимает ID, код (`§33`), узел графа (`t25`) и часть названия,
+если совпадение одно.
+
+`read-textbook-pages.js` не требует нативного `@napi-rs/canvas`: если `node_modules` поставлены под
+другую ОС (Windows → Linux), предупреждение о нём безвредно. PNG всё равно требует `pdftoppm`.
+
 Автотесты: `node --test content/tools/tests/textbook.test.js`.
 Менеджер зависимостей — pnpm, lockfile — `pnpm-lock.yaml`.
+
+## topup.js
+
+`node content/tools/topup.js <run>` — если принятых в `04` меньше `brief.count`, дописывает в `02`
+слоты-замены (новые `localId`, `replaces`, `topUpRound`) и пишет задание в `.local/topup.json`.
+Не больше двух раундов. Коды: 0 — добор не нужен, 1 — есть незакрытые слоты, 3 — раунды кончились.
 
 ## validate-questions.js
 
@@ -80,7 +92,7 @@ node content/tools/validate-questions.js content/runs/<run> --draft   # черн
 ## blind.js
 
 Слепая проверка: `view <run>` пишет `.local/blind.json` (вопросы из `03` + патчи `04`, без ключей;
-`--draft` — только `03`), решатель отвечает в `.local/blind-answers.json`, `check <run>` сверяет с ключами и пишет
+`--draft` — только `03`, `--new` — только без записи в `04`), решатель отвечает в `.local/blind-answers.json`, `check <run>` сверяет с ключами и пишет
 `03b-blind.json`. Для прогонов с метки `20261224-1200` валидатор требует запись о каждой редакции
 (`blind_missing`) и блокирует угаданные по подсказке (`guessable`). Также предупреждает:
 `cross_question_leak`, `needs_manual_image`, `refers_to_picture`, `fill_case_form`, `recall_difficulty`.

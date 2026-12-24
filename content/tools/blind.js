@@ -4,6 +4,7 @@
  *
  *   node content/tools/blind.js view <run-dir>   # .local/blind.json из 03 (+ патчи 04, если есть)
  *   node content/tools/blind.js view <run-dir> --draft  # только 03: для ревьюера, пока 04 нет или устарел
+ *   node content/tools/blind.js view <run-dir> --new    # только вопросы 03 без записи в 04 (добор)
  *   node content/tools/blind.js check <run-dir>  # .local/blind-answers.json → 03b-blind.json
  *
  * check: 0 — подсказок нет; 1 — есть guessable; 2 — ответы не приняты.
@@ -16,15 +17,19 @@ import { readJson } from './validate-questions.js';
 import { BASES, FLAG_BASES, blindHash, blindItem, isCorrect } from './lib/blind.js';
 
 /** Вопросы в той редакции, в которой они пойдут в 05. */
-function candidates(dir, draftOnly = false) {
+function candidates(dir, draftOnly = false, newOnly = false) {
   const draft = readJson(path.join(dir, '03-questions.draft.json'));
   const review = path.join(dir, '04-review.json');
+  if (newOnly && fs.existsSync(review)) {
+    const seen = new Set(readJson(review).items.map((i) => i.localId));
+    return { ...draft, questions: draft.questions.filter((q) => !seen.has(q.localId)) };
+  }
   if (draftOnly || !fs.existsSync(review)) return draft;
   return { ...draft, questions: assemble({ draft, review: readJson(review), lenient: true }).data.questions };
 }
 
-export function view(dir, draftOnly = false) {
-  const { runId, questions } = candidates(dir, draftOnly);
+export function view(dir, draftOnly = false, newOnly = false) {
+  const { runId, questions } = candidates(dir, draftOnly, newOnly);
   fs.mkdirSync(path.join(dir, '.local'), { recursive: true });
   const data = { runId, questions: questions.map((q) => ({ ...blindItem(q), hash: blindHash(q) })) };
   fs.writeFileSync(path.join(dir, '.local', 'blind.json'), `${JSON.stringify(data, null, 1)}\n`);
@@ -72,7 +77,7 @@ function main(argv) {
   const dir = path.resolve(target);
   try {
     if (command === 'view') {
-      console.log(`.local/blind.json: ${view(dir, argv.includes('--draft')).questions.length} вопросов без ключей`);
+      console.log(`.local/blind.json: ${view(dir, argv.includes('--draft'), argv.includes('--new')).questions.length} вопросов без ключей`);
       return 0;
     }
     const { errors, flagged } = check(dir);

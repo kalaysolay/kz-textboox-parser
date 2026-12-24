@@ -176,6 +176,11 @@ export function resolvePdf(pdf, pack) {
 export async function openBook(pdfPath, cacheRoot = path.join(ROOT, 'ocr/cache')) {
   const bytes = fs.readFileSync(pdfPath);
   const pdfHash = hash(bytes);
+  // Без нативного canvas под эту платформу (node_modules с Windows) pdfjs падает уже на импорте.
+  // Здесь он только читает текст, PNG рисует pdftoppm, поэтому пустых заглушек хватает.
+  try { await dependency('@napi-rs/canvas'); } catch {
+    for (const name of ['DOMMatrix', 'ImageData', 'Path2D']) globalThis[name] ??= class {};
+  }
   const pdfjs = await dependency('pdfjs-dist/legacy/build/pdf.mjs');
   const document = await pdfjs.getDocument({ data: new Uint8Array(bytes), verbosity: 0,
     isEvalSupported: false, useSystemFonts: true }).promise;

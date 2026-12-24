@@ -15,6 +15,8 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { evaluate, readJson, sameValue, validateRun } from './validate-questions.js';
+import { BLIND_SINCE, runStamp } from './lib/blind.js';
+import { MAX_ROUNDS } from './topup.js';
 
 const STATUSES = ['accepted', 'fixed', 'rejected'];
 const TEXT_FIELDS = ['bodyRu', 'bodyKk', 'explanationRu', 'explanationKk', 'source', 'difficulty', 'needsIllustration', 'figure', 'sourceRuleIds'];
@@ -78,11 +80,43 @@ export function applyPatch(question, patch, fail) {
   return result;
 }
 
+const plain = (text) => String(text ?? '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/** Слоты-замены (topup.js): законность цепочки и отсутствие повторов. */
+function checkReplacements(draft, items, matrix, errors) {
+  const slots = matrix?.slots ?? [];
+  const facts = new Map(slots.map((s) => [s.localId, plain(s.answerFact)]));
+  const isActive = (id) => ['accepted', 'fixed'].includes(items.get(id)?.status);
+  const taken = new Set();
+  for (const slot of slots.filter((s) => s.replaces)) {
+    const fail = (message) => errors.push(`${slot.localId}: ${message}`);
+    if (items.get(slot.replaces)?.status !== 'rejected') fail(`replaces ${slot.replaces}, а он не rejected`);
+    if (taken.has(slot.replaces)) fail(`вторая замена для ${slot.replaces}`);
+    taken.add(slot.replaces);
+    if (!(slot.topUpRound >= 1 && slot.topUpRound <= MAX_ROUNDS)) fail(`topUpRound ${slot.topUpRound} (раундов не больше ${MAX_ROUNDS})`);
+    const q = draft.questions?.find((x) => x.localId === slot.localId);
+    if (!q) { fail('слот-замена без вопроса в 03'); continue; }
+    const twin = draft.questions.find((x) => x !== q && plain(x.bodyRu) === plain(q.bodyRu));
+    if (twin && isActive(q.localId)) fail(`повторяет условие ${twin.localId}`);
+    if (!isActive(q.localId)) continue;
+    const fact = facts.get(q.localId);
+    if (!fact) fail('у слота-замены пустой answerFact');
+    const same = slots.find((s) => s.localId !== q.localId && isActive(s.localId) && facts.get(s.localId) === fact);
+    if (fact && same) fail(`тот же answerFact, что у ${same.localId}`);
+  }
+}
+
+/** Прогоны с BLIND_SINCE: ревьюер обосновал каждый неверный вариант. */
+function checkOptions(q, item, errors) {
+  const missing = (q.options ?? []).filter((o) => !o.correct && !String(item.optionCheck?.[o.label] ?? '').trim()).map((o) => o.label);
+  if (missing.length) errors.push(`${q.localId}: нет optionCheck для неверных вариантов ${missing.join(', ')}`);
+}
+
 /**
  * Чистая сборка. lenient (для --check старых прогонов) не требует патчей у fixed.
- * Возвращает { data, errors, unpatched }.
+ * Возвращает { data, errors, unpatched, shortfall, count }.
  */
-export function assemble({ draft, review, slice, matrix, lenient = false }) {
+export function assemble({ draft, review, slice, matrix, brief, lenient = false }) {
   const errors = [];
   const unpatched = [];
   const questions = [];
@@ -110,6 +144,7 @@ export function assemble({ draft, review, slice, matrix, lenient = false }) {
     if (item.status === 'fixed' && item.matchesKey === false) errors.push(`${q.localId}: fixed при matchesKey: false — ключ не чинят, это rejected`);
     if (item.status === 'accepted' && item.issues?.some((i) => i.severity === 'blocker')) errors.push(`${q.localId}: accepted с issue уровня blocker`);
     if (item.status === 'rejected') continue;
+    if (!lenient && runStamp(draft.runId) >= BLIND_SINCE) checkOptions(q, item, errors);
     if (item.status === 'fixed' && !hasPatch) {
       unpatched.push(q.localId);
       if (!lenient) errors.push(`${q.localId}: fixed без patch`);
@@ -120,13 +155,17 @@ export function assemble({ draft, review, slice, matrix, lenient = false }) {
   }
   for (const id of items.keys()) if (!draftIds.has(id)) errors.push(`${id}: есть в items[], нет в черновике`);
 
-  const rejectRate = count.total ? count.rejected / count.total : 0;
+  if (!lenient) checkReplacements(draft, items, matrix, errors);
+  // Заменённые доборами отказы не в счёт: порог — по нехватке от заказа
+  const ordered = brief?.count ?? count.total - (matrix?.slots ?? []).filter((s) => s.replaces).length;
+  const shortfall = Math.max(0, ordered - questions.length);
+  if (!lenient && questions.length > ordered) errors.push(`принято ${questions.length} при заказе ${ordered}`);
   for (const key of Object.keys(count)) {
     if (review.summary?.[key] !== count[key]) errors.push(`summary.${key} = ${review.summary?.[key]}, по items[] — ${count[key]}`);
   }
   if (!['ready_for_import', 'needs_rework'].includes(review.verdict)) errors.push(`verdict «${review.verdict}»`);
-  if (review.verdict === 'ready_for_import' && rejectRate > 0.3) errors.push('verdict ready_for_import при rejectRate > 0.3');
-  if (review.verdict === 'needs_rework' && !lenient) errors.push('verdict needs_rework: 05 не собирается, пачка возвращается генератору');
+  if (review.verdict === 'ready_for_import' && shortfall > ordered * 0.3) errors.push('verdict ready_for_import при нехватке > 30 % заказа (content/tools/topup.js)');
+  if (review.verdict === 'needs_rework' && !lenient) errors.push('verdict needs_rework: 05 не собирается: добор (content/tools/topup.js)');
 
   const metaPatch = review.metaPatch ?? {};
   for (const key of Object.keys(metaPatch)) if (META_LOCKED.includes(key)) errors.push(`metaPatch.${key} менять нельзя`);
@@ -136,7 +175,7 @@ export function assemble({ draft, review, slice, matrix, lenient = false }) {
     const unverified = slice?.sliceStatus === 'ready_unverified' || matrix?.sourceQuality?.unverifiedRuleIds?.length > 0;
     meta.sourceReliability = unverified ? 'unverified_reconstruction' : 'verbatim';
   }
-  return { data: { meta, questions }, errors, unpatched };
+  return { data: { meta, questions }, errors, unpatched, shortfall, count: ordered };
 }
 
 /** Расхождения собранного и имеющегося 05 (generatedAt не считается). */
@@ -169,6 +208,7 @@ function main(argv) {
       review: readJson(file('04-review.json')),
       slice: optional('01-source-slice.json'),
       matrix: optional('02-matrix.json'),
+      brief: optional('00-brief.json'),
     };
   } catch (e) {
     console.error(`Не прочитан артефакт: ${e.message}`);
@@ -179,7 +219,7 @@ function main(argv) {
     console.error(`04-review.json: нужен schemaVersion 2 (сейчас ${input.review.schemaVersion}). Старые прогоны только сравниваются: --check`);
     return 2;
   }
-  const { data, errors, unpatched } = assemble({ ...input, lenient: check });
+  const { data, errors, unpatched, shortfall, count } = assemble({ ...input, lenient: check });
   if (errors.length) {
     for (const e of errors) console.error(`ERROR ${e}`);
     if (!check) {
@@ -198,6 +238,7 @@ function main(argv) {
   fs.writeFileSync(`${target}.tmp`, `${JSON.stringify(data, null, 2)}\n`);
   fs.renameSync(`${target}.tmp`, target);
   console.log(`Записан 05-questions.final.json: ${data.questions.length} вопросов`);
+  if (shortfall) console.log(`Не хватает ${shortfall} из ${count}: content/tools/topup.js`);
   const issues = validateRun(dir);
   for (const i of issues) console.log(`  ${i.level === 'error' ? 'ERROR' : 'WARN '} ${i.id} ${i.code}: ${i.message}`);
   const failed = issues.filter((i) => i.level === 'error').length;

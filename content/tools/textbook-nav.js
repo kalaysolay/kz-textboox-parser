@@ -5,6 +5,23 @@ import { args, readJson, writeJson, normalizeTopics, integer } from './lib/textb
 
 const normalized = value => String(value ?? '').normalize('NFC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
 const label = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replace(/[\r\n]/g, ' ').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+// «§33», узел графа t25 и название без автора — тоже законные обращения к теме
+const bare = value => normalized(value).replace(/[«»"„“”.,:;!?()]+/g, ' ').replace(/\s+/g, ' ').trim();
+function findTopics(topics, pack, query) {
+  const wanted = normalized(query);
+  const code = v => normalized(v).replace(/\s+/g, '');
+  const passes = [
+    t => [t.id, t.code, t.title].some(v => v != null && normalized(v) === wanted),
+    t => [t.code, pack.topics_with_pages[t.originalIndex].paragraph_ref].some(v => v != null && code(v) === code(query)),
+    (t, i) => `t${i}` === wanted,
+    t => bare(query).length >= 6 && ` ${bare(t.title)} `.includes(` ${bare(query)} `),
+  ];
+  for (const pass of passes) {
+    const found = topics.filter(pass);
+    if (found.length) return found;
+  }
+  return [];
+}
 try {
   const a = args(process.argv.slice(2), ['help']);
   if (a.help) console.log('textbook-nav.js --parsed FILE --out DIR [--topic CODE|ID|TITLE] [--max-chars 16000]');
@@ -39,8 +56,8 @@ try {
     fs.writeFileSync(path.join(out, 'toc.md'), `${lines.join('\n')}\n`, 'utf8');
     let selected = null;
     if (a.topic) {
-      const matches = topics.filter(t => [t.id, t.code, t.title].some(v => v != null && normalized(v) === normalized(a.topic)));
-      if (matches.length !== 1) throw Error(`Topic has ${matches.length} matches. Use an exact ID/code from toc.json.`);
+      const matches = findTopics(topics, pack, a.topic);
+      if (matches.length !== 1) throw Error(`Topic has ${matches.length} matches. Use an exact ID/code from toc.json.${matches.length ? ` Matches: ${matches.map(t => `${t.id} «${t.title}»`).join('; ')}` : ''}`);
       const unit = matches[0];
       const raw = pack.topics_with_pages[unit.originalIndex];
       const limit = integer(a['max-chars'] ?? 16000, 'max-chars', 500, 64000);

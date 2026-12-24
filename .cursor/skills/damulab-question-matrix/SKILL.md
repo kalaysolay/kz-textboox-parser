@@ -84,7 +84,8 @@ description: >-
 
 `recall` | `compute` | `predict` | `explain` (причина) | `apply` (по признакам назвать) | `verify`
 (проверить утверждение) | `restore` (пропуск) | `compare` | `word_problem` | `inverse`. Какие
-применимы — в файле предмета; не натягивай форму. Не больше `max(2, ceil(count / 8))` слотов на одну:
+применимы — в файле предмета; не натягивай форму. Не больше `max(2, ceil(count / 8))` слотов на одну
+(история и литература — `max(3, ceil(count / 4))`):
 не хватает форм — `count` завышен.
 
 ## `answerFact`, `trapIdeas`
@@ -136,7 +137,7 @@ description: >-
 - [ ] у каждого слота непустой `sourceRuleIds`, ссылки существуют в `slice.rules[]`
       и у всех этих правил `role: "primary"`
 - [ ] `sourceExampleRefs` только на примеры с `usable: true`
-- [ ] у каждого слота заполнен `questionForm`; ни одна форма не встречается больше `max(2, ceil(count / 8))` раз
+- [ ] у каждого слота заполнен `questionForm`; лимит форм соблюдён
 - [ ] `sourceQuality.sliceStatus` = `slice.sliceStatus`, `unverifiedRuleIds` перечисляет все `RC_*`
 - [ ] `brief.count` не превышает `slice.recommendedMaxCount` (или об этом сказано оркестратору)
 - [ ] у SCQ/MCQ есть `trapIdeas`, каждая — описание конкретной ошибки

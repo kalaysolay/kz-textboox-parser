@@ -55,10 +55,12 @@
 - `needsIllustration` строго по `brief.illustrationPolicy`; при `none` — везде `false`;
   при `visual-topics` — `true` только если без рисунка stem неполный (луч, множества, угол,
   диаграмма, развёртка и т.п.), причина в `illustrationReason`;
-- `localId` сквозные `q01`, `q02`, … и совпадают с `03`/`05`.
+- `localId` сквозные `q01`, `q02`, … и совпадают с `03`/`05`;
+- слоты-замены (`replaces`, `topUpRound`) дописывает только `content/tools/topup.js`.
 
 `questionForm` — `recall` | `compute` | `predict` | `explain` | `apply` | `verify` | `restore` |
-`compare` | `word_problem` | `inverse`; не больше `max(2, ceil(count / 8))` слотов на форму.
+`compare` | `word_problem` | `inverse`; не больше `max(2, ceil(count / 8))` слотов на форму
+(история и литература — `max(3, ceil(count / 4))`).
 
 `sourceQuality.sliceStatus` копируется из slice, `unverifiedRuleIds` — список `RC_*`-правил,
 на которых стоят слоты (пустой массив, если таких нет).

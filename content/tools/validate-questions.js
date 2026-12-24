@@ -204,6 +204,11 @@ function answerTexts(q) {
 }
 const words = (text) => String(text ?? '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
+/** Лимит слотов на одну форму. У истории и литературы форм всего 6, при 12 слотах запаса не было. */
+export function formLimit(runId, count) {
+  return /^(kzhist|worldhist|ruslit)-/.test(runId) ? Math.max(3, Math.ceil(count / 4)) : Math.max(2, Math.ceil(count / 8));
+}
+
 /** Проверки между вопросами, по матрице и по форме записи. Предупреждения, кроме recall у новых прогонов. */
 function checkPack(questions, matrix, isNew, report) {
   const warn = (id, code, message) => report('warning', id, code, message);
@@ -211,6 +216,9 @@ function checkPack(questions, matrix, isNew, report) {
   const pictured = questions.filter((q) => q.needsIllustration).map((q) => q.localId);
   if (pictured.length) warn('-', 'needs_manual_image', `в текстовый импорт только с картинкой вручную (${pictured.length} из ${questions.length}): ${pictured.join(', ')}`);
   for (const q of questions) {
+    if (isNew && q.type === 'MCQ' && (q.options ?? []).filter((o) => !o.correct).length < 2) {
+      warn(q.localId, 'mcq_single_distractor', 'в MCQ меньше двух неверных вариантов');
+    }
     const answers = answerTexts(q);
     const where = shown.filter(([id, text]) => id !== q.localId && answers.some((a) => text.includes(` ${a} `))).map(([id]) => id);
     if (where.length) warn(q.localId, 'cross_question_leak', `ответ виден в тексте ${where.join(', ')}`);
@@ -492,12 +500,17 @@ export function validateRun(runDir, { corpus, draft = false } = {}) {
   const matrix = fs.existsSync(matrixFile) ? readJson(matrixFile) : null;
   const isNew = runStamp(run) >= BLIND_SINCE;
   checkPack(questions, matrix, isNew, report);
+  const briefFile = path.join(dir, '00-brief.json');
+  const ordered = !draft && fs.existsSync(briefFile) ? readJson(briefFile).count : null;
+  if (questions.length < ordered) report('warning', '-', 'count_shortfall', `${questions.length} вопросов из заказанных ${ordered}`);
   if (matrix) {
     const forms = {};
+    // Заменённые слоты и сами замены не расширяют заказ
+    const replaced = new Set((matrix.slots ?? []).map((s) => s.replaces));
     for (const slot of matrix.slots ?? []) {
-      if (ids.has(slot.localId) && slot.questionForm) (forms[slot.questionForm] ??= []).push(slot.localId);
+      if (ids.has(slot.localId) && !replaced.has(slot.localId) && slot.questionForm) (forms[slot.questionForm] ??= []).push(slot.localId);
     }
-    const limit = Math.max(2, Math.ceil((matrix.slots ?? []).length / 8));
+    const limit = formLimit(run, (matrix.slots ?? []).filter((s) => !s.replaces).length);
     for (const [form, list] of Object.entries(forms)) {
       if (list.length > limit) report('warning', '-', 'question_form_repeated', `${form}: ${list.length} вопросов (лимит ${limit}): ${list.join(', ')}`);
     }

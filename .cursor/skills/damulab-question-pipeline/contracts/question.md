@@ -46,7 +46,8 @@
     { "label": "D", "textRu": "0", "textKk": "0", "correct": false }
   ],
   "fillAnswers": [],
-  "sourceRuleIds": ["R004"]
+  "sourceRuleIds": ["R004"],
+  "questionForm": "compute"
 }
 ```
 
@@ -64,6 +65,7 @@
 | `options`                           | array                            | только SCQ/MCQ; для FILL_IN — `[]`                          |
 | `fillAnswers`                       | array                            | только FILL_IN; для SCQ/MCQ — `[]`                          |
 | `sourceRuleIds`                     | array of string                  | непустой: из какого правила/примера slice сделан вопрос     |
+| `questionForm`                      | string, необязательно            | копия из слота `02`; валидатор берёт форму из `02`           |
 
 `[[n]]` нельзя ставить внутри `{…}` формулы (`\frac{[[1]]}{7}` покажется буквально, `blank_inside_formula`): пиши в формуле `*`, а пропуск — вне `$…$`.
 
