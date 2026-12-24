@@ -83,11 +83,11 @@ asset-import агент по `05`+`06` (скилл пока не реализо�
 ## Шаг 2. Завести папку прогона
 
 ```text
-content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
+content/runs/{префикс}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
 ```
 
-`subject` — короткая латиница (`math`, `phys`), `topicSlug` — из brief. Пример:
-`math-5-koordinatnyy-luch-20260804-1015`.
+`subject` — префикс из таблицы «Предмет» в [contracts.md](contracts.md), `topicSlug` — из brief.
+Пример: `math-5-koordinatnyy-luch-20260804-1015`.
 
 Сразу создай `logs/` и положи `00-brief.json`. `.local/` — опционально, для машинозависимых
 заготовок под админ-импорт (см. loader). Не путать `.local/06-import-payload.json` с
@@ -107,6 +107,7 @@ content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
 | 2 | [matrix](../damulab-question-matrix/SKILL.md)                    | `00` + `01`       | `02-matrix.json`                   |
 | 3 | [generator](../damulab-question-generator/SKILL.md)              | `01` + `02`       | `03-questions.draft.json`          |
 | 4 | [reviewer](../damulab-question-reviewer/SKILL.md)                | `01` + `02` + `03`| `04-review.json` → сборка `05`     |
+| 4b | [слепой решатель](../damulab-question-blind/SKILL.md)           | только `.local/blind.json` | `.local/blind-answers.json` → `03b-blind.json` |
 | 5 | [illustrator](../damulab-question-illustrator/SKILL.md)          | `02` + `04` + `05` (данные рисунка — `questions[].figure`) | `06-illustrations.json` + `illustrations/*` |
 
 Роль 5 вызывай только если `illustrationPolicy` ≠ `none` и в матрице есть
@@ -115,6 +116,18 @@ content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
 `05` никто не набирает руками: ревьюер пишет в `04` вердикты и патчи, а
 `node content/tools/assemble-final.js <runDir>` собирает `05` из `03` + `04` и гоняет
 валидатор. Картинки — в `06`.
+
+### Слепая проверка (после ревью, обязательна)
+
+1. `node content/tools/blind.js view <runDir>` — вопросы из `03` с патчами `04`, без ключей.
+2. **Новый** `Task` (`subagent_type: generalPurpose`, без `resume` и вложений, не тот агент, что видел
+   прогон), промпт дословно: «Прочитай `.cursor/skills/damulab-question-blind/SKILL.md` и
+   `<runDir>/.local/blind.json`. Других файлов не открывай. Запиши `<runDir>/.local/blind-answers.json`».
+   Сам вопросы не решай.
+3. `node content/tools/blind.js check <runDir>`. Код `1` — есть `guessable`: отдай ревьюеру; он
+   переписывает подсказку или неверные варианты патчем либо ставит `rejected`, пересобирает `05`,
+   затем повтори шаги 1–3. Повтор один: снова `guessable` → `rejected`.
+4. `assemble-final.js` ещё раз: изменённый после проверки вопрос даёт `blind_missing`.
 
 Роль пишет свой журнал в `logs/{роль}.md`: что взяла, что отбросила и почему. Журнал — короткий,
 на несколько абзацев; подробности живут в JSON.
@@ -146,7 +159,7 @@ content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
 
 ## Шаг 5. Финал прогона
 
-1. Убедиться, что ревьюер прошёл свой чеклист, а `05` собран `assemble-final.js` и без id БД.
+1. Убедиться, что пройдены ревью и слепая проверка, а `05` собран `assemble-final.js` и без id БД.
    **Обязательно** запустить `node content/tools/validate-questions.js <runDir>`: статус
    `ready_for_import` ставится только при **0 ошибок** (код выхода 0). Предупреждения
    просмотреть и перечислить в отчёте. Ошибка → вернуть вопрос ревьюеру/генератору.
@@ -163,7 +176,8 @@ python content/tools/log-stats.py questions "<runDir>"
 6. Если всплыл **системный** косяк (повторяется из прогона в прогон или упирается в архитектуру) —
    1–3 пункта в `content/pipeline-gaps.md`. Разовая опечатка туда не идёт.
 7. Отчитаться пользователю **по-русски**: сколько принято / отклонено, готов ли текст к загрузке
-   через админку, готовы ли ассеты локально (`ready_for_asset_import`), что осталось на его решение.
+   через админку («готово к импорту N из M»: вопросы с `needsIllustration` — только с картинкой,
+прикреплённой вручную, перечисли их), готовы ли ассеты локально (`ready_for_asset_import`), что осталось на его решение.
 
 Не коммитить и не импортировать, пока пользователь не попросит.
 

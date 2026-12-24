@@ -77,6 +77,14 @@ node content/tools/validate-questions.js content/runs/<run> --draft   # черн
 непригоден для рендерера или отсутствует при `needsIllustration` (прогоны с 2026-12-24), `06.scene` расходится с `figure`. Текстовые задачи, геометрия
 и вопросы «какое равенство показывает способ» на второй верный вариант не проверяются.
 
+## blind.js
+
+Слепая проверка: `view <run>` пишет `.local/blind.json` (вопросы из `03` + патчи `04`, без ключей;
+`--draft` — только `03`), решатель отвечает в `.local/blind-answers.json`, `check <run>` сверяет с ключами и пишет
+`03b-blind.json`. Для прогонов с метки `20261224-1200` валидатор требует запись о каждой редакции
+(`blind_missing`) и блокирует угаданные по подсказке (`guessable`). Также предупреждает:
+`cross_question_leak`, `needs_manual_image`, `refers_to_picture`, `fill_case_form`, `recall_difficulty`.
+
 ## assemble-final.js
 
 Собирает `05-questions.final.json` из `03` (черновик) и `04` (вердикты и патчи ревьюера,

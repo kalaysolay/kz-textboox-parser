@@ -14,6 +14,7 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { renderScene } from './render-illustration-svg.js';
+import { BLIND_SINCE, blindFindings, runStamp } from './lib/blind.js';
 
 const RUNS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../runs');
 const FORBIDDEN_KEYS = ['subjectId', 'topicIds', 'gradeIds', 'atomicSkillId', 'gradeId', 'topicId'];
@@ -194,6 +195,45 @@ function blankInsideBraces(segment) {
     else if (token.startsWith('[[') && depth > 0) return true;
   }
   return false;
+}
+
+/** Ответ словами, по которому видно утечку: верный вариант или ключ FILL_IN (короткие и числа не считаются). */
+function answerTexts(q) {
+  return [...(q.options ?? []).filter((o) => o.correct).map((o) => o.textRu), ...(q.fillAnswers ?? []).map((a) => a.answer)]
+    .map((t) => words(t)).filter((t) => t.replace(/[\d ]/g, '').length >= 6);
+}
+const words = (text) => String(text ?? '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/** Проверки между вопросами, по матрице и по форме записи. Предупреждения, кроме recall у новых прогонов. */
+function checkPack(questions, matrix, isNew, report) {
+  const warn = (id, code, message) => report('warning', id, code, message);
+  const shown = questions.map((q) => [q.localId, ` ${words([q.bodyRu, ...(q.options ?? []).map((o) => o.textRu)].join(' . '))} `]);
+  const pictured = questions.filter((q) => q.needsIllustration).map((q) => q.localId);
+  if (pictured.length) warn('-', 'needs_manual_image', `в текстовый импорт только с картинкой вручную (${pictured.length} из ${questions.length}): ${pictured.join(', ')}`);
+  for (const q of questions) {
+    const answers = answerTexts(q);
+    const where = shown.filter(([id, text]) => id !== q.localId && answers.some((a) => text.includes(` ${a} `))).map(([id]) => id);
+    if (where.length) warn(q.localId, 'cross_question_leak', `ответ виден в тексте ${where.join(', ')}`);
+    if (!q.needsIllustration && /на рисунке|по рисунку|на схеме|на диаграмме|суретте|суретке/i.test(`${q.bodyRu} ${q.bodyKk}`)) {
+      warn(q.localId, 'refers_to_picture', 'условие ссылается на рисунок, а needsIllustration: false');
+    }
+    if (q.type === 'FILL_IN' && /\]\]-?[а-яәіңғүұқөһ]/i.test(`${q.bodyRu}\n${q.bodyKk}`)) {
+      warn(q.localId, 'fill_case_form', 'окончание приклеено к пропуску: ключ должен вставляться без изменения формы');
+    }
+  }
+  const facts = new Map();
+  const bodies = new Map(questions.map((q) => [q.localId, q]));
+  for (const slot of matrix?.slots ?? []) {
+    const q = bodies.get(slot.localId);
+    if (!q) continue;
+    if (slot.questionForm === 'recall' && q.difficulty > 2) {
+      report(isNew ? 'error' : 'warning', q.localId, 'recall_difficulty', `recall не бывает сложнее 2 (difficulty ${q.difficulty})`);
+    }
+    const fact = words(slot.answerFact);
+    if (!fact) { if (isNew) warn(q.localId, 'missing_answer_fact', 'у слота нет answerFact'); continue; }
+    if (facts.has(fact)) warn(q.localId, 'cross_question_leak', `тот же answerFact, что у ${facts.get(fact)}`);
+    else facts.set(fact, q.localId);
+  }
 }
 
 // ───────────────────────── индекс прогонов ─────────────────────────
@@ -449,12 +489,15 @@ export function validateRun(runDir, { corpus, draft = false } = {}) {
   }
 
   const matrixFile = path.join(dir, '02-matrix.json');
-  if (fs.existsSync(matrixFile)) {
+  const matrix = fs.existsSync(matrixFile) ? readJson(matrixFile) : null;
+  const isNew = runStamp(run) >= BLIND_SINCE;
+  checkPack(questions, matrix, isNew, report);
+  if (matrix) {
     const forms = {};
-    for (const slot of readJson(matrixFile).slots ?? []) {
+    for (const slot of matrix.slots ?? []) {
       if (ids.has(slot.localId) && slot.questionForm) (forms[slot.questionForm] ??= []).push(slot.localId);
     }
-    const limit = Math.max(2, Math.ceil((readJson(matrixFile).slots ?? []).length / 8));
+    const limit = Math.max(2, Math.ceil((matrix.slots ?? []).length / 8));
     for (const [form, list] of Object.entries(forms)) {
       if (list.length > limit) report('warning', '-', 'question_form_repeated', `${form}: ${list.length} вопросов (лимит ${limit}): ${list.join(', ')}`);
     }
@@ -467,6 +510,11 @@ export function validateRun(runDir, { corpus, draft = false } = {}) {
     for (const id of ids) {
       if (!['accepted', 'fixed'].includes(status.get(id))) report('error', id, 'review_mismatch', `в 05 вопрос со статусом «${status.get(id) ?? 'нет в 04'}»`);
     }
+  }
+  const blindFile = path.join(dir, '03b-blind.json');
+  if (!draft && (isNew || fs.existsSync(blindFile))) {
+    const record = fs.existsSync(blindFile) ? readJson(blindFile) : null;
+    for (const f of blindFindings(questions, record)) report('error', f.id, f.code, f.message);
   }
   const figuresFile = path.join(dir, '06-illustrations.json');
   if (!draft && fs.existsSync(figuresFile)) {

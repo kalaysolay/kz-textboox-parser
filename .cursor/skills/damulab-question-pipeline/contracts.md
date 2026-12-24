@@ -15,6 +15,20 @@
 | [05-import](contracts/05-import.md) | загрузка `05` в банк | loader |
 | [06-illustrations](contracts/06-illustrations.md) | манифест картинок, asset-import | illustrator |
 
+## Предмет
+
+| Префикс прогона | Предмет | Файл правил |
+| --------------- | ------- | ----------- |
+| `math` | математика | [subjects/math.md](subjects/math.md) |
+| `kzhist` | история Казахстана | [subjects/history.md](subjects/history.md) |
+| `worldhist` | всемирная история | [subjects/history.md](subjects/history.md) |
+| `ruslit` | русская литература | [subjects/literature.md](subjects/literature.md) |
+| `kazlang` | казахский язык | нет |
+| `saka` | алтын сака | как по предмету задания |
+
+Роль читает только файл своего предмета (префикс — начало `runId`); нет файла — общие правила.
+Новый предмет: добавь строку сюда и, если нужно, файл.
+
 Проверку контракта делает ревьюер по чеклисту плюс обязательный скрипт
 `content/tools/validate-questions.js` (**вне** Spring): перед `ready_for_import` ошибок 0.
 
@@ -27,11 +41,12 @@
 ## Папка прогона
 
 ```text
-content/runs/{subject}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
+content/runs/{префикс}-{grade}-{topicSlug}-{YYYYMMDD-HHMM}/
   00-brief.json               заказ на прогон
   01-source-slice.json        срез учебника (analyst)
   02-matrix.json              матрица слотов (matrix)
   03-questions.draft.json     черновик (generator)
+  03b-blind.json              слепая проверка (blind.js check) — коммитим
   04-review.json              разбор ревьюера: вердикты и патчи
   05-questions.final.json     принятый контент БЕЗ id БД (собирает assemble-final.js) — коммитим
   .local/                     опционально, машинозависимое, в .gitignore

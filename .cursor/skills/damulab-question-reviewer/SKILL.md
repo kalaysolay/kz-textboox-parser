@@ -27,84 +27,51 @@ description: >-
 | Выход | `05-questions.final.json` — **собирает скрипт**, сам его не пиши и не правь |
 | Выход | журнал `logs/reviewer.md` — что решал руками, что скриптом, спорные места |
 
-## Главный принцип: сначала решить, потом смотреть ключ
+Прочитай файл правил своего предмета (`contracts.md` §Предмет) и проверяй по нему.
 
-1. Читаешь `bodyRu` (и `bodyKk`), **не глядя** на `options[].correct` и `fillAnswers[].answer`.
-2. Решаешь сам и записываешь результат в `solvedAnswer`. Данные рисунка бери из `figure`
-   (не из `logs/generator.md`); `figure` не согласуется с условием или его не хватает → `bad_figure`.
-   Для арифметики считать **явно** — по шагам в журнале или маленьким скриптом, не «на глаз»;
-   деление в столбик и многозначные операции — обязательно проверяемо.
-3. Только потом открываешь ключ, пишешь `keyAnswer` (например `"B — 7"` или `"[[1]] = 306"`)
-   и `matchesKey`.
-4. `matchesKey: false` → это `answer_key_wrong` с severity `blocker` и статусом `rejected`,
-   даже если «почти сходится».
+## Порядок: решить, потом смотреть ключ
 
-## Чеклист проверки
+1. `node content/tools/blind.js view <прогон> --draft` и решай по `.local/blind.json` (ключей в нём нет), не
+   открывая `03`. Запиши `solvedAnswer`; данные рисунка — из `figure` (нет или не сходится →
+   `bad_figure`).
+2. Открой `03`, запиши `keyAnswer` и `matchesKey`. `false` → `answer_key_wrong`, `blocker`, `rejected`.
 
-**(а) Ключ и решение**
+## Проходы по пачке (каждый отдельно, не совмещая)
 
-- `solvedAnswer` получен независимо; `keyAnswer` записан дословно из вопроса;
-- второй правдоподобный ответ невозможен (задание однозначно);
-- `explanationRu`/`explanationKk` описывают тот же путь решения, что и ключ.
+1. **Учебник.** Факт условия, верного варианта и объяснения найди на странице: сначала срез; нет
+   дословно, цитата, имя, рамка или `RC_*` — открой PNG страницы (manifest в `<прогон>/pages`).
+   Расхождение или нет факта → `textbook_mismatch`. Неверные варианты не должны оказаться верными по
+   учебнику; опечатку учебника не переносить.
+2. **RU.** Перечитай все вопросы только по-русски: падежи и согласование, связки («хотя»,
+   «поэтому»), однозначность (`ru_wording`).
+3. **KK.** Отдельно только по-казахски: окончания и падежи (`kk_case_form`), естественность и верное
+   слово, не калька (`kk_calque`, `kk_wording`), смешение алфавитов (`mixed_script`, особенно
+   `i`/`і`). Потом сверь смысл и сложность с RU (`kk_parity`).
+4. **Утечки.** Для каждого `answerFact` просмотри тела и варианты остальных вопросов, включая
+   неверные: назван, перефразирован или угадывается → `cross_question_leak`; два вопроса об одном —
+   тоже. Правь тот, где подсказка; не чинится патчем — `rejected`.
 
-**(б) Схема и типы**
+## Методика
 
-- `type` ∈ `SCQ` | `MCQ` | `FILL_IN`; `MATCHING` — сразу `rejected`;
-- SCQ — ровно один `correct: true` (`scq_multiple_correct`), MCQ — минимум один (`mcq_no_correct`);
-- вариантов минимум 2 (обычно 4), `label` уникальны, у каждого непустые `textRu` **и** `textKk`;
-- множество `[[n]]` в `bodyRu` и `bodyKk` совпадает с `fillAnswers[].placeholder`
-  **в обе стороны** (`fill_placeholder_mismatch`);
-- `tolerance` заполнен только при `NUMERIC_TOLERANCE` и неотрицателен; иначе `null` (`tolerance_misuse`);
-- числовой ключ идёт с `NUMERIC_TOLERANCE` (при точном равенстве `tolerance: 0`), потому что
-  `EXACT` сравнивает строку и отвергает `53.4` / `53,40` при ключе `53,4`
-  (`fill_numeric_mode_required`); в числовом ключе нет единиц измерения
-  (`fill_numeric_answer_invalid`);
-- `difficulty` 1..5 (оценена по заданию для этого класса, не одно число на всю пачку), непустые
-  `bodyRu`, `bodyKk`, `source`, непустой `sourceRuleIds`;
-- у SCQ/MCQ `fillAnswers: []`, у FILL_IN `options: []`.
+- слот: `type`, `difficulty`, `sourceRuleIds`, `questionForm` (`matrix_mismatch`; объяснённое в
+  `matrixDeviations` — не issue); форм не больше `max(2, ceil(count / 8))` (`question_form_repeated`);
+- сложность честная, `recall` ≤ 2 (`difficulty_mismatch`); мелочь вместо темы → `trivial_fact`;
+- подсказка в условии (`answer_leak_in_body`); вариант другого рода, абсурдный или выделяется
+  длиной/подробностью (`weak_distractor`, `major`: переписать);
+- одно решение; объяснение показывает путь к ключу; в границах темы (`out_of_scope`); лексика по
+  `gradeNo`; не копия абзацев; без персональных данных;
+- `illustration: null`, нет `{{IMG:…}}`, `needsIllustration` как в слоте (`illustration_not_allowed`);
+- схему, плейсхолдеры, `matchMode`/`tolerance` проверяет валидатор при сборке; FILL_IN проверь на
+  правило одного ключа (`question.md`): ключ вставляется в оба предложения без изменения формы
+  (`fill_case_form`);
+- реконструированное правило — не повод отклонять; отметь в журнале, что нужна сверка.
 
-**(в) Язык**
+## Находки слепой проверки
 
-- паритет RU/KK по смыслу и сложности, включая варианты и объяснения (`kk_parity`);
-- KK не калька: порядок слов, падежи и термины естественны для школьного казахского (`kk_calque`);
-- нет смешения языков внутри одного поля;
-- нет смешения **алфавитов внутри слова** (`mixed_script`): латинская `i` вместо казахской `і`
-  и подобные буквы-двойники. Проверь `bodyKk`, `explanationKk` и `options[].textKk`
-  пословно (формулы `$...$` не считаются);
-- лексика и длина фраз по возрасту `gradeNo`: 1–4 — короткие предложения, бытовые примеры;
-  5–7 — 2–3 шага рассуждения, термины из источника; 8–11 — плотнее, но школьный тон.
-
-**(г) Методика**
-
-- соответствие слоту матрицы: `type`, `difficulty`, `sourceRuleIds`, `questionForm`
-  (`matrix_mismatch`); заявленное в `matrixDeviations` отклонение с внятной причиной — не issue;
-- одна и та же форма задания встречается не больше `max(2, ceil(count / 8))` раз на пачку
-  (`question_form_repeated`, severity `major`): при `count ≤ 16` три задания «Вычисли: a · b» —
-  брак, даже если числа разные и `duplicate_body` не срабатывает;
-- в теле нет подсказки ответа (`answer_leak_in_body`);
-- дистракторы правдоподобны и отражают `trapIdeas`; нет «все верны» / «нет верного ответа»;
-  правильный вариант не выделяется длиной;
-- задание в границах темы и `generatorProfile.safetyAndScope` (`out_of_scope`);
-- длинные абзацы учебника не скопированы дословно; нет персональных данных.
-
-**(д) Иллюстрации**
-
-- в `03`/`05` поле `illustration` должно быть `null`; маркеры `{{IMG:…}}` в body —
-  `illustration_not_allowed` (файлы рисует illustrator в `06` после ревью);
-- при `illustrationPolicy: none` любой `needsIllustration: true` или ненулевой
-  `illustration` — `illustration_not_allowed`;
-- при политике ≠ `none` флаг `needsIllustration` должен совпадать со слотом матрицы;
-  несоответствие — `matrix_mismatch`.
-
-**(е) Надёжность источника**
-
-- `meta.sourceReliability` в `05` ставит скрипт сборки по `sliceStatus` и
-  `sourceQuality.unverifiedRuleIds`; проверь, что эти пометки в `01`/`02` правдивы;
-- реконструированное правило — **не повод отклонять вопрос**. Проверяй по нему смысл так же,
-  как по обычному, но в `logs/reviewer.md` отдельной строкой напиши, что формулировка правила
-  требует сверки с бумажным учебником. Пометка `source_reconstructed_unverified` /
-  `meta.sourceReliability: "unverified_reconstruction"` — ожидаема и импорт через админку
-  сама по себе не блокирует, но человек должен знать про сверку.
+Если есть `03b-blind.json` с `correct` и `basis` `clue`/`elimination` — это `guessable` (`major`):
+патчем убрать подсказку из условия или переписать неверные варианты (`fixed`) либо `rejected`.
+Оставить `accepted` нельзя; после повторного `guessable` — только `rejected`. Затем пересобери `05`
+и верни оркестратору: изменённые вопросы проверяются вслепую заново.
 
 ## Дедупликация
 
@@ -120,12 +87,8 @@ description: >-
 
 ## Коды issue и severity
 
-`answer_key_wrong`, `scq_multiple_correct`, `mcq_no_correct`, `fill_placeholder_mismatch`,
-`tolerance_misuse`, `fill_numeric_mode_required`, `fill_numeric_answer_invalid`,
-`mixed_script`, `kk_parity`, `kk_calque`, `answer_leak_in_body`, `matrix_mismatch`,
-`duplicate_body`, `question_form_repeated`, `out_of_scope`, `illustration_not_allowed`,
-`explanation_weak`, `blank_inside_formula`, `missing_figure`, `bad_figure`.
-Severity: `blocker` | `major` | `minor`.
+Коды — из [04-review.md](../damulab-question-pipeline/contracts/04-review.md). Severity:
+`blocker` | `major` | `minor`.
 
 ## Что чинить, а что отклонять
 
@@ -156,7 +119,8 @@ node content/tools/assemble-final.js content/runs/<прогон>
 
 Скрипт собирает `05` (только `accepted` и `fixed`, патчи поверх `03`, `meta` из `03`; id БД
 там быть не должно) и сразу запускает `validate-questions.js`. `verdict: ready_for_import` —
-только при **0 ошибок**. Ошибки исправляй патчем в `04` по таблице «Что чинить, а что
+только при **0 ошибок**. Единственное ожидаемое до слепой проверки исключение — `blind_missing`
+(её запускает оркестратор после тебя, ты `blind.js check` не запускаешь). Остальные ошибки исправляй патчем в `04` по таблице «Что чинить, а что
 отклонять» (смена чисел или ключа — это `rejected`), обнови `summary` и собери снова;
 `05` руками не редактируй. Предупреждения разбери и отметь в `logs/reviewer.md`. Запускай
 **после** самостоятельного решения: вывод скрипта раскрывает ключи. Скрипт не заменяет
@@ -174,14 +138,9 @@ node content/tools/assemble-final.js content/runs/<прогон>
 
 ## Чеклист перед сдачей
 
-- [ ] у каждого вопроса есть `items[]`-запись с `solvedAnswer`, `keyAnswer`, `matchesKey`
-- [ ] `solvedAnswer` получен до просмотра ключа; арифметика посчитана явно
-- [ ] пройдены все шесть групп чеклиста (ключ, схема, язык, методика, иллюстрации, источник)
-- [ ] дедуп сделан и внутри пачки, и против `content/runs/**/05-questions.final.json`
-- [ ] коды issue и severity — из списка выше; у каждого issue понятный `message`
-- [ ] `summary` арифметически сходится: `accepted + fixed + rejected` = `total`
-- [ ] `verdict` выставлен по правилу `rejectRate > 0.3` / наличию `blocker`
-- [ ] у каждого `fixed` есть `patch`; у `accepted`/`rejected` его нет
-- [ ] нет `subjectId`/`topicIds`/`gradeIds`, нет `MATCHING`
-- [ ] `assemble-final.js` по папке прогона: код 0 (валидатор без ошибок)
-- [ ] `logs/reviewer.md` заполнен; системные косяки (если есть) — в `content/pipeline-gaps.md`
+- [ ] по каждому вопросу `items[]` с `solvedAnswer` (получен без ключа), `keyAnswer`, `matchesKey`
+- [ ] пройдены отдельно: учебник, RU, KK, утечки; методика
+- [ ] дедуп внутри пачки и против `content/runs/**/05-questions.final.json`
+- [ ] `summary` сходится; `verdict` по `rejectRate > 0.3` / `blocker`; `patch` только у `fixed`
+- [ ] `assemble-final.js`: нет ошибок, кроме `blind_missing`
+- [ ] `logs/reviewer.md`; системные косяки — в `content/pipeline-gaps.md`

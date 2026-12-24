@@ -36,14 +36,17 @@ description: >-
 3. В админке найди `subjectId`, `gradeId` и `topicId` для `meta.subjectTitleRu` /
    `meta.gradeNo` / `meta.topicCode` (или `topicTitleRu`). Тему **не создавай** из пачки —
    если темы нет, сначала оглавление (`POST /api/admin/topics/import` или ручное заведение).
-4. Собери payload `QuestionImportRequest`: у каждой строки — `subjectId`, `topicIds`,
+4. Вопросы с `needsIllustration: true` (валидатор: `needs_manual_image`) или со ссылкой на рисунок в
+   условии **не включай** в payload, пока пользователь не подтвердит, что прикрепит картинку вручную
+   (`illustrations/` этого прогона). Назови пропущенные и итог «N из M».
+5. Собери payload `QuestionImportRequest`: у каждой строки — `subjectId`, `topicIds`,
    `gradeIds` плюс поля вопроса из `05` (`type`, `difficulty`, `bodyRu`/`bodyKk`, `source`,
    `options` / `fillAnswers`, …). Статус строк обычно `NEEDS_REVIEW`.
-5. Импорт через существующий UI или API:
+6. Импорт через существующий UI или API:
    - страница `/admin/questions/import` (вставить JSON payload);
    - либо `POST /api/admin/question-imports` (роль ADMIN, с CSRF как у остальной админки);
    - Excel: `/admin/questions/import/excel` или `POST /api/admin/question-imports/excel`.
-6. Проверь в банке, что вопросы пришли в `needs_review` и выглядят корректно.
+7. Проверь в банке, что вопросы пришли в `needs_review` и выглядят корректно.
 
 Опционально сохрани машинозависимый payload в
 `content/runs/<прогон>/.local/06-import-payload.json` (папка в `.gitignore`) — это удобная

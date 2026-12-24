@@ -99,12 +99,13 @@ node content/tools/assemble-final.js content/runs/<прогон>
 
 Коды issue (список открытый, но эти — базовые):
 `answer_key_wrong`, `scq_multiple_correct`, `mcq_no_correct`, `fill_placeholder_mismatch`,
-`tolerance_misuse`, `fill_numeric_mode_required`, `fill_numeric_answer_invalid`,
-`mixed_script`, `kk_parity`, `kk_calque`, `answer_leak_in_body`, `matrix_mismatch`,
-`duplicate_body`, `question_form_repeated`, `out_of_scope`, `illustration_not_allowed`,
-`explanation_weak` (объяснение неполное или не показывает решение), `blank_inside_formula`,
-`missing_figure`, `bad_figure`.
+`tolerance_misuse`, `fill_numeric_mode_required`, `fill_numeric_answer_invalid`, `fill_case_form`,
+`mixed_script`, `kk_parity`, `kk_calque`, `kk_case_form`, `kk_wording`, `ru_wording`,
+`textbook_mismatch`, `cross_question_leak`, `guessable`, `answer_leak_in_body`, `weak_distractor`,
+`trivial_fact`, `difficulty_mismatch`, `matrix_mismatch`, `duplicate_body`,
+`question_form_repeated`, `out_of_scope`, `illustration_not_allowed`, `explanation_weak`,
+`blank_inside_formula`, `missing_figure`, `bad_figure`.
 
-`fill_numeric_mode_required`, `fill_numeric_answer_invalid` и `mixed_script` ревьюер
-проверяет по чеклисту, не дожидаясь скрипта (смешение алфавитов в KK особенно коварно —
-смотри слова с `i`/`і`).
+`guessable` берётся из `03b-blind.json` (`blind.js check`). Прогоны с 2026-12-24 12:00 без записи
+о нынешней редакции вопроса (`blind_missing`) или с подсказкой в ней валидатор не пропускает;
+`blind_missing` — не issue ревьюера.

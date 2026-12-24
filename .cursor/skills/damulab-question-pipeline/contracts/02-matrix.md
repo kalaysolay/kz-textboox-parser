@@ -21,6 +21,7 @@
         "Отсчёт от 1, а не от 0",
         "Путаница единичного отрезка и деления"
       ],
+      "answerFact": "координата точки B — число делений от O",
       "needsIllustration": false,
       "illustrationReason": null,
       "sourceRuleIds": ["R004"],
@@ -48,15 +49,16 @@
   `meta.sourceReliability`;
 - если слот сделан от примера — дополнительно `sourceExampleRefs: ["p9#1"]`
   (`p{exactPage}#{номер задания}`), но правило всё равно указывается;
-- `questionForm` — форма задания из фиксированного списка (см. ниже), не больше `max(2, ceil(count / 8))`
-  слотов на одну форму (при `count ≤ 16` — два);
+- `answerFact` — обязателен: что является верным ответом; не повторяется между слотами и не виден из
+  чужих `stemIdea`/`trapIdeas`;
+- `recall` — `difficulty` не выше 2;
 - `needsIllustration` строго по `brief.illustrationPolicy`; при `none` — везде `false`;
   при `visual-topics` — `true` только если без рисунка stem неполный (луч, множества, угол,
   диаграмма, развёртка и т.п.), причина в `illustrationReason`;
 - `localId` сквозные `q01`, `q02`, … и совпадают с `03`/`05`.
 
-`questionForm` — одно из `recall` | `compute` | `predict` | `verify` | `restore` | `compare` |
-`word_problem` | `inverse`; что значит каждая форма — таблица в скилле матрицы.
+`questionForm` — `recall` | `compute` | `predict` | `explain` | `apply` | `verify` | `restore` |
+`compare` | `word_problem` | `inverse`; не больше `max(2, ceil(count / 8))` слотов на форму.
 
 `sourceQuality.sliceStatus` копируется из slice, `unverifiedRuleIds` — список `RC_*`-правил,
 на которых стоят слоты (пустой массив, если таких нет).
