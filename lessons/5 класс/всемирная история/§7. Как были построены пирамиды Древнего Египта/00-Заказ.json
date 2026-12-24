@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "lesson-5-4fd15faf2a",
+  "topicRu": "§7. Как были построены пирамиды Древнего Египта",
+  "topicKk": "",
+  "gradeNo": 5,
+  "subjectRu": "всемирная история",
+  "subjectKk": "Дүниежүзі тарихы",
+  "parsedTextbookPath": "D:\\Projects\\kz-textboox-parser\\parsed_outputs\\всемирная история\\5 класс\\world_history_bukaev_5grade_parsed_v3.json",
+  "pdfTextbookPath": "D:\\Projects\\kz-textboox-parser\\sources\\всемирная история\\5 класс\\Всемирная история Букаева Б. учебник для 5 класса.pdf",
+  "textbookTopic": {
+    "id": "1ce431b968b66b15b1e4a17b",
+    "title": "§7. Как были построены пирамиды Древнего Египта",
+    "titleRu": "§7. Как были построены пирамиды Древнего Египта",
+    "titleKk": "",
+    "pageStart": 28,
+    "pageEnd": 29,
+    "pageEndEstimated": true,
+    "sourceId": "s07",
+    "lessonNo": 7,
+    "parentTitle": null,
+    "confidence": "medium",
+    "textAvailable": true
+  },
+  "languageMode": "BOTH",
+  "targetLength": "Ориентир 450, максимум 650 слов на каждом языке",
+  "mediaPolicy": "no_generated_images",
+  "enrichmentPolicy": "Учебник и максимум 1 дополнительный источник. Без воды и повторов.",
+  "createdAt": "2026-12-24T04:15:19.067Z",
+  "agentSettings": {
+    "length": "compact",
+    "externalSources": 1,
+    "label": "Короткая",
+    "targetWords": 450,
+    "maxWords": 650
+  },
+  "ai": {
+    "runtime": "opencode",
+    "model": "opencode/glm-5.3-flash-free#high",
+    "configSource": "file",
+    "cliVersion": "opencode v2.2.0"
+  }
+}

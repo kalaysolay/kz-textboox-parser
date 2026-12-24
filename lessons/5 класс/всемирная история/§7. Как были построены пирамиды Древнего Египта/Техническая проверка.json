@@ -1,0 +1,9 @@
+{
+  "stage": "research",
+  "errors": [
+    {
+      "code": "artifact_json",
+      "message": "Сохрани Дополнительные источники.json как корректный JSON, проверь экранирование через JSON.parse."
+    }
+  ]
+}
