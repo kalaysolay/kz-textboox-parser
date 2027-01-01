@@ -1,4 +1,5 @@
 import {bookOverview,archivedVersion} from './book-overview.mjs';
+import {readinessOverview} from './readiness-overview.mjs';
 import http from 'node:http';
 import {hasOpenReviewIssues} from './review.mjs';
 import { promises as fs } from 'node:fs';
@@ -132,6 +133,10 @@ export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:provided
       if(req.method==='GET' && url.pathname==='/api/lessons') {
         const entries=await inventory();
         return send(res,200,{lessons:await Promise.all(entries.map(async i=>({id:i.id,title:i.doc?.title??{ru:path.basename(i.file)},subject:i.doc?.subject??{},grade:i.doc?.grade,status:i.doc?.status??'invalid',revision:i.doc?.revision,estimatedMinutes:i.doc?.estimatedMinutes,summary:i.doc?.summary??{},path:i.relative,hash:i.hash,review:reviewState(await maybeJSON(root,path.join(path.dirname(i.file),'04-Ревью.json')),i.hash)})))});
+      }
+      if(req.method==='GET'&&url.pathname==='/api/readiness'){
+        const [books,entries]=await Promise.all([pipeline.books(),inventory()]);
+        return send(res,200,await readinessOverview({books,entries,jobs:[...pipeline.jobs?.values()??[]]}));
       }
       if(req.method==='GET'&&url.pathname==='/api/damulab')return send(res,200,damulab.status());
       if(req.method==='GET'&&url.pathname==='/api/generation'){
