@@ -9,6 +9,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { targetPreview } from './target-preview.mjs';
 import { createPreviewHost, PREVIEW_PERMISSIONS } from './preview-host.mjs';
 import { DamulabClient } from './damulab-client.mjs';
+import { PublicationTargets } from './publication-targets.mjs';
 import { LessonPipeline } from './pipeline.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -64,7 +65,7 @@ function reviewState(review,hash) {
 }
 function filenameHeader(name) {return `attachment; filename="lesson.${name.endsWith('.html')?'html':'json'}"; filename*=UTF-8''${encodeURIComponent(name)}`;}
 
-export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:providedCore,pipeline:providedPipeline}={}) {
+export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:providedCore,pipeline:providedPipeline,publicationFile=path.join(HERE,'.local/publication.json')}={}) {
   await fs.mkdir(lessonsRoot,{recursive:true});
   const root=await fs.realpath(lessonsRoot);
   const core=providedCore??await import('./core.mjs');
@@ -72,11 +73,12 @@ export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:provided
   const locks=new Map();
   const pipeline=providedPipeline??new LessonPipeline({repo:path.resolve(HERE,'..'),lessonsRoot:root});await pipeline.initialize();
   const renderer=JSON.parse(await fs.readFile(path.join(PUBLIC,'damulab/manifest.json'),'utf8'));
-  const damulab=new DamulabClient({find,validate:core.validateLesson,rendererVersion:renderer.version,
+  const clientOptions={find,validate:core.validateLesson,rendererVersion:renderer.version,
     reviewReady:async item=>reviewState(await maybeJSON(root,path.join(path.dirname(item.file),'04-Ревью.json')),item.hash).ready,
     readAsset:async(item,asset)=>fs.readFile(await safeFile(path.dirname(item.file),path.resolve(path.dirname(item.file),asset.path))),
     appendJournal:async(item,entry)=>fs.appendFile(path.join(path.dirname(item.file),'Журнал.jsonl'),JSON.stringify({timestamp:new Date().toISOString(),actor:'lesson-studio',lessonId:item.id,...entry})+'\n')
-  });
+  };
+  const damulab=new DamulabClient(clientOptions),targets=new PublicationTargets({file:publicationFile,clientOptions});
   async function inventory() {return walk(root);}
   async function find(id) {
     const matches=(await inventory()).filter(item=>item.id===id);
@@ -170,6 +172,15 @@ export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:provided
       if(req.method==='POST'&&url.pathname==='/api/damulab/connect')return send(res,200,await damulab.connect(await jsonBody(req)));
       if(req.method==='POST'&&url.pathname==='/api/damulab/disconnect')return send(res,200,damulab.disconnect());
       if(req.method==='GET'&&url.pathname==='/api/damulab/catalog')return send(res,200,await damulab.catalog(Object.fromEntries(url.searchParams)));
+      if(req.method==='GET'&&url.pathname==='/api/publication')return send(res,200,await targets.list());
+      const targetRoute=url.pathname.match(/^\/api\/publication\/(test|prod)\/(connect|disconnect)$/);
+      if(req.method==='POST'&&targetRoute)return send(res,200,targetRoute[2]==='connect'?await targets.connect(targetRoute[1],await jsonBody(req)):await targets.disconnect(targetRoute[1]));
+      const lessonTarget=url.pathname.match(/^\/api\/lessons\/([^/]+)\/publication\/(test|prod)$/);
+      if(lessonTarget){
+        const id=decodeURIComponent(lessonTarget[1]),client=targets.client(lessonTarget[2]);
+        if(req.method==='GET')return send(res,200,await client.publicationState(id,Object.fromEntries(url.searchParams)));
+        if(req.method==='POST')return send(res,200,await client.publishNow(id,await jsonBody(req)));
+      }
       const publishRoute=url.pathname.match(/^\/api\/lessons\/([^/]+)\/damulab(?:\/(prepare|upload|publish))?$/);
       if(publishRoute){
         const id=decodeURIComponent(publishRoute[1]);
@@ -243,7 +254,7 @@ export async function createLessonServer({lessonsRoot=DEFAULT_ROOT,core:provided
       throw new ApiError(404,'not_found','Адрес не найден.');
     } catch(error) {if(res.headersSent){res.end();return;}send(res,error.status??500,{error:{code:error.code??'server_error',message:error.status?error.message:'Внутренняя ошибка сервера.',...(error.validation?{validation:error.validation}:{}),...(error.details?{details:error.details}:{})}});}
   });
-  server.once('close',()=>{preview.close();damulab.disconnect({force:true});void pipeline.close();});
+  server.once('close',()=>{preview.close();damulab.disconnect({force:true});targets.close();void pipeline.close();});
   server.once('error',()=>preview.close());
   return server;
 }
